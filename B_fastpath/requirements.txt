@@ -1,0 +1,44 @@
+# =============================================================================
+# DualPath-3D 依赖清单（A 负责维护）
+#
+# 分节说明（04 第 2 阶段降级预案）：编译型/第三方依赖装不上时，退到「基础」一节
+# 即可跑通 A 的数据与评测链路（prepare_data.py / evaluate.py 只用 numpy，
+# PyYAML 与 scipy 都是可选加速项）。B/C 训练时才需要「GPU 训练栈」。
+#
+# 本机实测（2026-10-12 / 13）：Python 3.13.13 · numpy 已装 · scipy/pyyaml/torch 未装
+# → 数据与评测链路已在「仅 numpy」条件下端到端验证通过。
+#
+# ⚠ 装 torch 前必读（2026-10-13 查明）：C 盘只剩 0.9 GB，而本机轮子有 2.6 GB，
+#   而 pip 的缓存与临时目录默认落在 C 盘 → 必然下载失败。必须把两者都指到 D 盘：
+#     New-Item -ItemType Directory -Force D:\pip-cache, D:\tmp
+#     $env:TMP = "D:\tmp"; $env:TEMP = "D:\tmp"
+#     python -m pip install torch --index-url https://download.pytorch.org/whl/cu126 --cache-dir D:\pip-cache
+#   细节见 docs/env_notes.md §1.2。
+# =============================================================================
+
+# ----- 基础：CPU 即可，A 的全部产出只依赖这一节 -----
+numpy>=1.24
+# 可选加速：有 scipy 时 HD95 走 cKDTree，没有时自动退到分块 numpy（结果一致）
+scipy>=1.10
+# 可选：有 PyYAML 时按标准 YAML 解析 configs/，没有时退到 dp3d 内置的极小子集解析器
+pyyaml>=6.0
+
+# ----- GPU 训练栈：B 快通路 / C 精通路 需要；装不上就按上面最小集降级 -----
+torch>=2.2
+torchvision>=0.17
+trimesh>=4.0
+scikit-learn>=1.3
+matplotlib>=3.8
+pandas>=2.1
+tqdm>=4.66
+
+# ----- 打包（D 负责，dist/DualPath3D/） -----
+pyinstaller>=6.3
+
+# ----- 备注 -----
+# 1) 装 torch 前先确认显卡驱动与 CUDA 版本；本机单卡消费级 GPU（RTX 4060 Laptop 8G），
+#    装 GPU 版。**索引只能用 cu126**：cu121 索引没有 Python 3.13 的轮子（实测）。
+#    pip install torch --index-url https://download.pytorch.org/whl/cu126
+#    应急可用 CPU 版（~200 MB、快得多，但拿不到 GPU，只适合临时验证代码）：
+#    pip install torch --index-url https://download.pytorch.org/whl/cpu
+# 2) 3D 可视化优先用 matplotlib 的离线出图，避免 pyrender/OpenGL 在无显卡机器上翻车。

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DualPath-3D · 牙颌网格 FDI 交互查看器</title>
+<style>
+  :root{
+    --bg:#0f1216; --panel:#161b22; --line:#262d38; --fg:#e6edf3; --dim:#8b98a8;
+    --accent:#4fb3ff; --ok:#3fb950; --miss:#3d7bff; --spill:#e5484d; --wrong:#f0a020;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+    font:14px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+  #app{display:flex;height:100%}
+  #side{width:286px;flex:0 0 286px;background:var(--panel);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;padding:14px;gap:12px;overflow-y:auto}
+  #stage{position:relative;flex:1;min-width:0}
+  canvas{display:block;width:100%;height:100%}
+  h1{font-size:15px;margin:0 0 2px;letter-spacing:.5px}
+  .sub{font-size:12px;color:var(--dim)}
+  .grp{border-top:1px solid var(--line);padding-top:10px}
+  .grp>label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;letter-spacing:.5px}
+  select,button{font:inherit;color:var(--fg);background:#1e242d;border:1px solid var(--line);
+    border-radius:8px;padding:7px 10px;cursor:pointer;width:100%;text-align:left}
+  button:hover,select:hover{border-color:#3a4553}
+  button.on{border-color:var(--accent);background:#17293a;color:#cfe9ff}
+  .row{display:flex;gap:6px}
+  .row>button{flex:1;text-align:center;padding:7px 4px;font-size:12px}
+  .stat{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:13px}
+  .stat b{font-weight:600;font-variant-numeric:tabular-nums}
+  .stat span{color:var(--dim)}
+  #legend{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{display:flex;align-items:center;gap:5px;font-size:11.5px;background:#1e242d;
+    border:1px solid var(--line);border-radius:999px;padding:2px 8px 2px 5px}
+  .dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px}
+  #hud{position:absolute;left:14px;bottom:14px;background:rgba(22,27,34,.94);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;
+    min-width:190px;display:none}
+  #hud .k{color:var(--dim);margin-right:6px}
+  #hud .big{font-size:18px;font-weight:700;letter-spacing:.5px}
+  #tip{position:absolute;right:14px;bottom:14px;font-size:12px;color:var(--dim);
+    background:rgba(22,27,34,.85);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+  #err{position:absolute;inset:0;display:none;place-items:center;padding:30px;text-align:center;color:var(--spill)}
+  .note{font-size:11.5px;color:var(--dim);line-height:1.45}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div>
+      <h1>DualPath-3D 牙颌网格查看器</h1>
+      <div class="sub">冻结集 8 例 · 逐顶点 FDI · seed 编号（本论文推荐配置）</div>
+    </div>
+
+    <div class="grp">
+      <label>病例</label>
+      <select id="caseSel"></select>
+    </div>
+
+    <div class="grp">
+      <label>显示</label>
+      <div class="row">
+        <button data-v="seed" class="on">seed 编号</button>
+        <button data-v="fused">融合</button>
+        <button data-v="gt">真值</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button data-v="fast33">快路33</button>
+        <button data-v="diff">差异图</button>
+        <button id="spinBtn">自动旋转</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button id="gumBtn">隐藏牙龈</button>
+        <button id="resetBtn">复位视角</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <label>本例指标</label>
+      <div class="stat" id="stats"></div>
+    </div>
+
+    <div class="grp">
+      <label>图例（当前视图出现的牙位）</label>
+      <div id="legend"></div>
+      <div class="note" style="margin-top:8px">差异图：<span style="color:var(--miss)">蓝=漏</span> ·
+        <span style="color:var(--spill)">红=溢</span> ·
+        <span style="color:var(--wrong)">黄=编号错</span> · 灰=正确</div>
+    </div>
+
+    <div class="grp note" style="border-top:none">
+      左键拖动旋转 · 滚轮缩放 · 右键拖动平移 · 单击牙面查看编号
+    </div>
+  </aside>
+
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="hud"></div>
+    <div id="tip">拖动旋转 · 滚轮缩放 · 点击牙齿</div>
+    <div id="err"></div>
+  </div>
+</div>
+
+<script src="three.min.js"></script>
+<script>document.documentElement.setAttribute('data-build','v3-8cases-seed');</script>
+<script src="OrbitControls.js"></script>
+<script src="viewer_data.js"></script>
+<script>
+(function(){
+  var errBox = document.getElementById('err');
+  function fail(msg){ errBox.style.display='grid'; errBox.textContent = msg; }
+  if(!window.THREE){ return fail('three.js 未加载：请确认 three.min.js 与 index.html 在同一目录。'); }
+  if(!window.CASES || !CASES.length){ return fail('viewer_data.js 未加载或为空。'); }
+
+  try{
+    var cv = document.getElementById('cv');
+    var renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    var stage = document.getElementById('stage');
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0f1216);
+
+    var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 4000);
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = 0.08;
+    controls.rotateSpeed = 0.9; controls.zoomSpeed = 0.9;
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3140, 0.85));
+    var d1 = new THREE.DirectionalLight(0xffffff, 0.75); d1.position.set(1, 1.4, 1.1); scene.add(d1);
+    var d2 = new THREE.DirectionalLight(0xbfd7ff, 0.45); d2.position.set(-1.2, -0.8, -0.9); scene.add(d2);
+
+    var mesh=null, hlMesh=null, curCase=null, curVariant='seed', selectedInst=-1;
+    var gumHidden=false, homePos=null, homeTarget=new THREE.Vector3(0,0,0);
+
+    function rebuildIndex(){
+      hideHud();
+      // 只保留至少含一个牙齿顶点的三角面（用于“隐藏牙龈”）
+      var g = mesh.geometry, src = curCase.faces, d = curCase.variants[curVariant];
+      if(!gumHidden){
+        g.setIndex(new THREE.BufferAttribute(new Uint32Array(src),1));
+      } else {
+        var out=[];
+        for(var i=0;i<src.length;i+=3){
+          var a=src[i],b=src[i+1],c3=src[i+2];
+          if(d.labels[a]!==0 || d.labels[b]!==0 || d.labels[c3]!==0){ out.push(a,b,c3); }
+        }
+        g.setIndex(new THREE.BufferAttribute(new Uint32Array(out),1));
+      }
+      g.clearGroups();
+    }
+
+    function buildCase(idx){
+      var c = CASES[idx]; curCase = c; selectedInst = -1;
+      hideHud();
+      var g = new THREE.BufferGeometry();
+      var pos = new Float32Array(c.vertices.length*3);
+      for(var i=0;i<c.vertices.length;i++){
+        pos[i*3]=c.vertices[i][0]; pos[i*3+1]=c.vertices[i][1]; pos[i*3+2]=c.vertices[i][2];
+      }
+      g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+      g.setIndex(new THREE.BufferAttribute(new Uint32Array(c.faces),1));
+      g.computeVertexNormals();
+      g.computeBoundingSphere();
+
+      var col = new Float32Array(c.vertices.length*3);
+      g.setAttribute('color', new THREE.BufferAttribute(col,3));
+
+      var mat = new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.62, metalness:0.06, side:THREE.DoubleSide});
+      if(mesh){ scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
+      mesh = new THREE.Mesh(g, mat);
+      scene.add(mesh);
+
+      if(hlMesh){ scene.remove(hlMesh); hlMesh.geometry.dispose(); hlMesh.material.dispose(); hlMesh=null; }
+
+      var bs = g.boundingSphere;
+      var r = bs.radius;
+      var fovRad = camera.fov * Math.PI / 180;
+      var dist = r / Math.sin(fovRad * 0.5) * 1.10;   // 保证整弓完整入镜
+      var dir = new THREE.Vector3(0.42, 0.38, 0.82).normalize();
+      controls.target.set(0,0,0);
+      camera.position.copy(dir).multiplyScalar(dist);
+      camera.near = Math.max(r/200, 0.05); camera.far = dist + r*6; camera.updateProjectionMatrix();
+      controls.minDistance = r*0.55; controls.maxDistance = dist*2.2;
+      camera.updateMatrixWorld();
+      homePos = camera.position.clone(); homeTarget.set(0,0,0);
+      applyVariant(curVariant);
+      renderStats(idx);
+    }
+
+    function applyVariant(v){
+      curVariant = v;
+      var d = curCase.variants[v];
+      if(!d){                     // 该病例没有该视图，退回 seed
+        v='seed'; d=curCase.variants['seed'];
+      }
+      var colAttr = mesh.geometry.getAttribute('color');
+      var arr = colAttr.array;
+      for(var i=0;i<d.colors.length;i++){
+        arr[i*3]=d.colors[i][0]; arr[i*3+1]=d.colors[i][1]; arr[i*3+2]=d.colors[i][2];
+      }
+      colAttr.needsUpdate = true;
+      // 关键：仅改数组在部分 WebGL 实现下不会重新上传，整块替换属性对象以确保生效
+      var flat = new Float32Array(arr.length);
+      flat.set(arr);
+      mesh.geometry.setAttribute('color', new THREE.BufferAttribute(flat, 3));
+      // 切视图后立刻出一帧（不依赖 RAF，窗口不在前台时也能刷新）
+      renderer.render(scene, camera);
+      rebuildIndex();
+      renderLegend(d);
+      document.querySelectorAll('[data-v]').forEach(function(b){
+        b.classList.toggle('on', b.getAttribute('data-v')===v);
+      });
+      if(selectedInst>=0) rebuildHighlight();
+    }
+
+    function renderLegend(d){
+      var seen={}, order=[];
+      for(var i=0;i<d.labels.length;i++){
+        var f=d.labels[i]; if(f===0) continue;
+        if(!seen[f]){ seen[f]=d.colors[i]; order.push(f); }
+      }
+      order.sort(function(a,b){return a-b;});
+      var el=document.getElementById('legend'); el.innerHTML='';
+      order.forEach(function(f){
+        var c=seen[f], hex='rgb('+Math.round(c[0]*255)+','+Math.round(c[1]*255)+','+Math.round(c[2]*255)+')';
+        var chip=document.createElement('div'); chip.className='chip';
+        chip.innerHTML='<span class="dot" style="background:'+hex+'"></span>'+f;
+        el.appendChild(chip);
+      });
+      if(!order.length) el.innerHTML='<span class="note">本视图无牙齿前景</span>';
+    }
+
+    function renderStats(idx){
+      var s=CASES[idx].stats, el=document.getElementById('stats');
+      var recall = s.n_gt_teeth? (s.n_hit/s.n_gt_teeth*100).toFixed(1)+'%' : '—';
+      el.innerHTML =
+        '<span>病例</span><b>'+CASES[idx].pid+'</b>'+
+        '<span>顶点 / 面</span><b>'+s.n_vertices+' / '+(CASES[idx].faces.length/3)+'</b>'+
+        '<span>GT 牙数</span><b>'+s.n_gt_teeth+'</b>'+
+        '<span>seed 命中 / 召回</span><b>'+s.n_hit+' · '+recall+'</b>'+
+        '<span>seed dice</span><b>'+s.dice_macro+'</b>'+
+        '<span>seed hd95</span><b>'+(s.hd95_mm===null?'miss':s.hd95_mm+' mm')+'</b>'+
+        '<span style="color:#8b98a8">融合（对照）</span><b style="color:#8b98a8">'+s.fuse_hit+' · '+s.fuse_dice+'</b>'+
+        '<span>漏掉的 FDI</span><b>'+(s.missed_fdi.length? s.missed_fdi.join(', ') : '无')+'</b>';
+    }
+
+    // ---- 点选 ----
+    var raycaster = new THREE.Raycaster();
+    var downX=0, downY=0;
+    renderer.domElement.addEventListener('pointerdown', function(e){ downX=e.clientX; downY=e.clientY; });
+    renderer.domElement.addEventListener('pointerup', function(e){
+      if(Math.abs(e.clientX-downX)>4 || Math.abs(e.clientY-downY)>4) return;
+      var rect = renderer.domElement.getBoundingClientRect();
+      var ndc = new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1, -((e.clientY-rect.top)/rect.height)*2+1);
+      raycaster.setFromCamera(ndc, camera);
+      var hits = raycaster.intersectObject(mesh, false);
+      if(!hits.length){ hideHud(); return; }
+      var hit = hits[0];
+      var fa = mesh.geometry.index.array;
+      var a = fa[hit.faceIndex*3], b=fa[hit.faceIndex*3+1], c3=fa[hit.faceIndex*3+2];
+      var pa = mesh.geometry.getAttribute('position');
+      var best=a, bd=1e9;
+      [a,b,c3].forEach(function(vi){
+        var dx=pa.getX(vi)-hit.point.x, dy=pa.getY(vi)-hit.point.y, dz=pa.getZ(vi)-hit.point.z;
+        var dd=dx*dx+dy*dy+dz*dz; if(dd<bd){bd=dd;best=vi;}
+      });
+      showHud(best);
+    });
+
+    function showHud(vi){
+      var f = curCase.variants[curVariant].labels[vi];
+      var g = curCase.variants['gt'].labels[vi];
+      var st, cls;
+      if(curVariant==='gt'){ st='真值视图'; cls='var(--dim)'; }
+      else if(f===g){ st='正确'; cls='var(--ok)'; }
+      else if(f===0){ st='漏（判成牙龈）'; cls='var(--miss)'; }
+      else if(g===0){ st='溢（牙龈被当成牙）'; cls='var(--spill)'; }
+      else { st='编号错'; cls='var(--wrong)'; }
+      var hud=document.getElementById('hud');
+      hud.style.display='block';
+      hud.innerHTML =
+        '<div class="k">顶点 #'+vi+'</div>'+
+        '<div class="big">FDI '+(f===0?'—（牙龈）':f)+'</div>'+
+        '<div style="margin-top:4px"><span class="k">真值</span>'+(g===0?'牙龈':g)+
+        '　<span style="color:'+cls+'">'+st+'</span></div>';
+    }
+    function hideHud(){ document.getElementById('hud').style.display='none'; }
+
+    function rebuildHighlight(){
+      if(hlMesh){ scene.remove(hlMesh); hlMesh.geometry.dispose(); hlMesh.material.dispose(); hlMesh=null; }
+      if(selectedInst<0) return;
+    }
+
+    // ---- 控件 ----
+    var sel=document.getElementById('caseSel');
+    CASES.forEach(function(c,i){
+      var o=document.createElement('option'); o.value=i; o.textContent=c.pid; sel.appendChild(o);
+    });
+    sel.addEventListener('change', function(){ buildCase(+sel.value); });
+    document.querySelectorAll('[data-v]').forEach(function(b){
+      b.addEventListener('click', function(){ applyVariant(b.getAttribute('data-v')); });
+    });
+    var spinning=false;
+    document.getElementById('spinBtn').addEventListener('click', function(){
+      spinning=!spinning; this.classList.toggle('on', spinning);
+    });
+    document.getElementById('gumBtn').addEventListener('click', function(){
+      gumHidden=!gumHidden; this.classList.toggle('on', gumHidden);
+      rebuildIndex();
+    });
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      if(homePos){ camera.position.copy(homePos); }
+      controls.target.copy(homeTarget); controls.update();
+    });
+
+    function resize(){
+      var w=stage.clientWidth, h=stage.clientHeight;
+      if(w===0||h===0) return;
+      renderer.setSize(w,h,false);
+      camera.aspect=w/h; camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+
+    var t0 = performance.now();
+    function loop(t){
+      requestAnimationFrame(loop);
+      if(spinning){ mesh.rotation.y += 0.0035; }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    buildCase(0); resize(); loop();
+
+  }catch(e){
+    fail('初始化失败：'+(e && e.message ? e.message : e));
+    console.error(e);
+  }
+})();
+</script>
+</body>
+</html>

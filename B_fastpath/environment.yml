@@ -1,0 +1,28 @@
+# =============================================================================
+# DualPath-3D 环境（A 负责）—— 与 requirements.txt 二选一
+#
+#   conda env create -f environment.yml
+#   conda activate dualpath3d
+#
+# 只用 CPU 的机器可以把 pytorch-cuda 那一行删掉，装 CPU 版 torch 即可。
+# =============================================================================
+name: dualpath3d
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy>=1.24
+  - scipy>=1.10
+  - pyyaml>=6.0
+  - matplotlib>=3.8
+  - pandas>=2.1
+  - scikit-learn>=1.3
+  - tqdm>=4.66
+  - pip
+  - pip:
+      - torch>=2.2
+      - torchvision>=0.17
+      - trimesh>=4.0
+      - pyinstaller>=6.3

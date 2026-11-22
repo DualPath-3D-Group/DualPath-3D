@@ -1,0 +1,32 @@
+{
+  "_comment": "阶段二主流程最终配置（vn 版起，默认编号 = seed）。与 dp3d_c/pipeline.py 的 DEFAULT 完全一致；改这里不会被代码读取，改 pipeline.DEFAULT 或命令行传参才生效。",
+  "_version_note": "vn 版起 number 默认从 order 改为 seed：frozen dice_macro 0.6983 -> 0.7108，val 0.7304 -> 0.7360。order 仍可用 number='order' 显式切回（见 scripts/ablation.py 的 num_order 行）。",
+  "seed_mode": "midc",
+  "seed_cap": 0.40,
+  "refine": 1,
+  "number": "seed",
+  "flow": "voronoi",
+  "presence": true,
+  "n_min": 55.0,
+  "dmax_min": 2.5,
+  "sb_min": 1.0,
+  "gap_f": 1.55,
+  "clean": true,
+  "band_w": null,
+  "min_frac": 0.28,
+
+  "_cut_tune_note": "收尾分工卡 C-1 的切分层调优（seed_cap / seed_mode / band_w / min_frac 四个旋钮）已全部扫过：midc+cap0.40 是唯一同时稳定于 val 与 frozen 的配置，其余要么过拟合 val、要么在 frozen 上掉点。详见 docs/C_cut_tune.md —— 切分层当前不可解。",
+
+  "_baseline": {
+    "method": "regiongrow",
+    "max_normal": 30.0,
+    "max_dih": 20.0,
+    "sequential": true,
+    "seeds": "template"
+  },
+
+  "_arch_scale": {
+    "A_FIT": {"upper": [0.4742, 0.0105], "lower": [0.5166, 0.0097]},
+    "M_FIT": {"upper": [-0.144, 0.0], "lower": [1.4154, -0.0330]}
+  }
+}

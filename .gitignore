@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Provider-licensed case data and prediction products must not be committed.
+data/processed/
+data/interim/
+**/data/processed/
+**/results/mask_fast/
+**/results/mask_fast_binary/
+**/results/mask_inst/
+**/results/fdi/
+**/checkpoints/
+**/viewer_data.js
+
+# Local caches and generated outputs.
+*.log
+*.tmp
+*.npz
+*.npy
+*.pt
+*.pth

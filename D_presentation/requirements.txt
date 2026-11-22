@@ -1,0 +1,7 @@
+# DualPath-3D 成员 D · 展示创新交付包
+# 演示页 demo/D_demo.html 为纯 HTML/CSS/JS 单文件，零第三方依赖：
+#   双击 打开演示.cmd 或 demo/D_demo.html 即可放映，无需 pip install。
+# viewer3d/ 复用成员 A 已验收的 Three.js 查看器（three.min.js + OrbitControls.js 均为本地文件，离线可用）。
+# 如需复跑 results/metrics_source/ 中的正式指标，请使用成员 A 交付包的原流水线
+#   （configs/run.yaml，stage2.number=seed），本包只收录其产物用于追溯，不重复提供运行环境。
+# 本包不依赖 numpy / torch / GPU。

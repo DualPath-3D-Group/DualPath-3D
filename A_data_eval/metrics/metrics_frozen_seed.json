@@ -1,0 +1,307 @@
+{
+ "split": "frozen_test",
+ "method": "dp3d_c geometric pipeline (fused mask, number=seed)",
+ "mask_source": "fused",
+ "number": "seed",
+ "config_stage2": {
+  "seed_mode": "midc",
+  "seed_cap": 0.4,
+  "refine": 1,
+  "number": "seed",
+  "flow": "voronoi",
+  "presence": true,
+  "n_min": null,
+  "dmax_min": null,
+  "sb_min": null,
+  "gap_f": 1.55,
+  "clean": true
+ },
+ "config_hash": "c9187cc6d62ae57f",
+ "created_at": "2026-11-13T10:38:20+08:00",
+ "n_cases": 24,
+ "n_gt_teeth": 311,
+ "n_hit": 231,
+ "recall": 0.742765,
+ "dice_macro": 0.711249,
+ "dice_micro": 0.91588,
+ "hd95_mm": 2.883331,
+ "latency_s_mean": 0.056459,
+ "latency_s_total": 1.355021,
+ "per_case": [
+  {
+   "case": "01328DDN_lower",
+   "n_gt_teeth": 14,
+   "n_hit": 12,
+   "dice_macro": 0.766565,
+   "dice_micro": 0.927314,
+   "hd95_mm": 1.965012,
+   "recall": 0.857143,
+   "latency_s": 0.0750019000042812,
+   "missed_fdi": [
+    47
+   ]
+  },
+  {
+   "case": "01328DDN_upper",
+   "n_gt_teeth": 14,
+   "n_hit": 11,
+   "dice_macro": 0.725116,
+   "dice_micro": 0.927645,
+   "hd95_mm": 2.651994,
+   "recall": 0.785714,
+   "latency_s": 0.06383900000219,
+   "missed_fdi": [
+    27
+   ]
+  },
+  {
+   "case": "01346914_lower",
+   "n_gt_teeth": 12,
+   "n_hit": 4,
+   "dice_macro": 0.547656,
+   "dice_micro": 0.816271,
+   "hd95_mm": 3.925195,
+   "recall": 0.333333,
+   "latency_s": 0.059210300001723226,
+   "missed_fdi": []
+  },
+  {
+   "case": "01346914_upper",
+   "n_gt_teeth": 12,
+   "n_hit": 11,
+   "dice_macro": 0.797712,
+   "dice_micro": 0.88948,
+   "hd95_mm": 2.014183,
+   "recall": 0.916667,
+   "latency_s": 0.06610540000110632,
+   "missed_fdi": []
+  },
+  {
+   "case": "013JX8W4_lower",
+   "n_gt_teeth": 12,
+   "n_hit": 10,
+   "dice_macro": 0.687723,
+   "dice_micro": 0.891918,
+   "hd95_mm": 2.82208,
+   "recall": 0.833333,
+   "latency_s": 0.04575009999825852,
+   "missed_fdi": []
+  },
+  {
+   "case": "013JX8W4_upper",
+   "n_gt_teeth": 14,
+   "n_hit": 11,
+   "dice_macro": 0.717629,
+   "dice_micro": 0.925845,
+   "hd95_mm": 2.90235,
+   "recall": 0.785714,
+   "latency_s": 0.030891399997926783,
+   "missed_fdi": [
+    27
+   ]
+  },
+  {
+   "case": "013NUWYR_lower",
+   "n_gt_teeth": 15,
+   "n_hit": 1,
+   "dice_macro": 0.15724,
+   "dice_micro": 0.921872,
+   "hd95_mm": 7.831488,
+   "recall": 0.066667,
+   "latency_s": 0.0668939999959548,
+   "missed_fdi": [
+    48
+   ]
+  },
+  {
+   "case": "013NUWYR_upper",
+   "n_gt_teeth": 15,
+   "n_hit": 8,
+   "dice_macro": 0.518981,
+   "dice_micro": 0.912853,
+   "hd95_mm": 4.931508,
+   "recall": 0.533333,
+   "latency_s": 0.059283499998855405,
+   "missed_fdi": [
+    28
+   ]
+  },
+  {
+   "case": "013NXHPV_lower",
+   "n_gt_teeth": 14,
+   "n_hit": 12,
+   "dice_macro": 0.798758,
+   "dice_micro": 0.91883,
+   "hd95_mm": 2.206071,
+   "recall": 0.857143,
+   "latency_s": 0.04366609999851789,
+   "missed_fdi": []
+  },
+  {
+   "case": "013NXHPV_upper",
+   "n_gt_teeth": 14,
+   "n_hit": 12,
+   "dice_macro": 0.754225,
+   "dice_micro": 0.940601,
+   "hd95_mm": 3.088699,
+   "recall": 0.857143,
+   "latency_s": 0.06335019999823999,
+   "missed_fdi": []
+  },
+  {
+   "case": "0148VUFR_lower",
+   "n_gt_teeth": 13,
+   "n_hit": 10,
+   "dice_macro": 0.666499,
+   "dice_micro": 0.922888,
+   "hd95_mm": 3.335037,
+   "recall": 0.769231,
+   "latency_s": 0.06674170000042068,
+   "missed_fdi": []
+  },
+  {
+   "case": "0148VUFR_upper",
+   "n_gt_teeth": 14,
+   "n_hit": 10,
+   "dice_macro": 0.767215,
+   "dice_micro": 0.925627,
+   "hd95_mm": 2.923943,
+   "recall": 0.714286,
+   "latency_s": 0.06590529999812134,
+   "missed_fdi": []
+  },
+  {
+   "case": "014JUMCF_lower",
+   "n_gt_teeth": 12,
+   "n_hit": 7,
+   "dice_macro": 0.647333,
+   "dice_micro": 0.92476,
+   "hd95_mm": 2.897225,
+   "recall": 0.583333,
+   "latency_s": 0.060708899996825494,
+   "missed_fdi": []
+  },
+  {
+   "case": "014JUMCF_upper",
+   "n_gt_teeth": 12,
+   "n_hit": 11,
+   "dice_macro": 0.846954,
+   "dice_micro": 0.920403,
+   "hd95_mm": 1.484857,
+   "recall": 0.916667,
+   "latency_s": 0.03004990000044927,
+   "missed_fdi": []
+  },
+  {
+   "case": "014JV25R_lower",
+   "n_gt_teeth": 14,
+   "n_hit": 10,
+   "dice_macro": 0.737958,
+   "dice_micro": 0.885849,
+   "hd95_mm": 2.505189,
+   "recall": 0.714286,
+   "latency_s": 0.076265700001386,
+   "missed_fdi": []
+  },
+  {
+   "case": "014JV25R_upper",
+   "n_gt_teeth": 12,
+   "n_hit": 12,
+   "dice_macro": 0.888264,
+   "dice_micro": 0.925606,
+   "hd95_mm": 1.342275,
+   "recall": 1.0,
+   "latency_s": 0.04877419999684207,
+   "missed_fdi": []
+  },
+  {
+   "case": "014WKP6A_lower",
+   "n_gt_teeth": 12,
+   "n_hit": 11,
+   "dice_macro": 0.830211,
+   "dice_micro": 0.91511,
+   "hd95_mm": 1.62898,
+   "recall": 0.916667,
+   "latency_s": 0.08576479999464937,
+   "missed_fdi": []
+  },
+  {
+   "case": "014WKP6A_upper",
+   "n_gt_teeth": 13,
+   "n_hit": 10,
+   "dice_macro": 0.814519,
+   "dice_micro": 0.936838,
+   "hd95_mm": 2.147722,
+   "recall": 0.769231,
+   "latency_s": 0.04075680000096327,
+   "missed_fdi": []
+  },
+  {
+   "case": "014Z13Z2_lower",
+   "n_gt_teeth": 11,
+   "n_hit": 4,
+   "dice_macro": 0.514634,
+   "dice_micro": 0.893567,
+   "hd95_mm": 3.953201,
+   "recall": 0.363636,
+   "latency_s": 0.06711280000308761,
+   "missed_fdi": []
+  },
+  {
+   "case": "014Z13Z2_upper",
+   "n_gt_teeth": 10,
+   "n_hit": 7,
+   "dice_macro": 0.679444,
+   "dice_micro": 0.9227,
+   "hd95_mm": 3.587786,
+   "recall": 0.7,
+   "latency_s": 0.04797320000216132,
+   "missed_fdi": []
+  },
+  {
+   "case": "01533UH2_lower",
+   "n_gt_teeth": 14,
+   "n_hit": 12,
+   "dice_macro": 0.750931,
+   "dice_micro": 0.922978,
+   "hd95_mm": 2.605822,
+   "recall": 0.857143,
+   "latency_s": 0.04526099999930011,
+   "missed_fdi": []
+  },
+  {
+   "case": "01533UH2_upper",
+   "n_gt_teeth": 14,
+   "n_hit": 12,
+   "dice_macro": 0.825536,
+   "dice_micro": 0.926846,
+   "hd95_mm": 2.392317,
+   "recall": 0.857143,
+   "latency_s": 0.04203779999807011,
+   "missed_fdi": []
+  },
+  {
+   "case": "01558X1D_lower",
+   "n_gt_teeth": 12,
+   "n_hit": 11,
+   "dice_macro": 0.742088,
+   "dice_micro": 0.930978,
+   "hd95_mm": 2.719481,
+   "recall": 0.916667,
+   "latency_s": 0.04203879999840865,
+   "missed_fdi": []
+  },
+  {
+   "case": "01558X1D_upper",
+   "n_gt_teeth": 12,
+   "n_hit": 12,
+   "dice_macro": 0.886779,
+   "dice_micro": 0.954343,
+   "hd95_mm": 1.337533,
+   "recall": 1.0,
+   "latency_s": 0.06163860000378918,
+   "missed_fdi": []
+  }
+ ],
+ "notes": "A 收尾定稿重跑：configs/run.yaml number=seed，frozen 用 fused(mask_inst) 掩膜；val 无 fused 产物（mask_inst 只覆盖 frozen 24 例），故 val 用 mask_fast_binary。"
+}

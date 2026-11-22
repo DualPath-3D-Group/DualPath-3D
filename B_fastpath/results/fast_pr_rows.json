@@ -1,0 +1,78 @@
+{
+  "sweep": [
+    {
+      "n_points": 1024.0,
+      "latency_s": 0.448695,
+      "dice": 0.886327
+    },
+    {
+      "n_points": 2048.0,
+      "latency_s": 0.482172,
+      "dice": 0.922229
+    },
+    {
+      "n_points": 2560.0,
+      "latency_s": 0.469497,
+      "dice": 0.930647
+    }
+  ],
+  "pr": [
+    {
+      "score_threshold": 0.4,
+      "precision": 0.886151,
+      "recall": 0.966053
+    },
+    {
+      "score_threshold": 0.45,
+      "precision": 0.902047,
+      "recall": 0.957315
+    },
+    {
+      "score_threshold": 0.5,
+      "precision": 0.915519,
+      "recall": 0.945209
+    },
+    {
+      "score_threshold": 0.55,
+      "precision": 0.925801,
+      "recall": 0.931389
+    },
+    {
+      "score_threshold": 0.6,
+      "precision": 0.936608,
+      "recall": 0.915266
+    },
+    {
+      "score_threshold": 0.65,
+      "precision": 0.947367,
+      "recall": 0.894437
+    },
+    {
+      "score_threshold": 0.7,
+      "precision": 0.95579,
+      "recall": 0.87087
+    },
+    {
+      "score_threshold": 0.75,
+      "precision": 0.966444,
+      "recall": 0.84108
+    },
+    {
+      "score_threshold": 0.8,
+      "precision": 0.974335,
+      "recall": 0.806114
+    },
+    {
+      "score_threshold": 0.85,
+      "precision": 0.98164,
+      "recall": 0.756036
+    },
+    {
+      "score_threshold": 0.9,
+      "precision": 0.989054,
+      "recall": 0.678767
+    }
+  ],
+  "sparse_method": "voxel",
+  "n_points_default": 2560
+}

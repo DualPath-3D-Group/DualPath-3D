@@ -1,0 +1,37 @@
+# =============================================================================
+# DualPath-3D 精通路配置 —— 顶点级 FDI 分割 + 三维测量（成员 C 负责维护）
+#
+# 纪律：所有 slowpath 相关阈值/路径只写在这里，脚本里不得内联硬编码。
+# 类别数不写死：model.classes 由 loaders.FDI_VALID 动态生成（背景 0 + 32 个 FDI 码）。
+# =============================================================================
+project: DualPath-3D
+
+# --- 推理模式：model = 冻结主干+适配器（需 best.pt）；prior = 几何先验降级 ---
+mode: model
+device: cuda                     # cuda | cpu
+
+# --- 模型结构 ---
+prior_dim: 13                    # 冻结先验通道数（见 dp3d/slowpath/features.py）
+backbone_widths: [64, 128, 256]  # 点云主干共享 MLP 宽度
+hidden: 256                      # 适配器/分类头隐藏层宽度
+
+# --- 训练 ---
+epochs: 60
+freeze_backbone_after: 30        # 第 N 轮之后冻结主干、只训适配器；0 = 永不冻结
+lr: 1.0e-3
+weight_decay: 1.0e-4
+jitter_sigma: 0.01               # 三维增强：坐标抖动（相对网格尺度）
+mirror: true                     # 三维增强：左右镜像（同步翻 FDI 标签与先验）
+lam_fg: 0.3                      # 损失：前景 BCE 权重
+lam_dice: 0.5                    # 损失：前景 soft-Dice 权重
+seed: 20261012
+
+# --- 几何先验降级路径（--mode prior 时生效） ---
+min_component: 40                # 形态学后处理：丢弃少于该顶点数的碎片
+neighborhood_radius_mm: 12.0     # 单颗牙邻域裁剪半径
+
+# --- 输出落点（与 A 冻结的接口一致） ---
+mask_dir: results/mask           # 预测 <pid>_mask.npz（第 1 顺位）
+measure_dir: results/measure     # 测量 <pid>_measure.json
+latency_log: results/latency_slow.csv
+checkpoint: checkpoints/slowpath/best.pt

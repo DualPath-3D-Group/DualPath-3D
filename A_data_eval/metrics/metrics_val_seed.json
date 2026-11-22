@@ -1,0 +1,177 @@
+{
+ "split": "val",
+ "method": "dp3d_c geometric pipeline (fast_binary_auto mask, number=seed)",
+ "mask_source": "fast_binary_auto",
+ "number": "seed",
+ "config_stage2": {
+  "seed_mode": "midc",
+  "seed_cap": 0.4,
+  "refine": 1,
+  "number": "seed",
+  "flow": "voronoi",
+  "presence": true,
+  "n_min": null,
+  "dmax_min": null,
+  "sb_min": null,
+  "gap_f": 1.55,
+  "clean": true
+ },
+ "config_hash": "c9187cc6d62ae57f",
+ "created_at": "2026-11-13T10:38:21+08:00",
+ "n_cases": 12,
+ "n_gt_teeth": 155,
+ "n_hit": 124,
+ "recall": 0.8,
+ "dice_macro": 0.736032,
+ "dice_micro": 0.930542,
+ "hd95_mm": 2.534865,
+ "latency_s_mean": 0.108085,
+ "latency_s_total": 1.297024,
+ "per_case": [
+  {
+   "case": "013Z8U5Z_lower",
+   "n_gt_teeth": 12,
+   "n_hit": 12,
+   "dice_macro": 0.860631,
+   "dice_micro": 0.92243,
+   "hd95_mm": 1.218799,
+   "recall": 1.0,
+   "latency_s": 0.07684160000644624,
+   "missed_fdi": []
+  },
+  {
+   "case": "013Z8U5Z_upper",
+   "n_gt_teeth": 12,
+   "n_hit": 11,
+   "dice_macro": 0.819813,
+   "dice_micro": 0.926091,
+   "hd95_mm": 1.751335,
+   "recall": 0.916667,
+   "latency_s": 0.08213450000039302,
+   "missed_fdi": []
+  },
+  {
+   "case": "0140XF2Z_lower",
+   "n_gt_teeth": 14,
+   "n_hit": 14,
+   "dice_macro": 0.873669,
+   "dice_micro": 0.946049,
+   "hd95_mm": 1.203042,
+   "recall": 1.0,
+   "latency_s": 0.14811360000021523,
+   "missed_fdi": []
+  },
+  {
+   "case": "0140XF2Z_upper",
+   "n_gt_teeth": 12,
+   "n_hit": 4,
+   "dice_macro": 0.417592,
+   "dice_micro": 0.954205,
+   "hd95_mm": 4.90398,
+   "recall": 0.333333,
+   "latency_s": 0.15124829999695066,
+   "missed_fdi": [
+    15,
+    17,
+    25,
+    27
+   ]
+  },
+  {
+   "case": "0145NKWZ_lower",
+   "n_gt_teeth": 14,
+   "n_hit": 13,
+   "dice_macro": 0.77184,
+   "dice_micro": 0.94252,
+   "hd95_mm": 2.411855,
+   "recall": 0.928571,
+   "latency_s": 0.11618859999725828,
+   "missed_fdi": []
+  },
+  {
+   "case": "0145NKWZ_upper",
+   "n_gt_teeth": 13,
+   "n_hit": 10,
+   "dice_macro": 0.711002,
+   "dice_micro": 0.929461,
+   "hd95_mm": 3.18145,
+   "recall": 0.769231,
+   "latency_s": 0.09835590000147931,
+   "missed_fdi": [
+    27
+   ]
+  },
+  {
+   "case": "014RZJT4_lower",
+   "n_gt_teeth": 14,
+   "n_hit": 12,
+   "dice_macro": 0.777058,
+   "dice_micro": 0.917922,
+   "hd95_mm": 2.338208,
+   "recall": 0.857143,
+   "latency_s": 0.08612839999841526,
+   "missed_fdi": []
+  },
+  {
+   "case": "014RZJT4_upper",
+   "n_gt_teeth": 13,
+   "n_hit": 9,
+   "dice_macro": 0.698378,
+   "dice_micro": 0.921191,
+   "hd95_mm": 3.641316,
+   "recall": 0.692308,
+   "latency_s": 0.07759729999816045,
+   "missed_fdi": []
+  },
+  {
+   "case": "014RZUKF_lower",
+   "n_gt_teeth": 12,
+   "n_hit": 12,
+   "dice_macro": 0.861755,
+   "dice_micro": 0.923591,
+   "hd95_mm": 1.081115,
+   "recall": 1.0,
+   "latency_s": 0.10287830000015674,
+   "missed_fdi": []
+  },
+  {
+   "case": "014RZUKF_upper",
+   "n_gt_teeth": 12,
+   "n_hit": 8,
+   "dice_macro": 0.620515,
+   "dice_micro": 0.934644,
+   "hd95_mm": 3.094533,
+   "recall": 0.666667,
+   "latency_s": 0.11170150000543799,
+   "missed_fdi": [
+    15,
+    26
+   ]
+  },
+  {
+   "case": "014ZWMZ8_lower",
+   "n_gt_teeth": 13,
+   "n_hit": 8,
+   "dice_macro": 0.670042,
+   "dice_micro": 0.923735,
+   "hd95_mm": 3.214546,
+   "recall": 0.615385,
+   "latency_s": 0.12008870000136085,
+   "missed_fdi": []
+  },
+  {
+   "case": "014ZWMZ8_upper",
+   "n_gt_teeth": 14,
+   "n_hit": 11,
+   "dice_macro": 0.750089,
+   "dice_micro": 0.924668,
+   "hd95_mm": 2.378197,
+   "recall": 0.785714,
+   "latency_s": 0.12574739999399753,
+   "missed_fdi": [
+    27
+   ]
+  }
+ ],
+ "notes": "A 收尾定稿重跑：configs/run.yaml number=seed，frozen 用 fused(mask_inst) 掩膜；val 无 fused 产物（mask_inst 只覆盖 frozen 24 例），故 val 用 mask_fast_binary。"
+}

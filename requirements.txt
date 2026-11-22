@@ -1,0 +1,12 @@
+# C 的几何通路只需 numpy；画图另需 matplotlib。
+# B 的训练与推理需要 torch；完整环境也可使用 B_fastpath/environment.yml。
+numpy>=1.24
+matplotlib>=3.8
+scipy>=1.10
+pyyaml>=6.0
+torch>=2.2
+torchvision>=0.17
+trimesh>=4.0
+scikit-learn>=1.3
+pandas>=2.1
+tqdm>=4.66

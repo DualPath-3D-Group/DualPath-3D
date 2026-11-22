@@ -1,0 +1,408 @@
+{
+  "meta": {
+    "project": "DualPath-3D",
+    "split": "frozen",
+    "report_eligible": true,
+    "n_pids_in_split": 24,
+    "n_evaluated": 24,
+    "n_skipped": 0,
+    "skipped": [],
+    "pred_dir": "C:\\Users\\18474\\Desktop\\3D视觉\\3d大作业\\DualPath3D_B\\DualPath3D\\results\\mask_fast",
+    "iou_thr": 0.5,
+    "latency_log_samples": 24,
+    "thresholds": {
+      "recall": 0.95,
+      "latency_s": 2.0,
+      "dice": 0.5,
+      "hd95_mm": 1.0
+    },
+    "commit": "no-git",
+    "config_hash": "727dbe7c55eeb3a1",
+    "timestamp": "2026-10-16T21:13:17Z",
+    "note": "阈值一栏是判定线，不是实测值；达标线与数字以基线跑通后第一次实测为准"
+  },
+  "results": [
+    {
+      "metric": "dice_macro",
+      "value": 0.744834,
+      "unit": "ratio",
+      "n": 24,
+      "commit": "no-git",
+      "config_hash": "727dbe7c55eeb3a1",
+      "timestamp": "2026-10-16T21:13:17Z",
+      "std": 0.178108,
+      "min": 0.28719,
+      "max": 0.898131
+    },
+    {
+      "metric": "dice_micro",
+      "value": 0.916289,
+      "unit": "ratio",
+      "n": 24,
+      "commit": "no-git",
+      "config_hash": "727dbe7c55eeb3a1",
+      "timestamp": "2026-10-16T21:13:17Z",
+      "std": 0.012135,
+      "min": 0.898234,
+      "max": 0.938967
+    },
+    {
+      "metric": "hd95_mm",
+      "value": 2.499287,
+      "unit": "mm",
+      "n": 24,
+      "commit": "no-git",
+      "config_hash": "727dbe7c55eeb3a1",
+      "timestamp": "2026-10-16T21:13:17Z",
+      "std": 1.686521,
+      "min": 1.111457,
+      "max": 6.806354
+    },
+    {
+      "metric": "recall",
+      "value": 0.822548,
+      "unit": "ratio",
+      "n": 24,
+      "commit": "no-git",
+      "config_hash": "727dbe7c55eeb3a1",
+      "timestamp": "2026-10-16T21:13:17Z",
+      "std": 0.23996,
+      "min": 0.2,
+      "max": 1.0
+    },
+    {
+      "metric": "latency_s",
+      "value": 0.305073,
+      "unit": "s/case",
+      "n": 24,
+      "commit": "no-git",
+      "config_hash": "727dbe7c55eeb3a1",
+      "timestamp": "2026-10-16T21:13:17Z",
+      "std": 0.108812,
+      "min": 0.180253,
+      "max": 0.755622
+    }
+  ],
+  "per_case": [
+    {
+      "pid": "01328DDN_lower",
+      "dice_macro": 0.679664,
+      "dice_micro": 0.923165,
+      "hd95_mm": 3.00398,
+      "recall": 0.642857,
+      "n_gt_teeth": 14,
+      "n_hit": 9,
+      "missed_fdi": [
+        47
+      ],
+      "failures": [
+        "missing_fdi:47",
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "01328DDN_upper",
+      "dice_macro": 0.79659,
+      "dice_micro": 0.933333,
+      "hd95_mm": 2.243857,
+      "recall": 0.857143,
+      "n_gt_teeth": 14,
+      "n_hit": 12,
+      "missed_fdi": [],
+      "failures": [
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "01346914_lower",
+      "dice_macro": 0.83304,
+      "dice_micro": 0.907782,
+      "hd95_mm": 1.373862,
+      "recall": 1.0,
+      "n_gt_teeth": 12,
+      "n_hit": 12,
+      "missed_fdi": [],
+      "failures": []
+    },
+    {
+      "pid": "01346914_upper",
+      "dice_macro": 0.865795,
+      "dice_micro": 0.903732,
+      "hd95_mm": 1.36835,
+      "recall": 1.0,
+      "n_gt_teeth": 12,
+      "n_hit": 12,
+      "missed_fdi": [],
+      "failures": []
+    },
+    {
+      "pid": "013JX8W4_lower",
+      "dice_macro": 0.873365,
+      "dice_micro": 0.907926,
+      "hd95_mm": 1.274991,
+      "recall": 1.0,
+      "n_gt_teeth": 12,
+      "n_hit": 12,
+      "missed_fdi": [],
+      "failures": []
+    },
+    {
+      "pid": "013JX8W4_upper",
+      "dice_macro": 0.397434,
+      "dice_micro": 0.904801,
+      "hd95_mm": 6.201214,
+      "recall": 0.357143,
+      "n_gt_teeth": 14,
+      "n_hit": 5,
+      "missed_fdi": [
+        17,
+        27
+      ],
+      "failures": [
+        "missing_fdi:17,27",
+        "low_dice_macro",
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "013NUWYR_lower",
+      "dice_macro": 0.32449,
+      "dice_micro": 0.912626,
+      "hd95_mm": 6.391475,
+      "recall": 0.266667,
+      "n_gt_teeth": 15,
+      "n_hit": 4,
+      "missed_fdi": [
+        38,
+        48
+      ],
+      "failures": [
+        "missing_fdi:38,48",
+        "low_dice_macro",
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "013NUWYR_upper",
+      "dice_macro": 0.28719,
+      "dice_micro": 0.938967,
+      "hd95_mm": 6.806354,
+      "recall": 0.2,
+      "n_gt_teeth": 15,
+      "n_hit": 3,
+      "missed_fdi": [
+        17,
+        28
+      ],
+      "failures": [
+        "missing_fdi:17,28",
+        "low_dice_macro",
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "013NXHPV_lower",
+      "dice_macro": 0.641672,
+      "dice_micro": 0.925886,
+      "hd95_mm": 3.402182,
+      "recall": 0.714286,
+      "n_gt_teeth": 14,
+      "n_hit": 10,
+      "missed_fdi": [
+        47
+      ],
+      "failures": [
+        "missing_fdi:47",
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "013NXHPV_upper",
+      "dice_macro": 0.869735,
+      "dice_micro": 0.937057,
+      "hd95_mm": 1.552405,
+      "recall": 1.0,
+      "n_gt_teeth": 14,
+      "n_hit": 14,
+      "missed_fdi": [],
+      "failures": []
+    },
+    {
+      "pid": "0148VUFR_lower",
+      "dice_macro": 0.776021,
+      "dice_micro": 0.907133,
+      "hd95_mm": 1.94638,
+      "recall": 0.923077,
+      "n_gt_teeth": 13,
+      "n_hit": 12,
+      "missed_fdi": [
+        37
+      ],
+      "failures": [
+        "missing_fdi:37",
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "0148VUFR_upper",
+      "dice_macro": 0.86714,
+      "dice_micro": 0.898234,
+      "hd95_mm": 1.464989,
+      "recall": 1.0,
+      "n_gt_teeth": 14,
+      "n_hit": 14,
+      "missed_fdi": [],
+      "failures": []
+    },
+    {
+      "pid": "014JUMCF_lower",
+      "dice_macro": 0.876825,
+      "dice_micro": 0.927714,
+      "hd95_mm": 1.130117,
+      "recall": 1.0,
+      "n_gt_teeth": 12,
+      "n_hit": 12,
+      "missed_fdi": [],
+      "failures": []
+    },
+    {
+      "pid": "014JUMCF_upper",
+      "dice_macro": 0.88224,
+      "dice_micro": 0.910153,
+      "hd95_mm": 1.304985,
+      "recall": 1.0,
+      "n_gt_teeth": 12,
+      "n_hit": 12,
+      "missed_fdi": [],
+      "failures": []
+    },
+    {
+      "pid": "014JV25R_lower",
+      "dice_macro": 0.574513,
+      "dice_micro": 0.914927,
+      "hd95_mm": 3.075457,
+      "recall": 0.642857,
+      "n_gt_teeth": 14,
+      "n_hit": 9,
+      "missed_fdi": [
+        47
+      ],
+      "failures": [
+        "missing_fdi:47",
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "014JV25R_upper",
+      "dice_macro": 0.819944,
+      "dice_micro": 0.926304,
+      "hd95_mm": 1.954199,
+      "recall": 0.916667,
+      "n_gt_teeth": 12,
+      "n_hit": 11,
+      "missed_fdi": [],
+      "failures": [
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "014WKP6A_lower",
+      "dice_macro": 0.866698,
+      "dice_micro": 0.900982,
+      "hd95_mm": 1.147619,
+      "recall": 1.0,
+      "n_gt_teeth": 12,
+      "n_hit": 12,
+      "missed_fdi": [],
+      "failures": []
+    },
+    {
+      "pid": "014WKP6A_upper",
+      "dice_macro": 0.63411,
+      "dice_micro": 0.92213,
+      "hd95_mm": 3.900657,
+      "recall": 0.692308,
+      "n_gt_teeth": 13,
+      "n_hit": 9,
+      "missed_fdi": [],
+      "failures": [
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "014Z13Z2_lower",
+      "dice_macro": 0.829351,
+      "dice_micro": 0.899758,
+      "hd95_mm": 1.474884,
+      "recall": 0.909091,
+      "n_gt_teeth": 11,
+      "n_hit": 10,
+      "missed_fdi": [],
+      "failures": [
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "014Z13Z2_upper",
+      "dice_macro": 0.898131,
+      "dice_micro": 0.901081,
+      "hd95_mm": 1.111457,
+      "recall": 1.0,
+      "n_gt_teeth": 10,
+      "n_hit": 10,
+      "missed_fdi": [],
+      "failures": []
+    },
+    {
+      "pid": "01533UH2_lower",
+      "dice_macro": 0.744198,
+      "dice_micro": 0.917791,
+      "hd95_mm": 2.735862,
+      "recall": 0.785714,
+      "n_gt_teeth": 14,
+      "n_hit": 11,
+      "missed_fdi": [
+        47
+      ],
+      "failures": [
+        "missing_fdi:47",
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "01533UH2_upper",
+      "dice_macro": 0.892095,
+      "dice_micro": 0.919761,
+      "hd95_mm": 1.263154,
+      "recall": 1.0,
+      "n_gt_teeth": 14,
+      "n_hit": 14,
+      "missed_fdi": [],
+      "failures": []
+    },
+    {
+      "pid": "01558X1D_lower",
+      "dice_macro": 0.778651,
+      "dice_micro": 0.91779,
+      "hd95_mm": 2.413842,
+      "recall": 0.833333,
+      "n_gt_teeth": 12,
+      "n_hit": 10,
+      "missed_fdi": [],
+      "failures": [
+        "low_recall"
+      ]
+    },
+    {
+      "pid": "01558X1D_upper",
+      "dice_macro": 0.867131,
+      "dice_micro": 0.931894,
+      "hd95_mm": 1.440614,
+      "recall": 1.0,
+      "n_gt_teeth": 12,
+      "n_hit": 12,
+      "missed_fdi": [],
+      "failures": []
+    }
+  ]
+}

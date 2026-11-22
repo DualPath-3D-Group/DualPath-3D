@@ -1,0 +1,1164 @@
+[
+ {
+  "n_vertices": 4971,
+  "n_gt_teeth": 12,
+  "n_hit": 10,
+  "dice_macro": 0.757609,
+  "dice_micro": 0.92243,
+  "hd95_mm": 1.961763,
+  "hd95_n": 12,
+  "recall": 0.833333,
+  "missed_fdi": [],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 33,
+    "best_iou": 0.415584,
+    "hit": false
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 31,
+    "best_iou": 0.628378,
+    "hit": true
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 35,
+    "best_iou": 0.632479,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 46,
+    "best_iou": 0.869318,
+    "hit": true
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 45,
+    "best_iou": 0.5,
+    "hit": true
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 34,
+    "best_iou": 0.444444,
+    "hit": false
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 36,
+    "best_iou": 0.759207,
+    "hit": true
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 44,
+    "best_iou": 0.732394,
+    "hit": true
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 43,
+    "best_iou": 0.699029,
+    "hit": true
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 42,
+    "best_iou": 0.614943,
+    "hit": true
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 32,
+    "best_iou": 0.5,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 41,
+    "best_iou": 0.686567,
+    "hit": true
+   }
+  ],
+  "failures": [
+   "low_recall"
+  ],
+  "pid": "013Z8U5Z_lower",
+  "wall_s": 0.09277224540710449
+ },
+ {
+  "n_vertices": 4860,
+  "n_gt_teeth": 12,
+  "n_hit": 12,
+  "dice_macro": 0.803739,
+  "dice_micro": 0.926091,
+  "hd95_mm": 1.975807,
+  "hd95_n": 12,
+  "recall": 1.0,
+  "missed_fdi": [],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 12,
+    "best_iou": 0.686391,
+    "hit": true
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 11,
+    "best_iou": 0.802548,
+    "hit": true
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 16,
+    "best_iou": 0.686469,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 26,
+    "best_iou": 0.654028,
+    "hit": true
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 14,
+    "best_iou": 0.59322,
+    "hit": true
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 15,
+    "best_iou": 0.536842,
+    "hit": true
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 25,
+    "best_iou": 0.731183,
+    "hit": true
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 21,
+    "best_iou": 0.736842,
+    "hit": true
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 22,
+    "best_iou": 0.766082,
+    "hit": true
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 24,
+    "best_iou": 0.553719,
+    "hit": true
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 23,
+    "best_iou": 0.738318,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 13,
+    "best_iou": 0.631148,
+    "hit": true
+   }
+  ],
+  "failures": [],
+  "pid": "013Z8U5Z_upper",
+  "wall_s": 0.07726812362670898
+ },
+ {
+  "n_vertices": 4962,
+  "n_gt_teeth": 14,
+  "n_hit": 14,
+  "dice_macro": 0.84643,
+  "dice_micro": 0.946049,
+  "hd95_mm": 1.309763,
+  "hd95_n": 14,
+  "recall": 1.0,
+  "missed_fdi": [],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 33,
+    "best_iou": 0.775,
+    "hit": true
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 41,
+    "best_iou": 0.561644,
+    "hit": true
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 42,
+    "best_iou": 0.620112,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 34,
+    "best_iou": 0.825472,
+    "hit": true
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 32,
+    "best_iou": 0.662722,
+    "hit": true
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 31,
+    "best_iou": 0.669492,
+    "hit": true
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 35,
+    "best_iou": 0.781513,
+    "hit": true
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 36,
+    "best_iou": 0.658892,
+    "hit": true
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 44,
+    "best_iou": 0.884793,
+    "hit": true
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 45,
+    "best_iou": 0.805195,
+    "hit": true
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 46,
+    "best_iou": 0.811258,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 37,
+    "best_iou": 0.715818,
+    "hit": true
+   },
+   {
+    "gt_instance": 13,
+    "fdi": 43,
+    "best_iou": 0.789773,
+    "hit": true
+   },
+   {
+    "gt_instance": 14,
+    "fdi": 47,
+    "best_iou": 0.835391,
+    "hit": true
+   }
+  ],
+  "failures": [],
+  "pid": "0140XF2Z_lower",
+  "wall_s": 0.0920708179473877
+ },
+ {
+  "n_vertices": 4954,
+  "n_gt_teeth": 12,
+  "n_hit": 3,
+  "dice_macro": 0.271394,
+  "dice_micro": 0.954205,
+  "hd95_mm": 8.255322,
+  "hd95_n": 8,
+  "recall": 0.25,
+  "missed_fdi": [
+   16,
+   17,
+   26,
+   27
+  ],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 26,
+    "best_iou": 0.0,
+    "hit": false
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 11,
+    "best_iou": 0.532787,
+    "hit": true
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 21,
+    "best_iou": 0.741758,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 12,
+    "best_iou": 0.303571,
+    "hit": false
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 14,
+    "best_iou": 0.183801,
+    "hit": false
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 24,
+    "best_iou": 0.012876,
+    "hit": false
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 16,
+    "best_iou": 0.0,
+    "hit": false
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 25,
+    "best_iou": 0.0,
+    "hit": false
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 27,
+    "best_iou": 0.0,
+    "hit": false
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 22,
+    "best_iou": 0.820359,
+    "hit": true
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 15,
+    "best_iou": 0.00487,
+    "hit": false
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 17,
+    "best_iou": 0.0,
+    "hit": false
+   }
+  ],
+  "failures": [
+   "missing_fdi:16,17,26,27",
+   "low_dice_macro",
+   "low_recall"
+  ],
+  "pid": "0140XF2Z_upper",
+  "wall_s": 0.08256840705871582
+ },
+ {
+  "n_vertices": 4901,
+  "n_gt_teeth": 14,
+  "n_hit": 13,
+  "dice_macro": 0.806452,
+  "dice_micro": 0.94252,
+  "hd95_mm": 1.881196,
+  "hd95_n": 14,
+  "recall": 0.928571,
+  "missed_fdi": [],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 37,
+    "best_iou": 0.687273,
+    "hit": true
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 46,
+    "best_iou": 0.657143,
+    "hit": true
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 35,
+    "best_iou": 0.691892,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 34,
+    "best_iou": 0.876923,
+    "hit": true
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 47,
+    "best_iou": 0.635338,
+    "hit": true
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 32,
+    "best_iou": 0.593407,
+    "hit": true
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 41,
+    "best_iou": 0.662651,
+    "hit": true
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 42,
+    "best_iou": 0.631902,
+    "hit": true
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 36,
+    "best_iou": 0.669643,
+    "hit": true
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 43,
+    "best_iou": 0.711009,
+    "hit": true
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 33,
+    "best_iou": 0.721212,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 44,
+    "best_iou": 0.842105,
+    "hit": true
+   },
+   {
+    "gt_instance": 13,
+    "fdi": 31,
+    "best_iou": 0.466667,
+    "hit": false
+   },
+   {
+    "gt_instance": 14,
+    "fdi": 45,
+    "best_iou": 0.722826,
+    "hit": true
+   }
+  ],
+  "failures": [
+   "low_recall"
+  ],
+  "pid": "0145NKWZ_lower",
+  "wall_s": 0.08687114715576172
+ },
+ {
+  "n_vertices": 4861,
+  "n_gt_teeth": 13,
+  "n_hit": 10,
+  "dice_macro": 0.696008,
+  "dice_micro": 0.929461,
+  "hd95_mm": 3.526815,
+  "hd95_n": 12,
+  "recall": 0.769231,
+  "missed_fdi": [
+   27
+  ],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 22,
+    "best_iou": 0.668966,
+    "hit": true
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 24,
+    "best_iou": 0.569507,
+    "hit": true
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 15,
+    "best_iou": 0.689655,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 21,
+    "best_iou": 0.809524,
+    "hit": true
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 16,
+    "best_iou": 0.429078,
+    "hit": false
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 27,
+    "best_iou": 0.0,
+    "hit": false
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 14,
+    "best_iou": 0.759434,
+    "hit": true
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 12,
+    "best_iou": 0.596491,
+    "hit": true
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 13,
+    "best_iou": 0.771605,
+    "hit": true
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 26,
+    "best_iou": 0.331002,
+    "hit": false
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 17,
+    "best_iou": 0.504918,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 11,
+    "best_iou": 0.700599,
+    "hit": true
+   },
+   {
+    "gt_instance": 13,
+    "fdi": 23,
+    "best_iou": 0.590517,
+    "hit": true
+   }
+  ],
+  "failures": [
+   "missing_fdi:27",
+   "low_recall"
+  ],
+  "pid": "0145NKWZ_upper",
+  "wall_s": 0.08859014511108398
+ },
+ {
+  "n_vertices": 4921,
+  "n_gt_teeth": 14,
+  "n_hit": 11,
+  "dice_macro": 0.734518,
+  "dice_micro": 0.917922,
+  "hd95_mm": 2.746881,
+  "hd95_n": 14,
+  "recall": 0.785714,
+  "missed_fdi": [],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 32,
+    "best_iou": 0.608974,
+    "hit": true
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 46,
+    "best_iou": 0.585616,
+    "hit": true
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 41,
+    "best_iou": 0.61194,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 45,
+    "best_iou": 0.776042,
+    "hit": true
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 36,
+    "best_iou": 0.571875,
+    "hit": true
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 34,
+    "best_iou": 0.449761,
+    "hit": false
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 33,
+    "best_iou": 0.462428,
+    "hit": false
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 42,
+    "best_iou": 0.674419,
+    "hit": true
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 37,
+    "best_iou": 0.582677,
+    "hit": true
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 43,
+    "best_iou": 0.793939,
+    "hit": true
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 35,
+    "best_iou": 0.537313,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 44,
+    "best_iou": 0.843373,
+    "hit": true
+   },
+   {
+    "gt_instance": 13,
+    "fdi": 31,
+    "best_iou": 0.594771,
+    "hit": true
+   },
+   {
+    "gt_instance": 14,
+    "fdi": 47,
+    "best_iou": 0.247706,
+    "hit": false
+   }
+  ],
+  "failures": [
+   "low_recall"
+  ],
+  "pid": "014RZJT4_lower",
+  "wall_s": 0.08548283576965332
+ },
+ {
+  "n_vertices": 4964,
+  "n_gt_teeth": 13,
+  "n_hit": 10,
+  "dice_macro": 0.721892,
+  "dice_micro": 0.921191,
+  "hd95_mm": 3.373367,
+  "hd95_n": 13,
+  "recall": 0.769231,
+  "missed_fdi": [],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 25,
+    "best_iou": 0.607595,
+    "hit": true
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 12,
+    "best_iou": 0.531792,
+    "hit": true
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 16,
+    "best_iou": 0.436735,
+    "hit": false
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 13,
+    "best_iou": 0.688525,
+    "hit": true
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 26,
+    "best_iou": 0.75,
+    "hit": true
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 11,
+    "best_iou": 0.572165,
+    "hit": true
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 15,
+    "best_iou": 0.565934,
+    "hit": true
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 21,
+    "best_iou": 0.680723,
+    "hit": true
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 24,
+    "best_iou": 0.804196,
+    "hit": true
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 14,
+    "best_iou": 0.496644,
+    "hit": false
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 22,
+    "best_iou": 0.676471,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 23,
+    "best_iou": 0.655914,
+    "hit": true
+   },
+   {
+    "gt_instance": 13,
+    "fdi": 17,
+    "best_iou": 0.135484,
+    "hit": false
+   }
+  ],
+  "failures": [
+   "low_recall"
+  ],
+  "pid": "014RZJT4_upper",
+  "wall_s": 0.07990217208862305
+ },
+ {
+  "n_vertices": 4894,
+  "n_gt_teeth": 12,
+  "n_hit": 6,
+  "dice_macro": 0.503678,
+  "dice_micro": 0.923591,
+  "hd95_mm": 3.898733,
+  "hd95_n": 11,
+  "recall": 0.5,
+  "missed_fdi": [
+   36
+  ],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 33,
+    "best_iou": 0.218659,
+    "hit": false
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 36,
+    "best_iou": 0.0,
+    "hit": false
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 43,
+    "best_iou": 0.584746,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 31,
+    "best_iou": 0.415323,
+    "hit": false
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 41,
+    "best_iou": 0.506944,
+    "hit": true
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 44,
+    "best_iou": 0.539749,
+    "hit": true
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 34,
+    "best_iou": 0.126801,
+    "hit": false
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 45,
+    "best_iou": 0.677273,
+    "hit": true
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 35,
+    "best_iou": 0.027484,
+    "hit": false
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 42,
+    "best_iou": 0.565217,
+    "hit": true
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 46,
+    "best_iou": 0.881657,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 32,
+    "best_iou": 0.137037,
+    "hit": false
+   }
+  ],
+  "failures": [
+   "missing_fdi:36",
+   "low_recall"
+  ],
+  "pid": "014RZUKF_lower",
+  "wall_s": 0.08571410179138184
+ },
+ {
+  "n_vertices": 4939,
+  "n_gt_teeth": 12,
+  "n_hit": 8,
+  "dice_macro": 0.626347,
+  "dice_micro": 0.934644,
+  "hd95_mm": 3.209255,
+  "hd95_n": 10,
+  "recall": 0.666667,
+  "missed_fdi": [
+   16,
+   26
+  ],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 16,
+    "best_iou": 0.0,
+    "hit": false
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 26,
+    "best_iou": 0.0,
+    "hit": false
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 23,
+    "best_iou": 0.762238,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 24,
+    "best_iou": 0.756098,
+    "hit": true
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 13,
+    "best_iou": 0.786207,
+    "hit": true
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 14,
+    "best_iou": 0.652778,
+    "hit": true
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 15,
+    "best_iou": 0.243038,
+    "hit": false
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 25,
+    "best_iou": 0.311239,
+    "hit": false
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 21,
+    "best_iou": 0.686486,
+    "hit": true
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 22,
+    "best_iou": 0.708609,
+    "hit": true
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 12,
+    "best_iou": 0.64,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 11,
+    "best_iou": 0.715847,
+    "hit": true
+   }
+  ],
+  "failures": [
+   "missing_fdi:16,26",
+   "low_recall"
+  ],
+  "pid": "014RZUKF_upper",
+  "wall_s": 0.08025240898132324
+ },
+ {
+  "n_vertices": 4931,
+  "n_gt_teeth": 13,
+  "n_hit": 8,
+  "dice_macro": 0.672241,
+  "dice_micro": 0.923735,
+  "hd95_mm": 3.346436,
+  "hd95_n": 13,
+  "recall": 0.615385,
+  "missed_fdi": [],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 35,
+    "best_iou": 0.460481,
+    "hit": false
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 33,
+    "best_iou": 0.330961,
+    "hit": false
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 46,
+    "best_iou": 0.755991,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 36,
+    "best_iou": 0.506297,
+    "hit": true
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 44,
+    "best_iou": 0.633205,
+    "hit": true
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 34,
+    "best_iou": 0.231788,
+    "hit": false
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 31,
+    "best_iou": 0.525641,
+    "hit": true
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 43,
+    "best_iou": 0.705628,
+    "hit": true
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 41,
+    "best_iou": 0.664286,
+    "hit": true
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 45,
+    "best_iou": 0.744681,
+    "hit": true
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 42,
+    "best_iou": 0.72973,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 37,
+    "best_iou": 0.223077,
+    "hit": false
+   },
+   {
+    "gt_instance": 13,
+    "fdi": 32,
+    "best_iou": 0.388626,
+    "hit": false
+   }
+  ],
+  "failures": [
+   "low_recall"
+  ],
+  "pid": "014ZWMZ8_lower",
+  "wall_s": 0.08729004859924316
+ },
+ {
+  "n_vertices": 4867,
+  "n_gt_teeth": 14,
+  "n_hit": 12,
+  "dice_macro": 0.748012,
+  "dice_micro": 0.924668,
+  "hd95_mm": 2.820753,
+  "hd95_n": 13,
+  "recall": 0.857143,
+  "missed_fdi": [
+   27
+  ],
+  "per_tooth": [
+   {
+    "gt_instance": 1,
+    "fdi": 16,
+    "best_iou": 0.562044,
+    "hit": true
+   },
+   {
+    "gt_instance": 2,
+    "fdi": 23,
+    "best_iou": 0.696296,
+    "hit": true
+   },
+   {
+    "gt_instance": 3,
+    "fdi": 26,
+    "best_iou": 0.671598,
+    "hit": true
+   },
+   {
+    "gt_instance": 4,
+    "fdi": 15,
+    "best_iou": 0.635945,
+    "hit": true
+   },
+   {
+    "gt_instance": 5,
+    "fdi": 25,
+    "best_iou": 0.69,
+    "hit": true
+   },
+   {
+    "gt_instance": 6,
+    "fdi": 22,
+    "best_iou": 0.711111,
+    "hit": true
+   },
+   {
+    "gt_instance": 7,
+    "fdi": 14,
+    "best_iou": 0.598901,
+    "hit": true
+   },
+   {
+    "gt_instance": 8,
+    "fdi": 24,
+    "best_iou": 0.786517,
+    "hit": true
+   },
+   {
+    "gt_instance": 9,
+    "fdi": 11,
+    "best_iou": 0.757576,
+    "hit": true
+   },
+   {
+    "gt_instance": 10,
+    "fdi": 13,
+    "best_iou": 0.858065,
+    "hit": true
+   },
+   {
+    "gt_instance": 11,
+    "fdi": 21,
+    "best_iou": 0.789189,
+    "hit": true
+   },
+   {
+    "gt_instance": 12,
+    "fdi": 12,
+    "best_iou": 0.789474,
+    "hit": true
+   },
+   {
+    "gt_instance": 13,
+    "fdi": 27,
+    "best_iou": 0.0,
+    "hit": false
+   },
+   {
+    "gt_instance": 14,
+    "fdi": 17,
+    "best_iou": 0.347826,
+    "hit": false
+   }
+  ],
+  "failures": [
+   "missing_fdi:27",
+   "low_recall"
+  ],
+  "pid": "014ZWMZ8_upper",
+  "wall_s": 0.08317303657531738
+ }
+]

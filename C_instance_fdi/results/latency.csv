@@ -1,0 +1,13 @@
+pid,method,seconds,split
+013Z8U5Z_lower,pipeline,0.074,val
+013Z8U5Z_upper,pipeline,0.05,val
+0140XF2Z_lower,pipeline,0.0874,val
+0140XF2Z_upper,pipeline,0.0661,val
+0145NKWZ_lower,pipeline,0.0779,val
+0145NKWZ_upper,pipeline,0.0767,val
+014RZJT4_lower,pipeline,0.0714,val
+014RZJT4_upper,pipeline,0.0531,val
+014RZUKF_lower,pipeline,0.0704,val
+014RZUKF_upper,pipeline,0.0552,val
+014ZWMZ8_lower,pipeline,0.0785,val
+014ZWMZ8_upper,pipeline,0.0701,val

@@ -1,0 +1,6 @@
+# 阶段二（成员 C）运行依赖。
+# 只用到 numpy；画图额外需要 matplotlib。测试环境：Python 3.11 / numpy 2.x
+# / matplotlib 3.11.2（Windows 11）。没有 scipy、没有 torch——全部几何算法
+# 都是纯 numpy + heapq 手写，方便在没有 GPU 的机器上复现。
+numpy>=1.23
+matplotlib>=3.7

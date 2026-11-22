@@ -1,0 +1,78 @@
+# =============================================================================
+# DualPath-3D 数据制备配置 —— 唯一数据口径来源（A 负责维护）
+#
+# 约定：所有数据相关的路径、阈值、划分比例只写在这里，脚本里不得内联硬编码。
+# 三周口径：max_cases 默认 300，不做全量 1200 例训练（见 04 第〇节范围压缩清单）。
+# =============================================================================
+project: DualPath-3D
+dataset: teeth3ds            # 主选 D1 Teeth3DS / 3DTeethSeg'22
+fallback_dataset: medmnist3d # 兜底 D14，24 小时内切 D12、48 小时内切 D14+D17
+source: local                # local = 读 raw_dir 下的真数据；synthetic = 离线自造小样本
+
+# --- 路径（相对仓库根 = D:\DualPath3D\；可用 --raw-dir 显式覆盖） ---
+raw_dir: data/raw/teeth3ds_subset
+raw_dir_fallback: data/raw/medmnist3d_subset
+interim_dir: data/interim
+processed_dir: data/processed
+splits_dir: data/splits
+docs_dir: docs
+reports_dir: reports
+
+# --- 网格统一规格（04 第 4 阶段：统一到约 1 万面） ---
+target_faces: 10000
+min_faces: 200
+align_center: true
+scale_to_mm: 1.0
+keep_original_if_below_target: true
+
+# --- 规模上限（三周口径） ---
+max_cases: 300
+max_cases_fallback: 20
+
+# --- 患者级划分（防泄漏：同一患者不得跨划分） ---
+split:
+  train: 0.70
+  val: 0.10
+  frozen_test: 0.20
+  seed: 20261012
+
+# --- 离线自造样本（--source synthetic 时生效；只用于链路验证，不是任何指标口径） ---
+synthetic:
+  n_cases: 8
+  seed: 20261012
+  fdi_list: [11, 12, 13, 14, 15, 16]
+  tooth_rows: 25
+  tooth_cols: 40
+  tooth_radius_mm: 4.5
+  arch_radius_mm: 18.0
+  gum_rows: 4
+  gum_cols: 60
+  pred_drop_prob: 0.18
+  pred_jitter_ratio: 0.06
+  latency_base_s: 1.2
+  latency_jitter_s: 0.25
+
+# --- 数据可获取性实测（W1 第一天，--check-availability 用） ---
+# 每个 URL 都带着「它证明什么」，不是随手凑数的入口：
+#   - 官方页/主节点：证明「入口存在且无需账号」（但 200 不等于里面有数据）
+#   - children 子组件：证明「数据挂在子组件上」——主节点 osfstorage 里只有划分清单与许可
+#   - download/vr38s：官方 4 MB 小样本直链，探测它返回的是不是真 ZIP 归档，
+#     用来机器验证「匿名能不能真的下到文件」（这是最容易误判的一条判据）
+availability:
+  timeout_s: 20
+  urls:
+    - https://crns-smartvision.github.io/teeth3ds/
+    - https://api.osf.io/v2/nodes/xctdy/files/osfstorage/
+    - https://api.osf.io/v2/nodes/xctdy/children/
+    - https://osf.io/xctdy/
+    - https://osf.io/download/vr38s/
+    - https://doi.org/10.6084/m9.figshare.12423872
+    - https://medmnist.com/
+
+# --- 许可与引用（写进 docs/data_license.md，报告引用格式以此为准） ---
+license:
+  primary_name: CC BY-NC-ND 4.0
+  primary_note: ND 条款禁止发布基于该数据改造的数据集；本项目只开源代码与脚本，数据引用官方链接
+  secondary_name: CC BY 4.0
+  secondary_note: figshare PSI 颅面 CT，免注册
+  fallback_name: CC BY 4.0

@@ -1,0 +1,36 @@
+{
+  "package": "DualPath3D__D_展示创新交付",
+  "updated": "2026-11-15",
+  "purpose": "演示流程与界面数字的核对配置。演示页 demo/D_demo.html 内置同款数据（file:// 下 fetch 受限，页面不读取本文件）；本文件供讲稿核对、修改与走查使用。",
+  "case": {
+    "pid": "013NUWYR_upper",
+    "source": "冻结集真实病例（frozen_test 24 例之一）",
+    "story": "26 号牙被模型预测为 25"
+  },
+  "seats": [
+    { "role": "椅旁医生", "can": ["发起会诊", "标记疑问牙位", "最终确认"], "cannot": [], "layer": "误差层" },
+    { "role": "远程专家", "can": ["同步视角", "圈选需复核区域", "给出复核意见"], "cannot": ["替医生确认"], "layer": "切分层" },
+    { "role": "患者/家属", "can": ["查看授权视图", "阅读通俗说明", "知情确认"], "cannot": ["查看专业误差渲染"], "layer": "通俗说明层" },
+    { "role": "AI 助手", "can": ["局部提示融合改动", "给出数值依据"], "cannot": ["占据决策席位", "给出诊断结论"], "layer": "辅助提示浮层" }
+  ],
+  "steps": [
+    { "id": 1, "t_offset_s": 0,  "actor": "医生", "action": "请求复核 26 号牙（预测为 25）", "ui": "黄色编号错位标注 + 26→25 标签" },
+    { "id": 2, "t_offset_s": 12, "actor": "专家", "action": "接入并同步视角，圈选 26/27 边界可疑处", "ui": "绿色虚线圈 + 已同步至 3 端" },
+    { "id": 3, "t_offset_s": 28, "actor": "AI",   "action": "辅助提示融合改动面，建议人工确认编号", "ui": "脉冲热区 215 顶点 ≈ 0.2%" },
+    { "id": 4, "t_offset_s": 45, "actor": "患者", "action": "阅读通俗说明并知情确认", "ui": "紫色通俗说明气泡" },
+    { "id": 5, "t_offset_s": 60, "actor": "系统", "action": "生成会诊确认单（保留角色/时间/依据）", "ui": "医生确认/专家复核/患者知情 三状态" }
+  ],
+  "metrics_on_screen": [
+    { "value": "0.7112",  "meaning": "dice_macro，frozen 24 例（★1 头号数字）", "source_file": "results/metrics_source/metrics_frozen_seed.json" },
+    { "value": "0.9159",  "meaning": "dice_micro，定位质量补充口径", "source_file": "results/metrics_source/metrics_frozen_seed.json" },
+    { "value": "231/311", "meaning": "逐牙命中，micro 口径", "source_file": "results/metrics_source/metrics_frozen_seed.json" },
+    { "value": "1.23 s",  "meaning": "端到端墙钟/例（算法段 0.0565 s，不得混用）", "source_file": "D 包 metrics.json elapsed_s（29.51/24）" },
+    { "value": "215 ≈ 0.2%", "meaning": "融合改动顶点数/占比", "source_file": "D 包 metrics.json + run_report.md" },
+    { "value": "+0.0061", "meaning": "融合总体增益（1 正 4 微负 19 零）", "source_file": "D 包 metrics.json" }
+  ],
+  "boundaries": [
+    "展示原型，不接真实口扫仪/医院系统/多人实时后端",
+    "不说自动诊断、不说融合显著提升、不说医院验证",
+    "AI 卡片恒带辅助提示角标"
+  ]
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DualPath-3D · 一页式消融总表</title>
+<style>
+  :root{
+    --ink:#12161c; --ink2:#39424e; --line:#d6dbe2; --bg:#ffffff;
+    --accent:#c2410c; --accent2:#0f6d6a; --warn:#8a6d00;
+    --good:#1f6f43; --bad:#a32020; --soft:#f4f6f9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef1f5;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}
+  .page{width:1123px;height:794px;overflow:hidden;margin:0 auto;background:var(--bg);padding:14px 20px 12px;position:relative}
+  h1{font-size:17px;margin:0 0 1px;letter-spacing:.4px}
+  .sub{font-size:10.5px;color:var(--ink2);margin-bottom:8px}
+  .sub b{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .card{border:1px solid var(--line);border-radius:7px;padding:7px 9px 8px;background:#fff}
+  .card h2{font-size:11.5px;margin:0 0 5px;padding-bottom:4px;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:baseline}
+  .card h2 span{font-weight:400;font-size:9px;color:#7b8593;letter-spacing:.3px}
+  table{width:100%;border-collapse:collapse;font-size:10px}
+  th,td{padding:2.2px 4px;text-align:right;border-bottom:1px solid #eceff3;line-height:1.35}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:#6b7480;font-weight:600;font-size:9.5px;border-bottom:1px solid var(--line)}
+  tr.best td{background:#fff7ed;font-weight:600;color:var(--accent)}
+  tr.dim td{color:#98a1ad}
+  .bar{height:8px;border-radius:2px;background:#e5e9ef;position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+  .barwrap{display:grid;grid-template-columns:152px 1fr 44px;gap:6px;align-items:center;font-size:9.5px;margin:3px 0}
+  .barwrap .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+  .stack{display:flex;height:18px;border-radius:3px;overflow:hidden;margin:4px 0 3px;font-size:9px;color:#fff}
+  .stack div{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  .lg{display:flex;gap:9px;font-size:9px;color:var(--ink2);flex-wrap:wrap}
+  .lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+  .note{font-size:9px;color:#7b8593;line-height:1.45;margin-top:4px}
+  .full{grid-column:1/-1}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:9px}
+  .kpi div{border:1px solid var(--line);border-radius:7px;padding:5px 8px;background:var(--soft)}
+  .kpi b{display:block;font-size:17px;line-height:1.15;font-variant-numeric:tabular-nums}
+  .kpi span{font-size:9px;color:#6b7480}
+  .kpi .a b{color:var(--accent2)} .kpi .b b{color:var(--accent)} .kpi .c b{color:var(--good)} .kpi .d b{color:var(--warn)}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+  .three div{border-left:3px solid var(--accent);padding:1px 0 1px 7px;font-size:9px;line-height:1.45;color:var(--ink2)}
+  .three div b{color:var(--ink);font-size:9.5px;display:block;margin-bottom:1px}
+  .foot{position:absolute;left:20px;right:20px;bottom:6px;font-size:8.5px;color:#98a1ad;
+    border-top:1px solid #eceff3;padding-top:4px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>DualPath-3D · 一页式消融总表</h1>
+  <div class="sub">口内扫描牙颌三角网格逐顶点 FDI 标注 ｜ frozen_test 24 例 / GT 311 颗牙 ｜ 全部数字来自原始 <b>metrics.json</b> 与 E1 复算，非估算 ｜ 2026-11-09</div>
+
+  <div class="kpi">
+    <div class="a"><b>0.7112</b><span>推荐配置 dice_macro（fused 掩膜 + seed 编号）</span></div>
+    <div class="b"><b>0.916</b><span>dice_micro（顶点级，接近临床可用）</span></div>
+    <div class="c"><b>0.060 s</b><span>精通路纯几何推理，零训练 / 零 GPU</span></div>
+    <div class="d"><b>231 / 311</b><span>逐颗 FDI 命中（74.3%）</span></div>
+  </div>
+
+  <div class="grid">
+    <!-- 1. 五套口径 -->
+    <div class="card">
+      <h2>① 五套口径 · 谁的数字能用<span>FIVE PROTOCOLS — DO NOT MIX</span></h2>
+      <table>
+        <thead><tr><th>口径</th><th>dice_macro</th><th>dice_micro</th><th>hd95</th><th>召回</th><th>耗时</th></tr></thead>
+        <tbody>
+          <tr class="dim"><td>A 演示金标准（GT 退化）</td><td>0.8804</td><td>0.9507</td><td>28.05</td><td>0.9779</td><td>1.317</td></tr>
+          <tr><td>B 快路 33 类（研究态）</td><td>0.7448</td><td>0.9163</td><td>2.499</td><td>0.8225*</td><td>0.305</td></tr>
+          <tr><td>B 快路 2 类（交付态）</td><td>—</td><td>0.9162</td><td>—</td><td>0.9379†</td><td>0.435</td></tr>
+          <tr><td>C 精通路（新版）</td><td>0.6983</td><td>0.9159</td><td>3.008</td><td>0.746</td><td>0.060</td></tr>
+          <tr><td>D 融合（默认 order）</td><td>0.7055</td><td>0.9158</td><td>2.933</td><td>0.752</td><td>0.126</td></tr>
+          <tr class="best"><td>推荐（融合 + seed 编号）</td><td>0.7112</td><td>0.9158</td><td>2.883</td><td>0.743</td><td>0.126</td></tr>
+        </tbody>
+      </table>
+      <div class="note">* B 的 0.8225 是 24 例逐例平均（macro），非全局 micro（251/311=0.807）。<br>
+      † B 二分类层只出前景掩膜，<b>没有 FDI 输出</b>，0.9379 是前景召回，不可与逐颗召回比较。<br>
+      A 的 GT 被故意退化（只为证明链路通），<b>禁止进结果表</b>。</div>
+    </div>
+
+    <!-- 2. 三层上限 -->
+    <div class="card">
+      <h2>② 三层上限消融 · 瓶颈到底在哪层<span>ORACLE ABLATION</span></h2>
+      <div class="barwrap"><span>B 掩膜 + 几何编号（现状）</span><div class="bar"><i style="width:69.83%;background:#9aa4b2"></i></div><span class="val">0.6983</span></div>
+      <div class="barwrap"><span>GT 掩膜 + 几何编号</span><div class="bar"><i style="width:73.16%;background:#8b95a4"></i></div><span class="val">0.7316</span></div>
+      <div class="barwrap"><span>B 掩膜 + GT 编号</span><div class="bar"><i style="width:79.11%;background:#0f6d6a"></i></div><span class="val">0.7911</span></div>
+      <div class="barwrap"><span>GT 掩膜 + GT 编号</span><div class="bar"><i style="width:87.31%;background:#c2410c"></i></div><span class="val">0.8731</span></div>
+      <div class="note">换掉掩膜值 <b>+0.0333</b>（约 18 颗牙）；换掉编号值 <b>+0.0928</b>（约 30 颗牙）。
+      单颗牙计：掩膜层 <b>18 颗</b>、编号层 <b>30 颗</b> —— 编号层可回收空间更大，但其中 <b>27 颗是"纯互换"</b>（两颗牙的号对调），
+      规则式只能修复其中一部分（E1 实测 +0.0125）。</div>
+    </div>
+
+    <!-- 3. E1 编号矩阵 -->
+    <div class="card">
+      <h2>③ 编号策略矩阵 · 掩膜 × 编号两因素<span>E1 · 6+3 CELLS</span></h2>
+      <table>
+        <thead><tr><th>掩膜</th><th>order（默认）</th><th>template</th><th>seed（推荐）</th></tr></thead>
+        <tbody>
+          <tr><td>fast</td><td>0.6983 <span style="color:#7b8593">232</span></td><td>0.7075 <span style="color:#7b8593">234</span></td><td class="best" style="background:none;color:#0f6d6a">0.7108 <span style="color:#7b8593">233</span></td></tr>
+          <tr><td>fused</td><td>0.7051 <span style="color:#7b8593">233</span></td><td>0.7055 <span style="color:#7b8593">232</span></td><td class="best" style="background:none;color:#c2410c">0.7112 <span style="color:#7b8593">231</span></td></tr>
+          <tr class="dim"><td>val（fast 行）</td><td>0.7304 <span style="color:#7b8593">123</span></td><td>0.7082 <span style="color:#7b8593">120 ↓</span></td><td style="color:#0f6d6a">0.7360 <span style="color:#7b8593">124</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note">换 seed 后 <b>val 与 frozen 同时上升</b>（0.7304→0.7360 / 0.6983→0.7108），这是"诊断→修复"闭环里最关键的一步。
+      <b>gap_f 在 seed 模式下四个取值（1.45/1.55/1.70/1.85）结果逐位相同</b> —— 反证"间距判据无判别力"这一诊断成立。<br>
+      回收比例：只吃掉 0.0776 上限中的 1/6 → 结论级别 = <b>配置级优化，不是瓶颈级突破</b>。</div>
+    </div>
+
+    <!-- 4. 错误分类 -->
+    <div class="card">
+      <h2>④ 错误分类学 · 311 颗牙逐颗归因<span>A2 · WHY IT FAILS</span></h2>
+      <div class="stack">
+        <div style="width:74.3%;background:#1f6f43">命中 231 · 74.3%</div>
+        <div style="width:10.0%;background:#c2410c">号错 31</div>
+        <div style="width:15.8%;background:#8a6d00">欠切 49 · 15.8%</div>
+      </div>
+      <div class="lg">
+        <span><i style="background:#1f6f43"></i>命中（切对+号对）</span>
+        <span><i style="background:#c2410c"></i>编号错位（切对号错）</span>
+        <span><i style="background:#8a6d00"></i>欠切/粘连（IoU&lt;0.5）</span>
+        <span><i style="background:#cfd5dd"></i>溢牙龈 0 ／ 完全漏切 0</span>
+      </div>
+      <div class="note">80 颗未命中可无损二分：<b>编号层 31 颗 + 切分层 49 颗</b>。
+      319 个预测实例里 <b>真·多切 0 个</b>、<b>碎片 57 个</b>（一颗牙被切成 2~3 块）——
+      多出来的实例不是假牙，是被切碎的牙。这与 C 的 watershed 0.3473 / 纯连通域 0.465 负结果同源。</div>
+    </div>
+
+    <!-- 5. 耗时 -->
+    <div class="card">
+      <h2>⑤ 耗时口径 · 五个数字各自是什么<span>LATENCY — FIVE NUMBERS</span></h2>
+      <table>
+        <thead><tr><th>口径</th><th>s/例</th><th>来源字段</th></tr></thead>
+        <tbody>
+          <tr><td>C 纯几何推理</td><td>0.0596</td><td style="text-align:left;color:#7b8593">metrics_frozen_test.json · latency_s.mean</td></tr>
+          <tr><td>D 融合阶段二</td><td>0.1258</td><td style="text-align:left;color:#7b8593">D metrics.json · latency_s_mean</td></tr>
+          <tr><td>D 端到端墙钟</td><td>1.2296</td><td style="text-align:left;color:#7b8593">elapsed_s 29.51 / 24</td></tr>
+          <tr><td>B 33 类（研究态）</td><td>0.3051</td><td style="text-align:left;color:#7b8593">metrics_fast.json · latency_s</td></tr>
+          <tr><td>B 2 类（交付态）</td><td class="best" style="background:none;color:#c2410c">0.4348</td><td style="text-align:left;color:#7b8593">metrics_fast_binary.json · latency_s</td></tr>
+        </tbody>
+      </table>
+      <div class="note">交付态比研究态 <b>慢 42.5%</b>（voxel 2560 更密换召回）。
+      算法链路 ≈0.62 s/例，端到端 1.23 s/例，差的 0.6 s 是 npz 读写与落盘 ——
+      <b>对外统一说"算法 0.62 s、端到端 1.23 s"</b>，不要把 0.06 说成全流程。</div>
+    </div>
+
+    <!-- 6. 结论 -->
+    <div class="card">
+      <h2>⑥ 三句话说清这个项目<span>THE ONE-SLIDE STORY</span></h2>
+      <table>
+        <thead><tr><th>问题</th><th>答案</th></th></tr></thead>
+        <tbody>
+          <tr><td style="width:38%">融合有用吗？</td><td style="text-align:left">架构层成立（异构快慢双流），<b>结果层很弱</b>（+0.0061~0.0125），决策层全负（12 档权重全扫 ≤0.7055，融合只动 215/11 万 ≈0.2% 顶点）</td></tr>
+          <tr><td>只留快路行不行？</td><td style="text-align:left"><b>不行</b>：B33 的 0.7448 没有实例切分，<b>拼不出逐顶点 FDI</b>；我们要交付的是 0.7112 的逐牙编号</td></tr>
+          <tr><td>那差在哪？</td><td style="text-align:left"><b>差在切，不在编号</b>：掩膜层 18 颗、编号层 30 颗；而规则式只能回收 +0.0125，剩下必须动切分算法</td></tr>
+          <tr><td>还能做什么？</td><td style="text-align:left">①切分层：种子密度/带宽自适应 → 针对 49 颗欠切与 57 个碎片；②编号层：邻接约束下的近似匹配（非规则式）；③跨表示：颅颌面泛化（<b>不做</b>）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="three">
+    <div><b>1 · 分工的代价可以量化</b>掩膜层 18 颗牙、编号层 30 颗牙 —— 两个通路各干一半，接口处掉了 6 个 dice 点，这不是"某人做错"，是没人对端到端负责。</div>
+    <div><b>2 · 诊断 → 修复完整闭环</b>量上限 0.0776 → 规则式失败且查明原因（邻牙弧长间隔抖动 4.7–10.8 mm）→ 换 seed 双集同升 → gap_f 无影响反证诊断。这条链是本次最硬的产出。</div>
+    <div><b>3 · 3D 视觉"看得见"</b>8 例 × 5 视图交互查看器，逐顶点可点选核对 FDI，差异图直接暴露"切错"与"号错"两类错误的空间分布。</div>
+  </div>
+
+  <div class="foot">
+    <span>DualPath-3D ｜ 华南理工《人工智能与3D视觉》× 奥比中光 ｜ 组 11</span>
+    <span>数据源：D 交付包 metrics.json、C 新版 metrics_frozen_test.json、E1 复算日志、A2 逐颗归因 CSV</span>
+  </div>
+</div>
+</body>
+</html>

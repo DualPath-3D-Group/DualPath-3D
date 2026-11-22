@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ConsultLink · 多方共诊（D 版展示原型）</title>
+<style>
+  :root {
+    --page: #e9edf2;
+    --ink: #18202a;
+    --muted: #687383;
+    --line: color-mix(in srgb, var(--ink) 14%, transparent);
+    --paper: color-mix(in srgb, #f8fafc 92%, var(--page));
+    --blue: #4b8dd7;
+    --teal: #2f9e93;
+    --yellow: #d99a2b;
+    --red: #d96a5b;
+    --shadow: 0 18px 44px rgba(20, 30, 45, .12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-width: 320px; color: var(--ink);
+    background:
+      radial-gradient(circle at 8% 5%, rgba(75, 141, 215, .18), transparent 25rem),
+      radial-gradient(circle at 92% 10%, rgba(105, 192, 186, .12), transparent 28rem),
+      var(--page);
+    font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  }
+  button { font: inherit; cursor: pointer; }
+  .site { width: min(1180px, calc(100% - 28px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 11px;
+    background: conic-gradient(from 210deg, #2f9e93, #4b8dd7, #69c0ba, #2f9e93);
+    box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--paper) 78%, transparent); }
+  .pill { padding: 8px 12px; border-radius: 999px; background: color-mix(in srgb, var(--paper) 78%, transparent);
+    font-size: 12px; color: var(--muted); border: 1px solid var(--line); }
+
+  h1 { margin: 0; font-size: clamp(26px, 3.6vw, 40px); letter-spacing: -.03em; }
+  .hero-copy { margin: 10px 0 22px; max-width: 860px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+  .hero-copy b { color: var(--ink); }
+
+  .steps { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .step-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px;
+    color: var(--muted); background: color-mix(in srgb, var(--paper) 70%, transparent); transition: all .25s; }
+  .step-chip.on { color: #fff; background: var(--blue); border-color: var(--blue); font-weight: 600; }
+  .step-chip.done { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 45%, transparent); }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, .85fr); gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  .card { border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 86%, transparent);
+    border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+  .card-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .signal { width: 9px; height: 9px; border-radius: 50%; background: #46c28e; box-shadow: 0 0 0 4px rgba(70,194,142,.18); }
+  .card-head strong { font-size: 15px; }
+  .card-head span { color: var(--muted); font-size: 12px; }
+
+  .stage { position: relative; padding: 10px 14px 4px; }
+  .stage svg { display: block; width: 100%; height: auto; }
+  .view-tag { position: absolute; top: 14px; left: 18px; font-size: 12px; color: var(--muted);
+    padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--paper) 85%, transparent); border: 1px solid var(--line); }
+  .sync-tag { position: absolute; top: 14px; right: 18px; font-size: 12px; padding: 5px 10px; border-radius: 999px;
+    background: rgba(70,194,142,.12); color: #1d7a5a; border: 1px solid rgba(70,194,142,.35); opacity: 0; transition: opacity .3s; }
+  .sync-tag.show { opacity: 1; }
+  .caption { padding: 4px 18px 14px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+
+  /* seats */
+  .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px 16px 6px; }
+  @media (max-width: 560px) { .seats { grid-template-columns: repeat(2, 1fr); } }
+  .seat { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: color-mix(in srgb, var(--paper) 80%, transparent); transition: all .3s; }
+  .seat .dot { width: 9px; height: 9px; border-radius: 50%; background: #c3ccd8; display: inline-block; margin-right: 6px; }
+  .seat.active { border-color: color-mix(in srgb, var(--blue) 55%, transparent); background: rgba(75,141,215,.08); }
+  .seat.active .dot { background: var(--blue); box-shadow: 0 0 0 4px rgba(75,141,215,.16); }
+  .seat b { font-size: 13px; }
+  .seat small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+  .seat.ai { opacity: .92; }
+  .seat.ai.active { border-color: color-mix(in srgb, var(--yellow) 55%, transparent); background: rgba(217,154,43,.08); }
+  .seat.ai.active .dot { background: var(--yellow); box-shadow: 0 0 0 4px rgba(217,154,43,.16); }
+
+  .feed { padding: 6px 16px 16px; }
+  .feed h3 { margin: 8px 0 10px; font-size: 13px; color: var(--muted); letter-spacing: .06em; }
+  .event { display: flex; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px;
+    background: color-mix(in srgb, var(--paper) 88%, transparent); font-size: 13px; line-height: 1.55; opacity: .28; transition: opacity .35s, border-color .35s; }
+  .event.on { opacity: 1; }
+  .event .who { flex: 0 0 62px; font-weight: 700; font-size: 12px; }
+  .event .when { flex: 0 0 46px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .event.doc .who { color: var(--blue); } .event.expert .who { color: var(--teal); }
+  .event.ai .who { color: var(--yellow); } .event.patient .who { color: #8a6fb8; } .event.report .who { color: var(--red); }
+  .event .txt b { color: var(--ink); }
+
+  .report { margin: 4px 16px 16px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.7; display: none; }
+  .report.show { display: block; animation: rise .35s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .report h4 { margin: 0 0 8px; font-size: 14px; }
+  .report ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .state-chips { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .state-chips span { padding: 5px 10px; border-radius: 999px; font-size: 12px; border: 1px solid; }
+  .sc-doc { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 45%, transparent); background: rgba(75,141,215,.08); }
+  .sc-exp { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 45%, transparent); background: rgba(47,158,147,.08); }
+  .sc-pat { color: #8a6fb8; border-color: rgba(138,111,184,.45); background: rgba(138,111,184,.08); }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 6px; }
+  .btn { padding: 11px 20px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 14px; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 700; }
+  .btn.ghost { background: transparent; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .layers { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .layer-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-size: 12.5px; color: var(--muted); }
+  .layer-btn.on { color: #fff; background: var(--teal); border-color: var(--teal); font-weight: 600; }
+
+  .metrics { margin-top: 26px; border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px;
+    background: color-mix(in srgb, var(--paper) 86%, transparent); box-shadow: var(--shadow); }
+  .metrics h3 { margin: 0 0 12px; font-size: 13px; color: var(--muted); letter-spacing: .06em; }
+  .mgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .mgrid div { padding-top: 10px; border-top: 1px solid var(--line); }
+  .mgrid b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .mgrid span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+  .foot { margin-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="site">
+  <div class="topline">
+    <div class="brand"><span class="brand-mark"></span>DualPath-3D · D 版展示方案</div>
+    <div class="pill">离线演示原型 · 不接真实医院系统 · AI 仅辅助标记，不做诊断结论</div>
+  </div>
+
+  <h1>ConsultLink · 多方共诊</h1>
+  <p class="hero-copy">基层医生、远程专家和患者面对<b>同一颗 3D 牙颌</b>协作。演示病例为冻结集真实病例
+    <b>013NUWYR_upper</b>：26 号牙被模型预测为 25。按下面的按钮走完五步会诊流程，或点「自动演示」播放 60 秒版。
+    看完演示后，可打开 <b>viewer3d/index.html</b> 查看同一病例的真实三维网格。</p>
+
+  <div class="steps" id="steps">
+    <span class="step-chip" data-i="1">① 医生请求复核</span>
+    <span class="step-chip" data-i="2">② 专家圈选 · 视角同步</span>
+    <span class="step-chip" data-i="3">③ AI 辅助提示</span>
+    <span class="step-chip" data-i="4">④ 患者知情确认</span>
+    <span class="step-chip" data-i="5">⑤ 生成会诊确认单</span>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-head"><span class="signal"></span><strong>ConsultLink</strong><span>基层医院远程共诊 · 病例 013NUWYR_upper</span></div>
+        <div class="stage">
+          <div class="view-tag" id="viewTag">医生视角 · 误差层</div>
+          <div class="sync-tag" id="syncTag">已同步至 3 端</div>
+          <svg id="arch" viewBox="0 0 640 400" role="img" aria-label="上颌牙弓示意图"></svg>
+        </div>
+        <div class="caption" id="caption">上颌牙弓（示意图，非真实网格渲染）。点击「下一步」推进会诊流程。</div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="btnAuto">▶ 自动演示（60 秒版）</button>
+        <button class="btn" id="btnNext">下一步 →</button>
+        <button class="btn ghost" id="btnPrev">← 上一步</button>
+        <button class="btn ghost" id="btnReset">重置</button>
+      </div>
+      <div class="layers">
+        角色化图层（手动切换）：
+        <button class="layer-btn on" data-layer="doc">医生 · 误差层</button>
+        <button class="layer-btn" data-layer="expert">专家 · 切分层</button>
+        <button class="layer-btn" data-layer="patient">患者 · 通俗说明层</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-head"><span class="signal"></span><strong>席位与协作流</strong><span>共识而非投票</span></div>
+        <div class="seats">
+          <div class="seat" id="seatDoc"><span class="dot"></span><b>椅旁医生</b><small id="seatDocS">待命</small></div>
+          <div class="seat" id="seatExp"><span class="dot"></span><b>远程专家</b><small id="seatExpS">未接入</small></div>
+          <div class="seat" id="seatPat"><span class="dot"></span><b>患者 / 家属</b><small id="seatPatS">未加入</small></div>
+          <div class="seat ai" id="seatAi"><span class="dot"></span><b>AI 助手</b><small>辅助提示席 · 不占决策席位</small></div>
+        </div>
+        <div class="feed">
+          <h3>协作事件流（按时间排序，保留操作痕迹）</h3>
+          <div class="event doc" id="ev1"><span class="when">T+0s</span><span class="who">医生</span><span class="txt">请求复核 <b>26 号牙</b> —— 模型将其预测为 <b>25</b>，与邻牙形态存在冲突。</span></div>
+          <div class="event expert" id="ev2"><span class="when">T+12s</span><span class="who">专家</span><span class="txt">已接入并<b>同步视角</b>，在 26/27 边界可疑处画圈，标注"需复核编号与边界"。</span></div>
+          <div class="event ai" id="ev3"><span class="when">T+28s</span><span class="who">AI</span><span class="txt">辅助提示：融合仅改动 <b>215 个顶点（≈ 0.2%）</b>，建议人工确认编号。AI 不给出诊断结论。</span></div>
+          <div class="event patient" id="ev4"><span class="when">T+45s</span><span class="who">患者</span><span class="txt">通俗说明层显示"AI 对这颗牙的位置标注需要医生确认"，患者完成<b>知情确认</b>。</span></div>
+          <div class="event report" id="ev5"><span class="when">T+60s</span><span class="who">系统</span><span class="txt">生成演示用会诊确认单，<b>保留每一次操作的角色、时间与依据</b>，不改原始数据。</span></div>
+          <div class="report" id="reportCard">
+            <h4>会诊确认单（演示用）</h4>
+            <ul>
+              <li>病例：013NUWYR_upper（冻结集真实病例）</li>
+              <li>疑问牙位：26（模型预测 25）</li>
+              <li>AI 操作面：215 顶点 ≈ 0.2%，总体增益 +0.0061</li>
+              <li>本单不修改任何原始网格与标注文件</li>
+            </ul>
+            <div class="state-chips">
+              <span class="sc-doc">医生 · 已确认</span>
+              <span class="sc-exp">专家 · 已复核</span>
+              <span class="sc-pat">患者 · 已知情</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <h3>界面引用的全部数字（口径已标 · 来源见 results/metrics_source/）</h3>
+    <div class="mgrid">
+      <div><b>0.7112</b><span>dice_macro · frozen 24 例（★1 头号数字）</span></div>
+      <div><b>0.9159</b><span>dice_micro · 定位质量补充口径</span></div>
+      <div><b>231/311</b><span>逐牙命中 · micro 口径</span></div>
+      <div><b>1.23 s</b><span>端到端墙钟 / 例（算法段 0.0565 s）</span></div>
+      <div><b>215 ≈ 0.2%</b><span>融合改动顶点数 / 占比</span></div>
+      <div><b>+0.0061</b><span>融合总体增益（1 正 4 微负 19 零）</span></div>
+    </div>
+    <p class="foot">事实边界：本页为展示原型，不声称已接入真实口扫仪、医院系统或多人实时后端；融合很弱（+0.0061、0.2% 操作面）由界面主动说明——
+      正因为改动面小、可解释，AI 才适合放在"辅助提示"席位。所有数字与《最终数字源_v1_2026-11-13》（已收录在本包
+      results/metrics_source/）逐位一致，答辩被追问时可直接打开核对。</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("arch");
+
+  // ---- 上颌牙弓（FDI: 右 18-11 / 左 21-28，演示取 14 颗可见位）----
+  var teeth = [
+    { fdi: "17", a: -78 }, { fdi: "16", a: -64 }, { fdi: "15", a: -50 }, { fdi: "14", a: -37 },
+    { fdi: "13", a: -25 }, { fdi: "12", a: -14 }, { fdi: "11", a: -5 },
+    { fdi: "21", a: 5 },  { fdi: "22", a: 14 }, { fdi: "23", a: 25 }, { fdi: "24", a: 37 },
+    { fdi: "25", a: 50 }, { fdi: "26", a: 64 }, { fdi: "27", a: 78 }
+  ];
+  var CX = 320, CY = 402, RX = 238, RY = 330; // 椭圆弧参数（圆心在画布下方）
+  var TOOTH = { 26: { wrong: true } };
+
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(n);
+    return n;
+  }
+  function pos(deg) {
+    var r = deg * Math.PI / 180;
+    return { x: CX + RX * Math.sin(r), y: CY - RY * Math.cos(r) };
+  }
+
+  el("path", { d: "M " + pos(-86).x + " " + pos(-86).y +
+      " A " + RX + " " + RY + " 0 0 1 " + pos(86).x + " " + pos(86).y,
+    fill: "none", stroke: "rgba(24,32,42,.18)", "stroke-width": 2, "stroke-dasharray": "5 7" });
+
+  var groups = {};
+  teeth.forEach(function (t) {
+    var p = pos(t.a);
+    var ang = t.a; // 朝向圆心
+    var g = el("g", { transform: "translate(" + p.x + "," + p.y + ") rotate(" + ang + ")" });
+    var w = 34, h = 46, r = 13;
+    el("rect", { x: -w/2, y: -h/2, width: w, height: h, rx: r,
+      fill: "#eef3f8", stroke: "rgba(24,32,42,.35)", "stroke-width": 1.6 }, g);
+    el("rect", { x: -w/2 + 4, y: -h/2 + 5, width: w - 8, height: h - 10, rx: r - 4,
+      fill: "none", stroke: "rgba(24,32,42,.10)" }, g);
+    var label = el("text", { x: 0, y: h/2 + 16, "text-anchor": "middle",
+      "font-size": 12.5, "font-weight": 700, fill: "#5a6577",
+      transform: "rotate(" + (-ang) + ")" }, g);
+    label.textContent = t.fdi;
+    if (TOOTH[t.fdi] && TOOTH[t.fdi].wrong) {
+      g.classList.add("tooth-wrong");
+      el("rect", { x: -w/2, y: -h/2, width: w, height: h, rx: r, fill: "rgba(217,154,43,.18)",
+        stroke: "#d99a2b", "stroke-width": 2.4, "class": "ring" }, g);
+    }
+    groups[t.fdi] = g;
+  });
+
+  // 专家圈选（26/27 之间）
+  var p26 = pos(64), p27 = pos(78);
+  var circle = el("ellipse", { cx: (p26.x + p27.x)/2, cy: (p26.y + p27.y)/2 - 8, rx: 58, ry: 46,
+    fill: "none", stroke: "#2f9e93", "stroke-width": 2.2, "stroke-dasharray": "7 6", opacity: 0, "class": "expert-ring" });
+  var expertLabel = el("text", { x: (p26.x + p27.x)/2, y: (p26.y + p27.y)/2 - 64, "text-anchor": "middle",
+    "font-size": 12, "font-weight": 700, fill: "#2f9e93", opacity: 0, "class": "expert-ring" });
+  expertLabel.textContent = "专家圈选 · 需复核";
+
+  // AI 融合热区（局部脉冲）
+  var pulse = el("circle", { cx: p26.x, cy: p26.y, r: 20, fill: "rgba(217,154,43,.22)",
+    stroke: "#d99a2b", "stroke-width": 2, opacity: 0, "class": "pulse" });
+  var pulseTxt = el("text", { x: p26.x + 34, y: p26.y - 30, "font-size": 12, "font-weight": 700,
+    fill: "#b07a1c", opacity: 0, "class": "pulse" });
+  pulseTxt.textContent = "融合改动 215 顶点 ≈ 0.2%";
+
+  // 26 → 预测 25 标签
+  var wrongTag = el("text", { x: p26.x, y: p26.y + 58, "text-anchor": "middle",
+    "font-size": 12.5, "font-weight": 700, fill: "#b07a1c", opacity: 0, "class": "wrong-tag" });
+  wrongTag.textContent = "26 → 预测 25";
+
+  // 患者通俗说明气泡
+  var bub = el("g", { opacity: 0, "class": "bub" });
+  el("rect", { x: p26.x - 128, y: p26.y - 118, width: 256, height: 54, rx: 14,
+    fill: "#f4eefb", stroke: "rgba(138,111,184,.55)", "stroke-width": 1.6 }, bub);
+  var bub1 = el("text", { x: p26.x, y: p26.y - 96, "text-anchor": "middle", "font-size": 12.5, fill: "#5d4a82" }, bub);
+  bub1.textContent = "通俗说明：AI 对这颗牙的位置标注";
+  var bub2 = el("text", { x: p26.x, y: p26.y - 78, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: "#5d4a82" }, bub);
+  bub2.textContent = "需要医生确认 ✔";
+
+  // 专家层碎片/粘连示意
+  var frag = el("g", { opacity: 0, "class": "frag" });
+  el("rect", { x: p27.x - 40, y: p27.y - 10, width: 22, height: 20, rx: 8, fill: "rgba(217,106,91,.25)",
+    stroke: "#d96a5b", "stroke-width": 1.8, transform: "rotate(-18 " + (p27.x - 29) + " " + p27.y + ")" }, frag);
+  el("rect", { x: p27.x - 14, y: p27.y - 6, width: 22, height: 20, rx: 8, fill: "rgba(217,106,91,.25)",
+    stroke: "#d96a5b", "stroke-width": 1.8, transform: "rotate(14 " + (p27.x - 3) + " " + (p27.y + 4) + ")" }, frag);
+  var fragTxt = el("text", { x: p27.x + 2, y: p27.y + 44, "text-anchor": "middle", "font-size": 11.5,
+    "font-weight": 700, fill: "#c05a4c" }, frag);
+  fragTxt.textContent = "切分层 · 疑似碎片";
+
+  var style = document.createElementNS(NS, "style");
+  style.textContent =
+    "@keyframes pulseK { 0%{ r:18; opacity:.85 } 100%{ r:46; opacity:0 } }" +
+    ".pulse.anim { animation: pulseK 1.6s ease-out infinite; }";
+  svg.appendChild(style);
+
+  // ---- 状态机 ----
+  var step = 0, timer = null, layer = "doc";
+  var viewNames = { doc: "医生视角 · 误差层", expert: "专家视角 · 切分层", patient: "患者视角 · 通俗说明层" };
+  var captions = {
+    0: "上颌牙弓（示意图，非真实网格渲染）。点击「下一步」推进会诊流程。",
+    1: "医生在 26 号牙发起复核请求——模型预测为 25，黄色为编号错位。",
+    2: "专家接入后视角自动同步，其他端飞到同一视角；绿色虚线圈为专家圈选区域。",
+    3: "AI 出提示卡：融合只改动 215 个顶点（≈ 0.2%），建议人工确认编号——AI 不给诊断结论。",
+    4: "患者端只看通俗说明层，完成知情确认；专业误差渲染对患者端隐藏。",
+    5: "会诊确认单已生成：医生确认 / 专家复核 / 患者知情，三条独立状态，AI 停在外圈。"
+  };
+
+  function setSvgOpacity(sel, v) {
+    var nodes = svg.querySelectorAll(sel);
+    for (var i = 0; i < nodes.length; i++) nodes[i].setAttribute("opacity", v);
+  }
+  function render() {
+    // steps chips
+    var chips = document.querySelectorAll(".step-chip");
+    chips.forEach(function (c) {
+      var i = +c.dataset.i;
+      c.classList.toggle("on", i === step);
+      c.classList.toggle("done", i < step);
+    });
+    // events
+    for (var i = 1; i <= 5; i++) document.getElementById("ev" + i).classList.toggle("on", i <= step);
+    // seats
+    document.getElementById("seatDoc").classList.toggle("active", step >= 1);
+    document.getElementById("seatDocS").textContent = step >= 1 ? "已发起复核" : "待命";
+    document.getElementById("seatExp").classList.toggle("active", step >= 2);
+    document.getElementById("seatExpS").textContent = step >= 2 ? "已接入 · 已圈选" : "未接入";
+    document.getElementById("seatPat").classList.toggle("active", step >= 4);
+    document.getElementById("seatPatS").textContent = step >= 4 ? "已知情确认" : "未加入";
+    document.getElementById("seatAi").classList.toggle("active", step === 3);
+    // svg layers
+    setSvgOpacity(".wrong-tag", (layer === "patient" ? 0 : (step >= 1 ? 1 : 0)));
+    setSvgOpacity(".expert-ring", (layer === "patient" ? 0 : (step >= 2 ? 1 : 0)));
+    setSvgOpacity(".pulse", (layer === "patient" ? 0 : (step >= 3 ? 1 : 0)));
+    pulse.classList.toggle("anim", step >= 3 && layer !== "patient");
+    setSvgOpacity(".frag", (layer === "expert" ? 1 : 0));
+    setSvgOpacity(".bub", (layer === "patient" || step >= 4 ? 1 : 0));
+    // tags / caption
+    document.getElementById("viewTag").textContent = viewNames[layer];
+    document.getElementById("syncTag").classList.toggle("show", step >= 2);
+    document.getElementById("caption").textContent = captions[step];
+    document.getElementById("reportCard").classList.toggle("show", step >= 5);
+    // buttons
+    document.getElementById("btnNext").disabled = step >= 5;
+    document.getElementById("btnPrev").disabled = step <= 0;
+    document.getElementById("btnAuto").textContent = timer ? "⏸ 停止自动演示" : "▶ 自动演示（60 秒版）";
+  }
+
+  function go(i) { step = Math.max(0, Math.min(5, i)); render(); }
+  document.getElementById("btnNext").onclick = function () { stopAuto(); go(step + 1); };
+  document.getElementById("btnPrev").onclick = function () { stopAuto(); go(step - 1); };
+  document.getElementById("btnReset").onclick = function () { stopAuto(); setLayer("doc"); go(0); };
+
+  function stopAuto() { if (timer) { clearInterval(timer); timer = null; render(); } }
+  document.getElementById("btnAuto").onclick = function () {
+    if (timer) { stopAuto(); return; }
+    go(0);
+    var t = 0;
+    timer = setInterval(function () {
+      t += 1;
+      if (t % 12 === 0) { go(step + 1); if (step >= 5) stopAuto(); }
+    }, 1000);
+    render();
+  };
+
+  function setLayer(l) {
+    layer = l;
+    document.querySelectorAll(".layer-btn").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.layer === l);
+    });
+    render();
+  }
+  document.querySelectorAll(".layer-btn").forEach(function (b) {
+    b.onclick = function () { setLayer(b.dataset.layer); };
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

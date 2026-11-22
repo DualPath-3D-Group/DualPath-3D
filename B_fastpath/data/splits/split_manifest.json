@@ -1,0 +1,1231 @@
+{
+  "created_at": "2026-10-13T13:18:21Z",
+  "source": "local",
+  "target_faces": 10000,
+  "max_cases": 300,
+  "config_hash": "59f65a183ea05317",
+  "commit": "no-git",
+  "n_cases": 120,
+  "splits": {
+    "train": 84,
+    "val": 12,
+    "frozen_test": 24
+  },
+  "leak_check": {
+    "ok": true,
+    "method": "按患者分组后整组切分，同一患者不得跨划分",
+    "n_patients": 60,
+    "n_patients_by_split": {
+      "train": 42,
+      "val": 6,
+      "frozen_test": 12
+    },
+    "leaks": []
+  },
+  "cases": [
+    {
+      "pid": "00OMSZGW_lower",
+      "patient": "00OMSZGW",
+      "n_vertices": 3121,
+      "n_faces": 6358,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "00OMSZGW_upper",
+      "patient": "00OMSZGW",
+      "n_vertices": 4905,
+      "n_faces": 9888,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01328DDN_lower",
+      "patient": "01328DDN",
+      "n_vertices": 4955,
+      "n_faces": 9929,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01328DDN_upper",
+      "patient": "01328DDN",
+      "n_vertices": 4954,
+      "n_faces": 9932,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0132CR0A_lower",
+      "patient": "0132CR0A",
+      "n_vertices": 4838,
+      "n_faces": 9703,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0132CR0A_upper",
+      "patient": "0132CR0A",
+      "n_vertices": 4844,
+      "n_faces": 9681,
+      "n_fdi_classes": 11,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01343APK_lower",
+      "patient": "01343APK",
+      "n_vertices": 3368,
+      "n_faces": 6763,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01343APK_upper",
+      "patient": "01343APK",
+      "n_vertices": 4957,
+      "n_faces": 9968,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01346914_lower",
+      "patient": "01346914",
+      "n_vertices": 4977,
+      "n_faces": 9955,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01346914_upper",
+      "patient": "01346914",
+      "n_vertices": 4989,
+      "n_faces": 9991,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013475VT_lower",
+      "patient": "013475VT",
+      "n_vertices": 4894,
+      "n_faces": 9832,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013475VT_upper",
+      "patient": "013475VT",
+      "n_vertices": 4970,
+      "n_faces": 9945,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013FHA7K_lower",
+      "patient": "013FHA7K",
+      "n_vertices": 4918,
+      "n_faces": 9899,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013FHA7K_upper",
+      "patient": "013FHA7K",
+      "n_vertices": 3287,
+      "n_faces": 6584,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013FWKMZ_lower",
+      "patient": "013FWKMZ",
+      "n_vertices": 4930,
+      "n_faces": 9927,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013FWKMZ_upper",
+      "patient": "013FWKMZ",
+      "n_vertices": 4857,
+      "n_faces": 9744,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013H18FF_lower",
+      "patient": "013H18FF",
+      "n_vertices": 4975,
+      "n_faces": 9997,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013H18FF_upper",
+      "patient": "013H18FF",
+      "n_vertices": 4907,
+      "n_faces": 9851,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013H3Y8H_lower",
+      "patient": "013H3Y8H",
+      "n_vertices": 3363,
+      "n_faces": 6765,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013H3Y8H_upper",
+      "patient": "013H3Y8H",
+      "n_vertices": 3288,
+      "n_faces": 6618,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013JX8W4_lower",
+      "patient": "013JX8W4",
+      "n_vertices": 3400,
+      "n_faces": 6822,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013JX8W4_upper",
+      "patient": "013JX8W4",
+      "n_vertices": 3359,
+      "n_faces": 6721,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013NUWYR_lower",
+      "patient": "013NUWYR",
+      "n_vertices": 4855,
+      "n_faces": 9780,
+      "n_fdi_classes": 15,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013NUWYR_upper",
+      "patient": "013NUWYR",
+      "n_vertices": 4846,
+      "n_faces": 9743,
+      "n_fdi_classes": 15,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013NXHPV_lower",
+      "patient": "013NXHPV",
+      "n_vertices": 3331,
+      "n_faces": 6699,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013NXHPV_upper",
+      "patient": "013NXHPV",
+      "n_vertices": 4980,
+      "n_faces": 9999,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013NXP1H_lower",
+      "patient": "013NXP1H",
+      "n_vertices": 4903,
+      "n_faces": 9841,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013NXP1H_upper",
+      "patient": "013NXP1H",
+      "n_vertices": 4917,
+      "n_faces": 9856,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013TGCFK_lower",
+      "patient": "013TGCFK",
+      "n_vertices": 4942,
+      "n_faces": 9949,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013TGCFK_upper",
+      "patient": "013TGCFK",
+      "n_vertices": 4840,
+      "n_faces": 9726,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013TXGFK_lower",
+      "patient": "013TXGFK",
+      "n_vertices": 4925,
+      "n_faces": 9920,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013TXGFK_upper",
+      "patient": "013TXGFK",
+      "n_vertices": 4923,
+      "n_faces": 9883,
+      "n_fdi_classes": 11,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013V9CKV_lower",
+      "patient": "013V9CKV",
+      "n_vertices": 4852,
+      "n_faces": 9757,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013V9CKV_upper",
+      "patient": "013V9CKV",
+      "n_vertices": 3296,
+      "n_faces": 6601,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013VGW18_lower",
+      "patient": "013VGW18",
+      "n_vertices": 4905,
+      "n_faces": 9854,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013VGW18_upper",
+      "patient": "013VGW18",
+      "n_vertices": 4900,
+      "n_faces": 9793,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013Z78FX_lower",
+      "patient": "013Z78FX",
+      "n_vertices": 4959,
+      "n_faces": 9954,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013Z78FX_upper",
+      "patient": "013Z78FX",
+      "n_vertices": 4818,
+      "n_faces": 9682,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013Z8U5Z_lower",
+      "patient": "013Z8U5Z",
+      "n_vertices": 4971,
+      "n_faces": 9983,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013Z8U5Z_upper",
+      "patient": "013Z8U5Z",
+      "n_vertices": 4860,
+      "n_faces": 9737,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013Z9SM2_lower",
+      "patient": "013Z9SM2",
+      "n_vertices": 4935,
+      "n_faces": 9888,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013Z9SM2_upper",
+      "patient": "013Z9SM2",
+      "n_vertices": 4965,
+      "n_faces": 9948,
+      "n_fdi_classes": 11,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013ZD6EX_lower",
+      "patient": "013ZD6EX",
+      "n_vertices": 4863,
+      "n_faces": 9720,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "013ZD6EX_upper",
+      "patient": "013ZD6EX",
+      "n_vertices": 3311,
+      "n_faces": 6637,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140E7V2_lower",
+      "patient": "0140E7V2",
+      "n_vertices": 4953,
+      "n_faces": 9975,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140E7V2_upper",
+      "patient": "0140E7V2",
+      "n_vertices": 4866,
+      "n_faces": 9760,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140U5D6_lower",
+      "patient": "0140U5D6",
+      "n_vertices": 4917,
+      "n_faces": 9863,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140U5D6_upper",
+      "patient": "0140U5D6",
+      "n_vertices": 4958,
+      "n_faces": 9940,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140VD2R_lower",
+      "patient": "0140VD2R",
+      "n_vertices": 3320,
+      "n_faces": 6681,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140VD2R_upper",
+      "patient": "0140VD2R",
+      "n_vertices": 4909,
+      "n_faces": 9860,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140W3ND_lower",
+      "patient": "0140W3ND",
+      "n_vertices": 4942,
+      "n_faces": 9966,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140W3ND_upper",
+      "patient": "0140W3ND",
+      "n_vertices": 4848,
+      "n_faces": 9726,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140XF2Z_lower",
+      "patient": "0140XF2Z",
+      "n_vertices": 4962,
+      "n_faces": 9983,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140XF2Z_upper",
+      "patient": "0140XF2Z",
+      "n_vertices": 4954,
+      "n_faces": 9958,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140YFGV_lower",
+      "patient": "0140YFGV",
+      "n_vertices": 4872,
+      "n_faces": 9763,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0140YFGV_upper",
+      "patient": "0140YFGV",
+      "n_vertices": 3337,
+      "n_faces": 6684,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01422MSK_lower",
+      "patient": "01422MSK",
+      "n_vertices": 4883,
+      "n_faces": 9826,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01422MSK_upper",
+      "patient": "01422MSK",
+      "n_vertices": 4907,
+      "n_faces": 9817,
+      "n_fdi_classes": 11,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0142CYK4_lower",
+      "patient": "0142CYK4",
+      "n_vertices": 4946,
+      "n_faces": 9938,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0142CYK4_upper",
+      "patient": "0142CYK4",
+      "n_vertices": 4911,
+      "n_faces": 9837,
+      "n_fdi_classes": 10,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0145FC8N_lower",
+      "patient": "0145FC8N",
+      "n_vertices": 4952,
+      "n_faces": 9970,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0145FC8N_upper",
+      "patient": "0145FC8N",
+      "n_vertices": 3247,
+      "n_faces": 6523,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0145NKWZ_lower",
+      "patient": "0145NKWZ",
+      "n_vertices": 4901,
+      "n_faces": 9900,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0145NKWZ_upper",
+      "patient": "0145NKWZ",
+      "n_vertices": 4861,
+      "n_faces": 9754,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0148UTKX_lower",
+      "patient": "0148UTKX",
+      "n_vertices": 4940,
+      "n_faces": 9945,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0148UTKX_upper",
+      "patient": "0148UTKX",
+      "n_vertices": 4890,
+      "n_faces": 9862,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0148VUFR_lower",
+      "patient": "0148VUFR",
+      "n_vertices": 4907,
+      "n_faces": 9916,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0148VUFR_upper",
+      "patient": "0148VUFR",
+      "n_vertices": 4960,
+      "n_faces": 9977,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014996KX_lower",
+      "patient": "014996KX",
+      "n_vertices": 3396,
+      "n_faces": 6833,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014996KX_upper",
+      "patient": "014996KX",
+      "n_vertices": 3289,
+      "n_faces": 6586,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014ADZ2K_lower",
+      "patient": "014ADZ2K",
+      "n_vertices": 4880,
+      "n_faces": 9794,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014ADZ2K_upper",
+      "patient": "014ADZ2K",
+      "n_vertices": 3229,
+      "n_faces": 6557,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014EZU5V_lower",
+      "patient": "014EZU5V",
+      "n_vertices": 4949,
+      "n_faces": 9969,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014EZU5V_upper",
+      "patient": "014EZU5V",
+      "n_vertices": 4948,
+      "n_faces": 9916,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014F2T8F_lower",
+      "patient": "014F2T8F",
+      "n_vertices": 4905,
+      "n_faces": 9883,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014F2T8F_upper",
+      "patient": "014F2T8F",
+      "n_vertices": 4893,
+      "n_faces": 9841,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014F9HTN_lower",
+      "patient": "014F9HTN",
+      "n_vertices": 4968,
+      "n_faces": 9921,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014F9HTN_upper",
+      "patient": "014F9HTN",
+      "n_vertices": 4975,
+      "n_faces": 9954,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014JJ942_lower",
+      "patient": "014JJ942",
+      "n_vertices": 4877,
+      "n_faces": 9821,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014JJ942_upper",
+      "patient": "014JJ942",
+      "n_vertices": 4846,
+      "n_faces": 9757,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014JUMCF_lower",
+      "patient": "014JUMCF",
+      "n_vertices": 4933,
+      "n_faces": 9897,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014JUMCF_upper",
+      "patient": "014JUMCF",
+      "n_vertices": 3363,
+      "n_faces": 6712,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014JV25R_lower",
+      "patient": "014JV25R",
+      "n_vertices": 4861,
+      "n_faces": 9789,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014JV25R_upper",
+      "patient": "014JV25R",
+      "n_vertices": 4901,
+      "n_faces": 9839,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014M2HZD_lower",
+      "patient": "014M2HZD",
+      "n_vertices": 4893,
+      "n_faces": 9818,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014M2HZD_upper",
+      "patient": "014M2HZD",
+      "n_vertices": 4849,
+      "n_faces": 9739,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014RZJT4_lower",
+      "patient": "014RZJT4",
+      "n_vertices": 4921,
+      "n_faces": 9852,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014RZJT4_upper",
+      "patient": "014RZJT4",
+      "n_vertices": 4964,
+      "n_faces": 9951,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014RZUKF_lower",
+      "patient": "014RZUKF",
+      "n_vertices": 4894,
+      "n_faces": 9808,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014RZUKF_upper",
+      "patient": "014RZUKF",
+      "n_vertices": 4939,
+      "n_faces": 9914,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014S002X_lower",
+      "patient": "014S002X",
+      "n_vertices": 4927,
+      "n_faces": 9872,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014S002X_upper",
+      "patient": "014S002X",
+      "n_vertices": 4962,
+      "n_faces": 9964,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014WKP6A_lower",
+      "patient": "014WKP6A",
+      "n_vertices": 4852,
+      "n_faces": 9753,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014WKP6A_upper",
+      "patient": "014WKP6A",
+      "n_vertices": 3332,
+      "n_faces": 6694,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014X0F4K_lower",
+      "patient": "014X0F4K",
+      "n_vertices": 4939,
+      "n_faces": 9891,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014X0F4K_upper",
+      "patient": "014X0F4K",
+      "n_vertices": 4938,
+      "n_faces": 9910,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014Z13Z2_lower",
+      "patient": "014Z13Z2",
+      "n_vertices": 4887,
+      "n_faces": 9804,
+      "n_fdi_classes": 11,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014Z13Z2_upper",
+      "patient": "014Z13Z2",
+      "n_vertices": 4960,
+      "n_faces": 9966,
+      "n_fdi_classes": 10,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014Z1E5D_lower",
+      "patient": "014Z1E5D",
+      "n_vertices": 4952,
+      "n_faces": 9976,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014Z1E5D_upper",
+      "patient": "014Z1E5D",
+      "n_vertices": 3281,
+      "n_faces": 6596,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014ZTSJ8_lower",
+      "patient": "014ZTSJ8",
+      "n_vertices": 4953,
+      "n_faces": 9917,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014ZTSJ8_upper",
+      "patient": "014ZTSJ8",
+      "n_vertices": 4892,
+      "n_faces": 9817,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014ZTUSK_lower",
+      "patient": "014ZTUSK",
+      "n_vertices": 3333,
+      "n_faces": 6693,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014ZTUSK_upper",
+      "patient": "014ZTUSK",
+      "n_vertices": 3336,
+      "n_faces": 6705,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014ZWMZ8_lower",
+      "patient": "014ZWMZ8",
+      "n_vertices": 4931,
+      "n_faces": 9884,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "014ZWMZ8_upper",
+      "patient": "014ZWMZ8",
+      "n_vertices": 4867,
+      "n_faces": 9804,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01502VH6_lower",
+      "patient": "01502VH6",
+      "n_vertices": 4856,
+      "n_faces": 9831,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01502VH6_upper",
+      "patient": "01502VH6",
+      "n_vertices": 4941,
+      "n_faces": 9959,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0151RHMK_lower",
+      "patient": "0151RHMK",
+      "n_vertices": 3278,
+      "n_faces": 6563,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0151RHMK_upper",
+      "patient": "0151RHMK",
+      "n_vertices": 4964,
+      "n_faces": 9965,
+      "n_fdi_classes": 11,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01533UH2_lower",
+      "patient": "01533UH2",
+      "n_vertices": 3284,
+      "n_faces": 6610,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01533UH2_upper",
+      "patient": "01533UH2",
+      "n_vertices": 3299,
+      "n_faces": 6642,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01533W1T_lower",
+      "patient": "01533W1T",
+      "n_vertices": 4940,
+      "n_faces": 9905,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01533W1T_upper",
+      "patient": "01533W1T",
+      "n_vertices": 4936,
+      "n_faces": 9927,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0154PPVX_lower",
+      "patient": "0154PPVX",
+      "n_vertices": 4895,
+      "n_faces": 9856,
+      "n_fdi_classes": 14,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0154PPVX_upper",
+      "patient": "0154PPVX",
+      "n_vertices": 4963,
+      "n_faces": 10000,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0154T9CN_lower",
+      "patient": "0154T9CN",
+      "n_vertices": 4900,
+      "n_faces": 9849,
+      "n_fdi_classes": 13,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "0154T9CN_upper",
+      "patient": "0154T9CN",
+      "n_vertices": 4849,
+      "n_faces": 9721,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01558X1D_lower",
+      "patient": "01558X1D",
+      "n_vertices": 3384,
+      "n_faces": 6781,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    },
+    {
+      "pid": "01558X1D_upper",
+      "patient": "01558X1D",
+      "n_vertices": 4948,
+      "n_faces": 9931,
+      "n_fdi_classes": 12,
+      "decimated": true,
+      "warnings": []
+    }
+  ],
+  "skipped": [],
+  "processing_notes": [
+    "网格由 359917 面降采样到 6358 面（体素格 grid=30，簇心取均值、标签取众数）",
+    "网格由 371919 面降采样到 9888 面（体素格 grid=38，簇心取均值、标签取众数）",
+    "网格由 168794 面降采样到 9929 面（体素格 grid=63，簇心取均值、标签取众数）",
+    "网格由 239496 面降采样到 9932 面（体素格 grid=58，簇心取均值、标签取众数）",
+    "网格由 201720 面降采样到 9703 面（体素格 grid=57，簇心取均值、标签取众数）",
+    "网格由 254460 面降采样到 9681 面（体素格 grid=55，簇心取均值、标签取众数）",
+    "网格由 158896 面降采样到 6763 面（体素格 grid=52，簇心取均值、标签取众数）",
+    "网格由 233735 面降采样到 9968 面（体素格 grid=57，簇心取均值、标签取众数）",
+    "网格由 30359 面降采样到 9955 面（体素格 grid=72，簇心取均值、标签取众数）",
+    "网格由 40692 面降采样到 9991 面（体素格 grid=64，簇心取均值、标签取众数）",
+    "网格由 173629 面降采样到 9832 面（体素格 grid=64，簇心取均值、标签取众数）",
+    "网格由 230214 面降采样到 9945 面（体素格 grid=58，簇心取均值、标签取众数）",
+    "网格由 213309 面降采样到 9899 面（体素格 grid=61，簇心取均值、标签取众数）",
+    "网格由 267092 面降采样到 6584 面（体素格 grid=45，簇心取均值、标签取众数）",
+    "网格由 193979 面降采样到 9927 面（体素格 grid=65，簇心取均值、标签取众数）",
+    "网格由 271870 面降采样到 9744 面（体素格 grid=60，簇心取均值、标签取众数）",
+    "网格由 205205 面降采样到 9997 面（体素格 grid=62，簇心取均值、标签取众数）",
+    "网格由 275102 面降采样到 9851 面（体素格 grid=55，簇心取均值、标签取众数）",
+    "网格由 214430 面降采样到 6765 面（体素格 grid=48，簇心取均值、标签取众数）",
+    "网格由 276379 面降采样到 6618 面（体素格 grid=45，簇心取均值、标签取众数）",
+    "网格由 170064 面降采样到 6822 面（体素格 grid=58，簇心取均值、标签取众数）",
+    "网格由 314768 面降采样到 6721 面（体素格 grid=46，簇心取均值、标签取众数）",
+    "网格由 308450 面降采样到 9780 面（体素格 grid=55，簇心取均值、标签取众数）",
+    "网格由 351560 面降采样到 9743 面（体素格 grid=52，簇心取均值、标签取众数）",
+    "网格由 266355 面降采样到 6699 面（体素格 grid=47，簇心取均值、标签取众数）",
+    "网格由 311118 面降采样到 9999 面（体素格 grid=56，簇心取均值、标签取众数）",
+    "网格由 177898 面降采样到 9841 面（体素格 grid=63，簇心取均值、标签取众数）",
+    "网格由 327566 面降采样到 9856 面（体素格 grid=51，簇心取均值、标签取众数）",
+    "网格由 192868 面降采样到 9949 面（体素格 grid=60，簇心取均值、标签取众数）",
+    "网格由 270144 面降采样到 9726 面（体素格 grid=55，簇心取均值、标签取众数）",
+    "网格由 196176 面降采样到 9920 面（体素格 grid=63，簇心取均值、标签取众数）",
+    "网格由 245812 面降采样到 9883 面（体素格 grid=58，簇心取均值、标签取众数）",
+    "网格由 268301 面降采样到 9757 面（体素格 grid=57，簇心取均值、标签取众数）",
+    "网格由 301824 面降采样到 6601 面（体素格 grid=45，簇心取均值、标签取众数）",
+    "网格由 189466 面降采样到 9854 面（体素格 grid=59，簇心取均值、标签取众数）",
+    "网格由 252352 面降采样到 9793 面（体素格 grid=55，簇心取均值、标签取众数）",
+    "网格由 201688 面降采样到 9954 面（体素格 grid=58，簇心取均值、标签取众数）",
+    "网格由 237261 面降采样到 9682 面（体素格 grid=57，簇心取均值、标签取众数）",
+    "网格由 145718 面降采样到 9983 面（体素格 grid=65，簇心取均值、标签取众数）",
+    "网格由 238486 面降采样到 9737 面（体素格 grid=56，簇心取均值、标签取众数）",
+    "网格由 169155 面降采样到 9888 面（体素格 grid=69，簇心取均值、标签取众数）",
+    "网格由 275784 面降采样到 9948 面（体素格 grid=61，簇心取均值、标签取众数）",
+    "网格由 156310 面降采样到 9720 面（体素格 grid=61，簇心取均值、标签取众数）",
+    "网格由 207365 面降采样到 6637 面（体素格 grid=45，簇心取均值、标签取众数）",
+    "网格由 173701 面降采样到 9975 面（体素格 grid=67，簇心取均值、标签取众数）",
+    "网格由 312066 面降采样到 9760 面（体素格 grid=55，簇心取均值、标签取众数）",
+    "网格由 162936 面降采样到 9863 面（体素格 grid=64，簇心取均值、标签取众数）",
+    "网格由 235630 面降采样到 9940 面（体素格 grid=57，簇心取均值、标签取众数）",
+    "网格由 212190 面降采样到 6681 面（体素格 grid=47，簇心取均值、标签取众数）",
+    "网格由 291284 面降采样到 9860 面（体素格 grid=54，簇心取均值、标签取众数）",
+    "网格由 205596 面降采样到 9966 面（体素格 grid=65，簇心取均值、标签取众数）",
+    "网格由 304648 面降采样到 9726 面（体素格 grid=57，簇心取均值、标签取众数）",
+    "网格由 184181 面降采样到 9983 面（体素格 grid=63，簇心取均值、标签取众数）",
+    "网格由 228492 面降采样到 9958 面（体素格 grid=59，簇心取均值、标签取众数）",
+    "网格由 182645 面降采样到 9763 面（体素格 grid=62，簇心取均值、标签取众数）",
+    "网格由 247812 面降采样到 6684 面（体素格 grid=47，簇心取均值、标签取众数）",
+    "网格由 218223 面降采样到 9826 面（体素格 grid=58，簇心取均值、标签取众数）",
+    "网格由 278697 面降采样到 9817 面（体素格 grid=52，簇心取均值、标签取众数）",
+    "网格由 178417 面降采样到 9938 面（体素格 grid=66，簇心取均值、标签取众数）",
+    "网格由 239445 面降采样到 9837 面（体素格 grid=61，簇心取均值、标签取众数）",
+    "网格由 186777 面降采样到 9970 面（体素格 grid=63，簇心取均值、标签取众数）",
+    "网格由 282390 面降采样到 6523 面（体素格 grid=44，簇心取均值、标签取众数）",
+    "网格由 223134 面降采样到 9900 面（体素格 grid=60，簇心取均值、标签取众数）",
+    "网格由 288645 面降采样到 9754 面（体素格 grid=55，簇心取均值、标签取众数）",
+    "网格由 193141 面降采样到 9945 面（体素格 grid=62，簇心取均值、标签取众数）",
+    "网格由 302755 面降采样到 9862 面（体素格 grid=53，簇心取均值、标签取众数）",
+    "网格由 191854 面降采样到 9916 面（体素格 grid=66，簇心取均值、标签取众数）",
+    "网格由 278865 面降采样到 9977 面（体素格 grid=59，簇心取均值、标签取众数）",
+    "网格由 227072 面降采样到 6833 面（体素格 grid=51，簇心取均值、标签取众数）",
+    "网格由 416904 面降采样到 6586 面（体素格 grid=41，簇心取均值、标签取众数）",
+    "网格由 259015 面降采样到 9794 面（体素格 grid=56，簇心取均值、标签取众数）",
+    "网格由 301550 面降采样到 6557 面（体素格 grid=44，簇心取均值、标签取众数）",
+    "网格由 193273 面降采样到 9969 面（体素格 grid=61，簇心取均值、标签取众数）",
+    "网格由 270047 面降采样到 9916 面（体素格 grid=55，簇心取均值、标签取众数）",
+    "网格由 191437 面降采样到 9883 面（体素格 grid=61，簇心取均值、标签取众数）",
+    "网格由 249293 面降采样到 9841 面（体素格 grid=57，簇心取均值、标签取众数）",
+    "网格由 160474 面降采样到 9921 面（体素格 grid=64，簇心取均值、标签取众数）",
+    "网格由 214569 面降采样到 9954 面（体素格 grid=58，簇心取均值、标签取众数）",
+    "网格由 203623 面降采样到 9821 面（体素格 grid=59，簇心取均值、标签取众数）",
+    "网格由 258815 面降采样到 9757 面（体素格 grid=53，簇心取均值、标签取众数）",
+    "网格由 174147 面降采样到 9897 面（体素格 grid=64，簇心取均值、标签取众数）",
+    "网格由 266503 面降采样到 6712 面（体素格 grid=44，簇心取均值、标签取众数）",
+    "网格由 190816 面降采样到 9789 面（体素格 grid=67，簇心取均值、标签取众数）",
+    "网格由 289790 面降采样到 9839 面（体素格 grid=59，簇心取均值、标签取众数）",
+    "网格由 252977 面降采样到 9818 面（体素格 grid=56，簇心取均值、标签取众数）",
+    "网格由 306702 面降采样到 9739 面（体素格 grid=56，簇心取均值、标签取众数）",
+    "网格由 214464 面降采样到 9852 面（体素格 grid=61，簇心取均值、标签取众数）",
+    "网格由 303214 面降采样到 9951 面（体素格 grid=54，簇心取均值、标签取众数）",
+    "网格由 159521 面降采样到 9808 面（体素格 grid=61，簇心取均值、标签取众数）",
+    "网格由 235320 面降采样到 9914 面（体素格 grid=58，簇心取均值、标签取众数）",
+    "网格由 166041 面降采样到 9872 面（体素格 grid=62，簇心取均值、标签取众数）",
+    "网格由 242250 面降采样到 9964 面（体素格 grid=55，簇心取均值、标签取众数）",
+    "网格由 170310 面降采样到 9753 面（体素格 grid=65，簇心取均值、标签取众数）",
+    "网格由 232083 面降采样到 6694 面（体素格 grid=46，簇心取均值、标签取众数）",
+    "网格由 196357 面降采样到 9891 面（体素格 grid=64，簇心取均值、标签取众数）",
+    "网格由 266046 面降采样到 9910 面（体素格 grid=58，簇心取均值、标签取众数）",
+    "网格由 163472 面降采样到 9804 面（体素格 grid=67，簇心取均值、标签取众数）",
+    "网格由 235005 面降采样到 9966 面（体素格 grid=60，簇心取均值、标签取众数）",
+    "网格由 227632 面降采样到 9976 面（体素格 grid=61，簇心取均值、标签取众数）",
+    "网格由 333458 面降采样到 6596 面（体素格 grid=42，簇心取均值、标签取众数）",
+    "网格由 195370 面降采样到 9917 面（体素格 grid=62，簇心取均值、标签取众数）",
+    "网格由 239461 面降采样到 9817 面（体素格 grid=59，簇心取均值、标签取众数）",
+    "网格由 204720 面降采样到 6693 面（体素格 grid=49，簇心取均值、标签取众数）",
+    "网格由 273038 面降采样到 6705 面（体素格 grid=46，簇心取均值、标签取众数）",
+    "网格由 169809 面降采样到 9884 面（体素格 grid=64，簇心取均值、标签取众数）",
+    "网格由 255493 面降采样到 9804 面（体素格 grid=55，簇心取均值、标签取众数）",
+    "网格由 151819 面降采样到 9831 面（体素格 grid=60，簇心取均值、标签取众数）",
+    "网格由 242683 面降采样到 9959 面（体素格 grid=52，簇心取均值、标签取众数）",
+    "网格由 181087 面降采样到 6563 面（体素格 grid=49，簇心取均值、标签取众数）",
+    "网格由 221844 面降采样到 9965 面（体素格 grid=60，簇心取均值、标签取众数）",
+    "网格由 215950 面降采样到 6610 面（体素格 grid=48，簇心取均值、标签取众数）",
+    "网格由 277490 面降采样到 6642 面（体素格 grid=47，簇心取均值、标签取众数）",
+    "网格由 232839 面降采样到 9905 面（体素格 grid=57，簇心取均值、标签取众数）",
+    "网格由 257941 面降采样到 9927 面（体素格 grid=56，簇心取均值、标签取众数）",
+    "网格由 217601 面降采样到 9856 面（体素格 grid=60，簇心取均值、标签取众数）",
+    "网格由 236514 面降采样到 10000 面（体素格 grid=61，簇心取均值、标签取众数）",
+    "网格由 195555 面降采样到 9849 面（体素格 grid=66，簇心取均值、标签取众数）",
+    "网格由 309692 面降采样到 9721 面（体素格 grid=57，簇心取均值、标签取众数）",
+    "网格由 217744 面降采样到 6781 面（体素格 grid=48，簇心取均值、标签取众数）",
+    "网格由 273435 面降采样到 9931 面（体素格 grid=58，簇心取均值、标签取众数）"
+  ],
+  "warnings": []
+}
