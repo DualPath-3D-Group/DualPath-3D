@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title desc">
+  <title id="title">DualPath-3D 系统架构</title>
+  <desc id="desc">从三维牙颌网格到 FDI 标签和多方共诊的完整数据流</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbfd"/>
+      <stop offset="1" stop-color="#eef4f7"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f8a7d"/>
+      <stop offset="1" stop-color="#55c6b5"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2d5e98"/>
+      <stop offset="1" stop-color="#6ca4e7"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b5772d"/>
+      <stop offset="1" stop-color="#e8b36b"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#17324d" flood-opacity=".10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#668099"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="920" rx="30" fill="url(#paper)"/>
+  <g font-family="Inter, Microsoft YaHei UI, PingFang SC, sans-serif">
+    <text x="78" y="76" fill="#102b42" font-size="30" font-weight="750">DualPath-3D · 完整数据流</text>
+    <text x="78" y="108" fill="#6c7e8d" font-size="15">ONE PRODUCT · TWO PATHS · ONE TRUTH SOURCE</text>
+
+    <g filter="url(#shadow)">
+      <rect x="72" y="160" width="242" height="184" rx="24" fill="#fff" stroke="#dbe7ed"/>
+      <rect x="348" y="160" width="330" height="184" rx="24" fill="#fff" stroke="#dbe7ed"/>
+      <rect x="712" y="160" width="330" height="184" rx="24" fill="#fff" stroke="#dbe7ed"/>
+      <rect x="1076" y="160" width="330" height="184" rx="24" fill="#fff" stroke="#dbe7ed"/>
+      <rect x="1440" y="160" width="88" height="184" rx="24" fill="url(#teal)"/>
+    </g>
+
+    <g fill="#24445d">
+      <text x="100" y="205" font-size="14" font-weight="700" letter-spacing="1.4">INPUT</text>
+      <text x="376" y="205" font-size="14" font-weight="700" letter-spacing="1.4">SEMANTIC FAST PATH</text>
+      <text x="740" y="205" font-size="14" font-weight="700" letter-spacing="1.4">GEOMETRY SLOW PATH</text>
+      <text x="1104" y="205" font-size="14" font-weight="700" letter-spacing="1.4">FDI IDENTITY</text>
+    </g>
+
+    <g fill="#102b42">
+      <text x="100" y="248" font-size="25" font-weight="730">牙颌三角网格</text>
+      <text x="376" y="248" font-size="25" font-weight="730">EdgeConv</text>
+      <text x="740" y="248" font-size="25" font-weight="730">测地 Voronoi</text>
+      <text x="1104" y="248" font-size="25" font-weight="730">逐顶点 FDI</text>
+    </g>
+    <g fill="#748594" font-size="15">
+      <text x="100" y="282">vertices · faces</text>
+      <text x="100" y="306">FDI · instances</text>
+      <text x="376" y="282">voxel / sparse points</text>
+      <text x="376" y="306">tooth / gum logits</text>
+      <text x="740" y="282">rim GDT → seeds</text>
+      <text x="740" y="306">arc length → cells</text>
+      <text x="1104" y="282">quadrant + position</text>
+      <text x="1104" y="306">11–48 identity</text>
+    </g>
+
+    <g fill="none" stroke="#7891a5" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M314 252H342"/>
+      <path d="M678 252H706"/>
+      <path d="M1042 252H1070"/>
+      <path d="M1406 252H1436"/>
+    </g>
+
+    <g transform="translate(1440 185)" fill="#fff">
+      <path d="M25 13l13 15-13 18-13-18z"/>
+      <text x="44" y="35" font-size="28" font-weight="800">OK</text>
+    </g>
+
+    <g fill="none" stroke="#9eb2c2" stroke-width="2" stroke-dasharray="7 7" marker-end="url(#arrow)">
+      <path d="M1250 344V422H924"/>
+    </g>
+
+    <g filter="url(#shadow)">
+      <rect x="72" y="430" width="506" height="180" rx="24" fill="#fff" stroke="#dbe7ed"/>
+      <rect x="620" y="430" width="264" height="180" rx="24" fill="#fff" stroke="#dbe7ed"/>
+      <rect x="926" y="430" width="480" height="180" rx="24" fill="#fff" stroke="#dbe7ed"/>
+    </g>
+
+    <g fill="#24445d">
+      <text x="100" y="474" font-size="14" font-weight="700" letter-spacing="1.4">QUALITY GATE</text>
+      <text x="648" y="474" font-size="14" font-weight="700" letter-spacing="1.4">ARTIFACTS</text>
+      <text x="954" y="474" font-size="14" font-weight="700" letter-spacing="1.4">PRODUCT EXPERIENCE</text>
+    </g>
+    <g fill="#102b42">
+      <text x="100" y="520" font-size="27" font-weight="730">统一评测</text>
+      <text x="648" y="520" font-size="27" font-weight="730">可追溯结果</text>
+      <text x="954" y="520" font-size="27" font-weight="730">ConsultLink</text>
+    </g>
+    <g fill="#748594" font-size="15">
+      <text x="100" y="552">Dice macro / micro · HD95</text>
+      <text x="100" y="576">tooth recall · error taxonomy</text>
+      <text x="648" y="552">mask / instances / FDI JSON</text>
+      <text x="648" y="576">latency / ablations</text>
+      <text x="954" y="552">医生复核 → 专家协同 → 患者确认</text>
+      <text x="954" y="576">AI 停在外圈的辅助提示</text>
+    </g>
+
+    <g transform="translate(620 658)">
+      <rect width="264" height="88" rx="20" fill="url(#blue)"/>
+      <text x="132" y="37" text-anchor="middle" fill="#fff" font-size="19" font-weight="730">单一指标实现</text>
+      <text x="132" y="63" text-anchor="middle" fill="#dcecff" font-size="13">metrics.py</text>
+    </g>
+    <g transform="translate(926 658)">
+      <rect width="480" height="88" rx="20" fill="url(#gold)"/>
+      <text x="240" y="37" text-anchor="middle" fill="#fff" font-size="19" font-weight="730">真实网络 · 可解释协作 · 可复核结论</text>
+      <text x="240" y="63" text-anchor="middle" fill="#fff7ed" font-size="13">不是自动诊断，而是可追溯的牙位感知</text>
+    </g>
+
+    <path d="M304 430V390" stroke="#7891a5" stroke-width="2" marker-start="url(#arrow)"/>
+    <path d="M752 430V390" stroke="#7891a5" stroke-width="2" marker-start="url(#arrow)"/>
+    <path d="M1166 430V390" stroke="#7891a5" stroke-width="2" marker-start="url(#arrow)"/>
+  </g>
+</svg>

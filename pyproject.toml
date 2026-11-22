@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dualpath3d"
+version = "1.0.0"
+description = "Dual-path 3D dental mesh perception with geometric FDI assessment"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.24",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

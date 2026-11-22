@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DualPath-3D · 双通路三维牙位识别</title>
+  <style>
+    :root{--ink:#112a3d;--muted:#617486;--paper:#f4f8fa;--line:#d9e4e9;--teal:#218f82;--blue:#3d71b0;--gold:#bd7f35}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+    nav{position:sticky;top:0;z-index:9;background:rgba(244,248,250,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:800;letter-spacing:-.03em}.logo span{color:var(--teal)}
+    .nav-links{display:flex;gap:24px;color:var(--muted);font-size:14px}@media(max-width:700px){.nav-links{display:none}}
+    .hero{padding:54px 0 32px}.hero img{display:block;width:100%;border-radius:30px;box-shadow:0 24px 70px rgba(14,39,60,.18)}
+    .hero-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}.button{padding:13px 21px;border-radius:13px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+    .button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    section{padding:70px 0;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--teal);font-weight:800;text-transform:uppercase}
+    h1,h2{letter-spacing:-.04em}h2{font-size:clamp(30px,4vw,48px);margin:8px 0 16px}.lead{max-width:820px;color:var(--muted);font-size:17px;line-height:1.75}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+    .kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.kpi b{display:block;font-size:31px}.kpi span{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}@media(max-width:850px){.feature-grid{grid-template-columns:1fr}}
+    .feature{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}.feature-num{font-size:12px;color:var(--teal);font-weight:800}.feature h3{margin:12px 0 10px;font-size:20px}.feature p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+    .architecture{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px}.architecture img{display:block;width:100%}
+    .truth{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}@media(max-width:850px){.truth{grid-template-columns:1fr}}
+    .truth-card{background:#10293f;color:#fff;border-radius:24px;padding:28px}.truth-card p{color:#b8cad7;line-height:1.7}.truth-card strong{font-size:42px;display:block;margin:8px 0}
+    .bars{display:grid;gap:14px}.bar span{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.track{height:10px;background:#e5edf1;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#63c8b9)}
+    .docs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:700px){.docs{grid-template-columns:1fr}}
+    .doc{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px 18px;transition:.2s}.doc:hover{transform:translateY(-2px);border-color:#a9c3d0}
+    footer{padding:36px 0 60px;color:var(--muted);font-size:13px;line-height:1.8}
+  </style>
+</head>
+<body>
+  <nav><div class="wrap nav-inner"><div class="logo">DualPath<span>-3D</span></div><div class="nav-links"><a href="#product">产品</a><a href="#results">结果</a><a href="#architecture">架构</a><a href="#docs">文档</a></div></div></nav>
+  <main>
+    <div class="wrap hero">
+      <img src="docs/assets/hero.svg" alt="DualPath-3D 产品主视觉">
+      <div class="hero-actions">
+        <a class="button" href="demo/index.html">打开交互演示</a>
+        <a class="button secondary" href="README.md">查看项目文档</a>
+      </div>
+    </div>
+
+    <section id="product"><div class="wrap">
+      <div class="eyebrow">One complete product</div>
+      <h2>不是“牙/牙龈分割”，而是逐顶点 FDI 牙位识别</h2>
+      <p class="lead">系统先在三维扫描网格上定位牙齿表面，再通过牙龈缘测地距离、多源 Voronoi 与牙弓先验构建逐牙实例，最终为每个顶点分配 FDI 编号。</p>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-num">01 · SEMANTIC</div><h3>语义快路</h3><p>稀疏体素与 EdgeConv 快速预测牙齿/牙龈，输出可继续结构化处理的语义 mask。</p></article>
+        <article class="feature"><div class="feature-num">02 · GEOMETRY</div><h3>几何慢路</h3><p>从牙龈缘构建测地距离场，利用受控种子和测地 Voronoi 把粘连邻牙切开。</p></article>
+        <article class="feature"><div class="feature-num">03 · IDENTITY</div><h3>FDI 编号</h3><p>在牙弓弧长、象限与邻接约束下编号，并针对缺牙和第三磨牙做上下文判断。</p></article>
+      </div>
+    </div></section>
+
+    <section id="results"><div class="wrap">
+      <div class="eyebrow">Frozen evaluation · 24 cases / 311 teeth</div>
+      <h2>可解释、可追溯的最终结果</h2>
+      <div class="kpis">
+        <div class="kpi"><b>0.7112</b><span>DICE MACRO</span></div>
+        <div class="kpi"><b>0.9159</b><span>DICE MICRO</span></div>
+        <div class="kpi"><b>2.883 mm</b><span>HD95</span></div>
+        <div class="kpi"><b>231/311</b><span>TOOTH HITS</span></div>
+      </div>
+      <div class="truth" style="margin-top:30px">
+        <div class="truth-card">
+          <div class="eyebrow" style="color:#79decf">Engineering truth</div>
+          <strong>+0.0061</strong>
+          <p>结果层融合总体增益很弱，只涉及约 0.2% 的操作面。双通路架构成立，但主要提升空间仍在邻牙切分。</p>
+        </div>
+        <div class="bars">
+          <div class="bar"><span><b>命中</b><em>231 · 74.3%</em></span><div class="track"><div class="fill" style="width:74.3%"></div></div></div>
+          <div class="bar"><span><b>编号错位</b><em>31 · 10.0%</em></span><div class="track"><div class="fill" style="width:10%;background:linear-gradient(90deg,#c78a3b,#e4b66f)"></div></div></div>
+          <div class="bar"><span><b>欠切 / 粘连</b><em>49 · 15.8%</em></span><div class="track"><div class="fill" style="width:15.8%;background:linear-gradient(90deg,#b6584d,#df867b)"></div></div></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="architecture"><div class="wrap">
+      <div class="eyebrow">System design</div>
+      <h2>一条完整数据流，一套结果口径</h2>
+      <div class="architecture"><img src="docs/assets/architecture.svg" alt="DualPath-3D 系统架构图"></div>
+    </div></section>
+
+    <section id="docs"><div class="wrap">
+      <div class="eyebrow">Explore</div>
+      <h2>从使用到审计</h2>
+      <div class="docs">
+        <a class="doc" href="docs/architecture.md"><b>系统架构</b><span>→</span></a>
+        <a class="doc" href="docs/results.md"><b>结果与评测</b><span>→</span></a>
+        <a class="doc" href="docs/reproduction.md"><b>复现指南</b><span>→</span></a>
+        <a class="doc" href="docs/limitations.md"><b>限制与后续</b><span>→</span></a>
+        <a class="doc" href="docs/evidence/metrics-source.md"><b>最终数字源</b><span>→</span></a>
+        <a class="doc" href="docs/provenance.md"><b>版本来源</b><span>→</span></a>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap">DualPath-3D · 双通路三维牙位识别 · 代码与文档公开，第三方病例数据按许可分发。<br><a href="https://github.com/xq12321ddf/DualPath-3D">github.com/xq12321ddf/DualPath-3D</a></div></footer>
+</body>
+</html>

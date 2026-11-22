@@ -1,137 +1,168 @@
-# DualPath-3D
+<p align="center">
+  <img src="docs/assets/hero.svg" alt="DualPath-3D：双通路三维牙位识别" width="100%">
+</p>
 
-双通路三维牙颌感知课程项目最终交付包。项目面向口内扫描三角网格，输出逐顶点
-FDI 牙位标签：
+<p align="center">
+  <b>从口内扫描网格到逐顶点 FDI 牙位标签的一体化三维感知系统</b><br>
+  数据制备 · 语义快路 · 几何实例化 · FDI 编号 · 统一评测 · 多方共诊演示
+</p>
 
-- **快通路 B**：稀疏点云 EdgeConv，交付配置做牙齿/牙龈二分类。
-- **几何慢通路 C**：牙龈缘测地距离场、测地 Voronoi、实例化与 FDI 编号。
-- **数据与评测 A**：患者级划分、统一指标、错误归因和最终数字源。
-- **展示层 D**：ConsultLink 三方共诊交互演示与答辩材料。
+<p align="center">
+  <a href="https://github.com/xq12321ddf/DualPath-3D"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-DualPath--3D-17324d"></a>
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11+-2f7d73">
+  <img alt="Input" src="https://img.shields.io/badge/Input-3D%20dental%20mesh-c3762d">
+  <img alt="Output" src="https://img.shields.io/badge/Output-per--vertex%20FDI-4b6f9c">
+</p>
 
-本仓库是 2026-11-22 按保存时间与版本说明整合的最终版，权威组成如下：
+---
 
-| 模块 | 采用版本 | 最后定稿时间 | 状态 |
-| --- | --- | --- | --- |
-| A | `DualPath-3D_A收尾交付包_2026-11-13` | 2026-11-15 保存，数字源生效 2026-11-13 | 最终数字与评测 |
-| B | `任务B_v3_binary/DualPath3D` | 2026-11-06 | 最终二分类快通路 |
-| C | `DualPath3D__C_收尾交付` | 2026-11-15 | `seed` 版几何实例化与 FDI |
-| D | `DualPath3D__D_展示创新交付` | 2026-11-15 18:58 | ConsultLink 最终展示 |
+## 产品一眼看懂
 
-## 先看结论
+DualPath-3D 不是把牙颌简单分成“牙/牙龈”，而是回答：
 
-冻结测试集为 24 例、311 颗 GT 牙。最终可引用配置是 **D 融合 mask + C
-`seed` 编号**：
+> **这个三维网格顶点属于哪一颗牙，编号是多少？**
 
-| 指标 | 最终结果 |
-| --- | ---: |
-| `dice_macro` | **0.7112** |
-| `dice_micro` | **0.9159** |
-| `hd95_mm` | **2.883 mm** |
-| 逐牙命中 | **231 / 311 = 74.28%** |
-| 纯几何算法段 | **0.0565 s/例** |
-| 端到端墙钟 | **1.2296 s/例** |
+系统由“语义快路 + 几何慢路”组成。语义快路快速定位牙齿表面，几何慢路在网格上利用牙龈缘测地距离、牙弓先验与牙位约束，把相互粘连的牙齿切成实例并分配 FDI 编号。
 
-最终错误结构为：命中 231 颗、编号错位 31 颗、欠切/粘连 49 颗、溢牙龈 0 颗、
-完全漏切 0 颗。核心结论是：**瓶颈主要在不连通的邻牙切分，而不在编号规则**。
+![系统架构](docs/assets/architecture.svg)
 
-融合不是显著收益：融合操作面约 215 个顶点 / 0.2%，相对同套 fast-only 结果为
-`dice_macro +0.0061`，24 例中仅 1 例正增益。这个弱结论在 D 演示中会主动说明。
+## 最终成绩
 
-## 数字口径
+冻结测试集：**24 个单颌病例 / 311 颗 GT 牙**。最终交付配置为“融合 mask + seed 编号”。
 
-以下数字都来自最终包，但任务边界不同，禁止混用：
+| 指标 | 结果 | 说明 |
+| --- | ---: | --- |
+| Dice macro | **0.7112** | 逐牙 Dice 后平均，缺牙记 0 |
+| Dice micro | **0.9159** | 牙齿顶点整体二分类 Dice |
+| HD95 | **2.883 mm** | 逐牙表面距离 |
+| 逐牙命中 | **231 / 311** | 同 FDI 且 IoU ≥ 0.5 |
+| 算法段耗时 | **0.0565 s/例** | mask 已给定时的几何与编号 |
+| 端到端耗时 | **1.2296 s/例** | 含读盘、推理、几何、融合与写盘 |
 
-| 流程 | `dice_macro` | `dice_micro` | `hd95` | 逐牙召回 | 耗时 | 解释 |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| B 二分类快通路 | 不适用 | 0.916193 | 不适用 | 前景顶点召回 0.937875 | 0.434819 s | 只输出 `{0,1}`，没有 FDI |
-| B 33 类研究态 | 0.744834 | 0.916289 | 2.499 mm | 0.822548（macro） | 0.305073 s | 历史研究态，不是交付接口 |
-| C 几何阶段，输入 B mask | 0.7108 | 0.9159 | 2.889 mm | 233 / 311 | 0.060 s | 单独的零训练几何结果 |
-| **最终：融合 mask + seed** | **0.7112** | **0.9159** | **2.883 mm** | **231 / 311** | **0.0565 s** | 唯一最终头号结果 |
+### 结果真正说明了什么
 
-为什么 C 与最终结果不同：C 包的数字是“在 B 二分类 mask 上单独运行”的结果；
-最终配置先使用 D 的融合 mask，再运行 C 的 `seed` 编号。两者输入不同，所以
-`0.7108 / 233` 与 `0.7112 / 231` 都是真实数字；对外主结果只引用后者。
+| 诊断 | 数值 | 产品含义 |
+| --- | ---: | --- |
+| 命中 | 231 颗 | 切对且编号正确 |
+| 编号错位 | 31 颗 | 实例已经切出，但 FDI 错了 |
+| 欠切 / 粘连 | 49 颗 | 当前主要瓶颈 |
+| 溢牙龈 / 完全漏切 | 0 / 0 颗 | 不是粗粒度漏检问题 |
+| 融合操作面 | 约 215 顶点 / 0.2% | 结果层融合增益很弱，仅 `+0.0061` |
 
-“召回”必须带口径：B33 的 `0.822548` 是逐例平均，最终 `231/311` 是 micro；
-B 二分类的 `0.937875` 是牙齿前景顶点召回，不是牙位召回。
+核心结论：**剩余提升空间主要来自邻牙切分，而不是继续堆叠融合规则。**
+
+## 完整工作流
+
+```mermaid
+flowchart LR
+    A[原始牙颌网格] --> B[数据制备与患者级划分]
+    B --> C[语义快路<br/>牙齿 / 牙龈]
+    C --> D[几何慢路<br/>测地距离场]
+    D --> E[实例化<br/>测地 Voronoi]
+    E --> F[FDI 编号<br/>牙弓与邻接约束]
+    F --> G[统一评测<br/>Dice / HD95 / Recall]
+    G --> H[ConsultLink 多方共诊演示]
+```
 
 ## 快速开始
 
-### 1. 运行最终展示
+### 立即体验演示
 
 Windows 下双击仓库根目录的 `打开演示.cmd`，或直接打开：
 
 ```text
-D_presentation/demo/D_demo.html
+demo/index.html
 ```
 
-该页面是单文件、零依赖、离线可用的三方共诊原型。
+页面是零依赖、离线可用的三方共诊产品原型，不需要安装 Python。
 
-### 2. 核验交付包与关键数字
+### 核验当前交付
 
 ```powershell
-& .\scripts\verify_delivery.ps1
+& .\scripts\verify_product.ps1
 ```
 
-脚本会检查 A/B/C/D 关键文件是否存在，并逐位核对最终数字源、C 阶段结果和
-B 二分类结果。
+### 运行完整算法链路
 
-### 3. 恢复本地数据并运行代码
+数据和权重恢复后：
 
-公开 GitHub 不包含 Teeth3DS 数据、预测 mask、模型权重和病例派生的 viewer
-数据，原因与恢复路径见 [docs/数据与模型边界.md](docs/数据与模型边界.md)。
+```powershell
+python -m pip install -r requirements.txt
+python scripts\check_env.py
 
-代码运行说明见 [docs/复现与核验.md](docs/复现与核验.md)。
+# 1. 从原始数据生成统一网格与患者级 split
+python scripts\prepare_data.py --config configs\data.yaml
+
+# 2. 训练语义快路（已有正式权重时可跳过）
+python scripts\train_fast.py --config configs\fastpath_binary.yaml
+
+# 3~5. 一条命令完成推理、几何编号与评测
+python scripts\run_pipeline.py --split frozen
+```
+
+单独运行各阶段：
+
+```powershell
+python scripts\infer_fast.py --config configs\fastpath_binary.yaml --split frozen
+python scripts\run_geometry.py --split frozen_test
+python scripts\evaluate_geometry.py --split frozen_test -v
+```
+
+> 公开仓库不包含 Teeth3DS 数据本体、病例预测 mask、模型权重和病例派生的 3D viewer 数据。原因与恢复步骤见 [数据与许可](docs/data-and-models.md)。
+
+## 为什么它是一套完整产品
+
+| 能力 | 实现 |
+| --- | --- |
+| 数据治理 | 患者级划分、泄漏检查、确定性数据制备、来源台账 |
+| 语义感知 | 稀疏体素 + EdgeConv，输出牙齿/牙龈 mask |
+| 几何结构化 | 牙龈缘 GDT、测地 Voronoi、飞地清理、牙弓坐标 |
+| FDI 决策 | 播种带、存在性判据、弧长排序、邻接递增、第三磨牙规则 |
+| 质量保障 | 唯一指标实现、消融、上界分析、失败案例、耗时口径 |
+| 产品体验 | 离线交互演示、答辩脚本、数字来源统一 |
 
 ## 目录
 
 ```text
 .
-├── A_data_eval/              数据评测、最终数字源、错误归因、复现脚本
-│   ├── metrics/              最终指标 JSON/CSV
-│   ├── data/                 A2/E1 聚合 CSV
-│   ├── 3d_viewer/            查看器代码；公开仓库不含 viewer_data.js
-│   └── 复现脚本/             A 侧复现脚本
-├── B_fastpath/               快通路源码、配置、聚合指标、交接文档
-│   ├── dp3d/data/            统一数据读取
-│   ├── dp3d/eval/            全组唯一指标实现
-│   └── dp3d/fastpath/        EdgeConv 快通路
-├── C_instance_fdi/           几何实例化与 FDI 编号
-│   ├── dp3d_c/               主算法库
-│   ├── scripts/              推理、评测、消融、失败分析
-│   └── results/              聚合指标与消融表
-├── D_presentation/           ConsultLink 展示、脚本和最终数字副本
-├── docs/                     数据边界、复现与交付说明
-├── scripts/                  最终包核验脚本
-├── 打开演示.cmd              打开 D 交互演示
-└── 交付清单.md               文件级交付导航
+├── src/dualpath3d/          统一 Python 包
+│   ├── data/                数据读取与 split
+│   ├── eval/                全项目唯一指标实现
+│   ├── fastpath/            语义快路
+│   └── geometry/            几何实例化与 FDI
+├── scripts/                 所有命令入口
+├── configs/                 数据、快速推理、评测、几何配置
+├── data/                    split 与数据来源台账
+├── results/                 final / fastpath / geometry / evidence
+├── docs/                    架构、结果、复现、限制、证据
+├── demo/                    ConsultLink 交互原型
+├── index.html               静态产品展示页
+└── pyproject.toml           可安装的 Python 包
 ```
 
-## 推荐阅读顺序
+## 文档导航
 
-1. [交付清单.md](交付清单.md)：先确认每个交付物在哪里。
-2. [A_data_eval/DualPath-3D_最终数字源_v1_2026-11-13.md](A_data_eval/DualPath-3D_最终数字源_v1_2026-11-13.md)：唯一允许引用的数字。
-3. [A_data_eval/A2_错误分类学_2026-11-09.md](A_data_eval/A2_错误分类学_2026-11-09.md)：311 颗牙的错误归因。
-4. [B_fastpath/任务B_v3_二分类结果.md](B_fastpath/任务B_v3_二分类结果.md)：最终快通路口径。
-5. [C_instance_fdi/docs/C_execution.md](C_instance_fdi/docs/C_execution.md)：几何实例化、编号与消融。
-6. [D_presentation/docs/D_多方共诊_ConsultLink_v2.md](D_presentation/docs/D_多方共诊_ConsultLink_v2.md)：最终展示方案。
+| 想了解 | 阅读 |
+| --- | --- |
+| 系统如何工作 | [系统架构](docs/architecture.md) |
+| 每个数字如何得到 | [结果与评测](docs/results.md) |
+| 如何训练和部署 | [复现指南](docs/reproduction.md) |
+| 系统边界在哪里 | [限制与后续](docs/limitations.md) |
+| 原始 A/B/C/D 交付如何汇入 | [来源与版本](docs/provenance.md) |
+| 全部文件入口 | [产品地图](docs/product-map.md) |
 
-## 评测与复现约束
+## 工程原则
 
-- 数据按患者划分，train / val / frozen = 84 / 12 / 24 个单颌样本，防患者泄漏。
-- 数据来源为 Teeth3DS / 3DTeethSeg'22，许可为 CC BY-NC-ND 4.0。
-- 指标计算以 `B_fastpath/dp3d/eval/metrics.py` 为唯一实现。
-- `frozen_test` 只用于定稿评测；`val` 只用于工作点选择。
-- C 默认通过 `../B_fastpath` 读取处理后的网格、mask 与指标实现，也可用
-  `DP3D_B_ROOT` 覆盖。
-- 所有迟延数字都区分算法段与端到端，不把 `0.06 s` 说成整条流水线。
+- **单一指标实现**：所有评测走 `src/dualpath3d/eval/metrics.py`。
+- **单一数字源**：最终结果只引用 `results/final/metrics_frozen_seed.json`。
+- **算法与产品同名**：源码、配置、结果和演示均使用产品级命名。
+- **失败也交付**：负结果、上界分析和错误结构均保留在 `docs/evidence/`。
+- **许可优先**：代码与文档公开，第三方病例数据不随仓库分发。
 
-## 数据许可
+## 数据与引用
 
-仓库中的代码与项目文档用于课程研究与教学复现。Teeth3DS 数据本体及由患者病例
-生成的预测产物未随本仓库公开；不得将本项目重新分发的数据或预测用于商业目的。
-引用数据时请使用 Teeth3DS / 3DTeethSeg'22 官方出处。
+数据来自 **Teeth3DS / 3DTeethSeg'22**。使用和引用请遵守官方许可；项目不再分发原始或处理后的患者病例文件。
 
-## 仓库
+## 版权与来源
 
-https://github.com/xq12321ddf/DualPath-3D
+本项目由四人课程小组共同完成。当前仓库已将原 A/B/C/D 四条工作线整合为一个产品，版本映射和原始交付边界保存在 [docs/provenance.md](docs/provenance.md)。

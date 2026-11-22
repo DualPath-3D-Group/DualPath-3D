@@ -7,11 +7,15 @@ venv/
 data/processed/
 data/interim/
 **/data/processed/
-**/results/mask_fast/
-**/results/mask_fast_binary/
-**/results/mask_inst/
-**/results/fdi/
-**/checkpoints/
+results/fastpath/masks/
+results/fastpath/roi/
+results/fastpath/research_masks/
+results/fastpath/research_roi/
+results/geometry/mask_inst/
+results/geometry/fdi/
+results/geometry/figures/
+checkpoints/*
+!checkpoints/README.md
 **/viewer_data.js
 
 # Local caches and generated outputs.

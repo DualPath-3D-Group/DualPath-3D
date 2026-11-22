@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img" aria-labelledby="title desc">
+  <title id="title">DualPath-3D</title>
+  <desc id="desc">双通路三维牙位识别产品主视觉</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081422"/>
+      <stop offset=".55" stop-color="#0d2840"/>
+      <stop offset="1" stop-color="#10212f"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#57d3c4"/>
+      <stop offset=".55" stop-color="#5b9de6"/>
+      <stop offset="1" stop-color="#e6a15f"/>
+    </linearGradient>
+    <radialGradient id="glowA">
+      <stop offset="0" stop-color="#2aa99c" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#2aa99c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB">
+      <stop offset="0" stop-color="#4779d8" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#4779d8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <rect width="1600" height="620" rx="34" fill="url(#bg)"/>
+  <circle cx="1220" cy="118" r="240" fill="url(#glowA)" filter="url(#soft)"/>
+  <circle cx="1450" cy="560" r="300" fill="url(#glowB)" filter="url(#soft)"/>
+  <g opacity=".16" stroke="#b9d8ec" stroke-width="1">
+    <path d="M0 100H1600M0 180H1600M0 260H1600M0 340H1600M0 420H1600M0 500H1600"/>
+    <path d="M100 0V620M220 0V620M340 0V620M460 0V620M580 0V620M700 0V620M820 0V620M940 0V620M1060 0V620M1180 0V620M1300 0V620M1420 0V620"/>
+  </g>
+  <g transform="translate(1130 105)">
+    <ellipse cx="180" cy="230" rx="225" ry="165" fill="none" stroke="url(#line)" stroke-width="3" opacity=".8"/>
+    <ellipse cx="180" cy="230" rx="168" ry="118" fill="none" stroke="#78d8cf" stroke-width="2" opacity=".48"/>
+    <g fill="none" stroke="#a8d6ee" stroke-width="2.2" opacity=".8">
+      <path d="M38 306C74 205 126 142 206 126C278 112 332 160 368 238"/>
+      <path d="M70 346C110 253 164 194 225 181C285 168 325 207 355 278"/>
+      <path d="M114 377C151 303 195 250 244 239C289 228 318 260 339 318"/>
+      <path d="M171 392C198 336 228 295 265 287C296 281 317 304 330 346"/>
+    </g>
+    <g fill="#bde9e4">
+      <circle cx="85" cy="238" r="4"/><circle cx="130" cy="180" r="4"/><circle cx="202" cy="140" r="4"/>
+      <circle cx="287" cy="164" r="4"/><circle cx="337" cy="226" r="4"/><circle cx="205" cy="253" r="4"/>
+      <circle cx="270" cy="285" r="4"/><circle cx="240" cy="333" r="4"/>
+    </g>
+    <path d="M80 370L170 320L260 300L345 335" fill="none" stroke="#ddad72" stroke-width="3" stroke-dasharray="10 10" opacity=".75"/>
+  </g>
+  <g fill="#f7fbff" font-family="Inter, Microsoft YaHei UI, PingFang SC, sans-serif">
+    <text x="92" y="116" font-size="20" letter-spacing="7" opacity=".72">DUALPATH · 3D DENTAL PERCEPTION</text>
+    <text x="88" y="226" font-size="78" font-weight="750" letter-spacing="-2">DualPath-3D</text>
+    <text x="92" y="292" font-size="34" font-weight="560">双通路三维牙位识别</text>
+    <text x="94" y="350" font-size="21" opacity=".72">SEMANTIC MASK  →  GEODESIC INSTANCES  →  FDI IDENTITY</text>
+  </g>
+  <g transform="translate(92 410)">
+    <g fill="#112737" stroke="#2ddebd" stroke-opacity=".45">
+      <rect width="226" height="92" rx="18"/>
+      <rect x="248" width="226" height="92" rx="18"/>
+      <rect x="496" width="226" height="92" rx="18"/>
+    </g>
+    <g font-family="Inter, Microsoft YaHei UI, sans-serif" fill="#f7fbff">
+      <text x="24" y="39" font-size="25" font-weight="700">0.7112</text>
+      <text x="24" y="66" font-size="13" opacity=".62">DICE MACRO</text>
+      <text x="272" y="39" font-size="25" font-weight="700">231 / 311</text>
+      <text x="272" y="66" font-size="13" opacity=".62">TOOTH HITS</text>
+      <text x="520" y="39" font-size="25" font-weight="700">1.23 s</text>
+      <text x="520" y="66" font-size="13" opacity=".62">END TO END</text>
+    </g>
+  </g>
+</svg>

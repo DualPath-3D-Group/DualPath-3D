@@ -1,0 +1,89 @@
+# =============================================================================
+# DualPath-3D semantic fast path - tooth/gum binary classifier
+#
+# The production configuration emits labels in {0, 1}. FDI identity is assigned
+# by the geometry stage; this model does not claim to identify a tooth number.
+# =============================================================================
+project: DualPath-3D
+data_config: configs/data.yaml
+seed: 20261105
+task: binary
+init_checkpoint: checkpoints/fastpath_research/best.pt
+
+sparse:
+  method: voxel
+  n_points: 2560
+  voxel_size_mm: 0.6
+  k_neighbors: 16
+  graph_k: 16
+
+features:
+  use_jaw: true
+  local_k: 0
+  coord_mode: cartesian
+
+model:
+  arch: edgeconv
+  dims: [64, 64, 128]
+  hidden: 128
+  blocks: 2
+  dropout: 0.10
+
+train:
+  splits: train
+  epochs: 100
+  batch_size: 4
+  lr: 0.0010
+  weight_decay: 0.0001
+  dice_weight: 0.0
+  label_smoothing: 0.01
+  select_by: binary_dice
+  device: cuda
+  aug_rot_deg: 0.0
+  aug_scale_lo: 0.97
+  aug_scale_hi: 1.03
+  aug_noise: 0.008
+  aug_mirror: true
+  log_every: 5
+
+roi:
+  min_points: 4
+  radius_percentile: 95.0
+  score_threshold: 0.0
+
+smooth:
+  k: 8
+  alpha: 0.35
+  iters: 1
+
+# 只在模型明显漏掉整块牙齿时启用的排序校准。参数只来自训练集统计：
+# 前景比例均值 0.4462；30% 是低于训练集所有正常病例的安全触发线。
+binary_calibration:
+  enabled: true
+  min_pred_fraction: 0.30
+  fallback_fraction: 0.4462
+
+refine:
+  beta: 0.8
+  iters: 5
+
+arch_refine:
+  enabled: false
+  min_component_points: 4
+
+tta:
+  n: 1
+  rot_deg: 5.0
+  scale: 0.04
+
+eval:
+  iou_thr: 0.5
+  sweep_n_points: [1024, 2048, 2560]
+  pr_thresholds: [0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90]
+
+paths:
+  ckpt_dir: checkpoints/fastpath_binary
+  roi_dir: results/fastpath/roi
+  mask_dir: results/fastpath/masks
+  latency_log: results/fastpath/latency_binary.csv
+  figures_dir: results/fastpath/figures
