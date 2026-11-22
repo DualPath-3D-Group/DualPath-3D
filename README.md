@@ -1,18 +1,8 @@
-<p align="center">
-  <img src="docs/assets/hero.svg" alt="DualPath-3D：双通路三维牙位识别" width="100%">
-</p>
+# DualPath-3D
 
-<p align="center">
-  <b>从口内扫描网格到逐顶点 FDI 牙位标签的一体化三维感知系统</b><br>
-  数据制备 · 语义快路 · 几何实例化 · FDI 编号 · 统一评测 · 多方共诊演示
-</p>
+**从口内扫描网格到逐顶点 FDI 牙位标签的一体化三维感知系统。**
 
-<p align="center">
-  <a href="https://github.com/xq12321ddf/DualPath-3D"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-DualPath--3D-17324d"></a>
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.11+-2f7d73">
-  <img alt="Input" src="https://img.shields.io/badge/Input-3D%20dental%20mesh-c3762d">
-  <img alt="Output" src="https://img.shields.io/badge/Output-per--vertex%20FDI-4b6f9c">
-</p>
+产品覆盖数据制备、语义牙齿分割、几何实例化、FDI 编号、统一评测和多方共诊交互演示。
 
 ---
 
@@ -23,8 +13,6 @@ DualPath-3D 不是把牙颌简单分成“牙/牙龈”，而是回答：
 > **这个三维网格顶点属于哪一颗牙，编号是多少？**
 
 系统由“语义快路 + 几何慢路”组成。语义快路快速定位牙齿表面，几何慢路在网格上利用牙龈缘测地距离、牙弓先验与牙位约束，把相互粘连的牙齿切成实例并分配 FDI 编号。
-
-![系统架构](docs/assets/architecture.svg)
 
 ## 最终成绩
 
@@ -51,18 +39,30 @@ DualPath-3D 不是把牙颌简单分成“牙/牙龈”，而是回答：
 
 核心结论：**剩余提升空间主要来自邻牙切分，而不是继续堆叠融合规则。**
 
-## 完整工作流
+## 部分实验结果
 
-```mermaid
-flowchart LR
-    A[原始牙颌网格] --> B[数据制备与患者级划分]
-    B --> C[语义快路<br/>牙齿 / 牙龈]
-    C --> D[几何慢路<br/>测地距离场]
-    D --> E[实例化<br/>测地 Voronoi]
-    E --> F[FDI 编号<br/>牙弓与邻接约束]
-    F --> G[统一评测<br/>Dice / HD95 / Recall]
-    G --> H[ConsultLink 多方共诊演示]
-```
+以下数字均来自冻结测试集，任务边界不同，因此分开列出：
+
+| 实验流程 | 输入 / 输出 | Dice macro | Dice micro | HD95 | 牙位召回 | 耗时 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 语义快路，交付配置 | 网格 → 牙/龈 mask | 不适用 | 0.916193 | 不适用 | 前景顶点召回 0.937875 | 0.434819 s |
+| 语义快路，33 类研究态 | 网格 → 逐点 FDI | 0.744834 | 0.916289 | 2.499 mm | 0.822548（macro） | 0.305073 s |
+| 几何阶段 | 语义 mask → 实例 + FDI | 0.7108 | 0.9159 | 2.889 mm | 233 / 311 | 0.060 s |
+| **最终交付配置** | 融合 mask → 实例 + FDI | **0.7112** | **0.9159** | **2.883 mm** | **231 / 311** | **0.0565 s** |
+
+最终端到端墙钟为 **1.2296 s/例**。语义快路的“前景顶点召回”不能与逐牙 FDI 召回直接比较。
+
+### 结果解释
+
+| 诊断项 | 结果 |
+| --- | ---: |
+| 命中：切对且编号正确 | 231 / 311 |
+| 编号错位：切对但 FDI 错误 | 31 |
+| 欠切 / 粘连 | 49 |
+| 溢牙龈 | 0 |
+| 完全漏切 | 0 |
+
+主要瓶颈是邻牙切分，不是继续增加融合规则。
 
 ## 快速开始
 
@@ -144,7 +144,7 @@ python scripts\evaluate_geometry.py --split frozen_test -v
 
 | 想了解 | 阅读 |
 | --- | --- |
-| 系统如何工作 | [系统架构](docs/architecture.md) |
+| 系统如何工作 | [系统设计](docs/architecture.md) |
 | 每个数字如何得到 | [结果与评测](docs/results.md) |
 | 如何训练和部署 | [复现指南](docs/reproduction.md) |
 | 系统边界在哪里 | [限制与后续](docs/limitations.md) |

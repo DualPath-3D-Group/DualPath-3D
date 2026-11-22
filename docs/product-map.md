@@ -7,8 +7,6 @@
 | `README.md` | GitHub 产品首页 |
 | `index.html` | 可离线打开的视觉产品页 |
 | `demo/index.html` | ConsultLink 三方共诊交互原型 |
-| `docs/assets/hero.svg` | 产品主视觉 |
-| `docs/assets/architecture.svg` | 系统架构图 |
 
 ## 算法
 

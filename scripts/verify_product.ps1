@@ -39,8 +39,6 @@ function Assert-Near([string]$name, [double]$actual, [double]$expected, [double]
     "docs\reproduction.md",
     "docs\limitations.md",
     "docs\provenance.md",
-    "docs\assets\hero.svg",
-    "docs\assets\architecture.svg",
     "results\final\metrics_frozen_seed.json",
     "results\geometry\metrics_frozen_test.json",
     "results\fastpath\binary_metrics.json"

@@ -39,22 +39,14 @@
 
 几何慢路负责“同一颗牙的表面在哪里”和“它是哪一颗牙”。
 
-## 3. 数据流
+## 3. 阶段输入与输出
 
-```text
-data/raw
-  └─ prepare_data.py
-       ├─ data/processed/<pid>.npz
-       └─ data/splits/patient_split.json
-            └─ infer_fast.py
-                 ├─ results/fastpath/masks/<pid>_mask.npz
-                 └─ results/fastpath/roi/<pid>_roi.json
-                      └─ run_geometry.py
-                           ├─ results/geometry/mask_inst/<pid>_inst.npz
-                           └─ results/geometry/fdi/<pid>_fdi.json
-                                └─ evaluate_geometry.py
-                                     └─ results/geometry/metrics_*.json
-```
+| 阶段 | 输入 | 输出 |
+| --- | --- | --- |
+| 数据制备 | `data/raw` | `data/processed/<pid>.npz`、`data/splits/patient_split.json` |
+| 语义推理 | 处理后网格与权重 | `results/fastpath/masks/<pid>_mask.npz`、`results/fastpath/roi/<pid>_roi.json` |
+| 几何编号 | 语义 mask 与 GT 网格 | `results/geometry/mask_inst/<pid>_inst.npz`、`results/geometry/fdi/<pid>_fdi.json` |
+| 统一评测 | 预测实例与 GT | `results/geometry/metrics_*.json` |
 
 ## 4. 关键设计选择
 
