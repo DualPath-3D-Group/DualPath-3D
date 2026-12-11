@@ -8,7 +8,7 @@
       → E5
 
 最小用法：
-    from dualpath_cut import CutConfig, run_case
+    from dualpath3d.fusion import CutConfig, run_case
     res = run_case(pid, verts, faces, prob33, CutConfig())
     res.labels_e5
 """
@@ -23,3 +23,4 @@ __all__ = [
 ]
 __version__ = "1.0.0"
 from .chain import ChainResult, apply_chain, default_cut_config, fdi_to_index, index_to_fdi
+__all__ += ["ChainResult", "apply_chain", "default_cut_config", "fdi_to_index", "index_to_fdi"]

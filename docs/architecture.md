@@ -77,3 +77,7 @@ result["ginst"]       # GT 实例
 
 - [fastpath/design.md](fastpath/design.md)
 - [geometry/report.md](geometry/report.md)
+
+## 6. E6研究链路（2026-12-11）
+
+原第2节为旧版二分类mask与几何编号产品。新增研究链路直接消费语义牙位概率与原生MRF的FDI标签，在牙–牙接触窄带融合几何代价，不从二分类mask重新猜编号。入口 `fusion.chain.apply_chain()`；显式对齐颌别与标签空间。路由只看概率，但τ=0.84待val复核。详见 [chain-cut.md](chain-cut.md)。

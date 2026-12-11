@@ -12,6 +12,12 @@
 | [provenance.md](provenance.md) | 原 A/B/C/D 版本到产品结构的映射 |
 | [product-map.md](product-map.md) | 文件级产品地图 |
 
+## E6更新
+
+- [chain-cut.md](chain-cut.md)：方法、口径、阈值状态与复现。
+- [e6-positive-results.md](e6-positive-results.md)：面向汇报的核对版摘要。
+- [研究存档](../research/e6_20261211/README.md)：原说明、分析脚本、负结果和图表。
+
 ## 专题文档
 
 - [fastpath/](fastpath/)：语义快路设计、实现、结果和负结果。

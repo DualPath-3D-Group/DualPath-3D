@@ -25,4 +25,5 @@ dependencies:
       - torch>=2.2
       - torchvision>=0.17
       - trimesh>=4.0
+      - PyMaxflow>=1.2.11
       - pyinstaller>=6.3

@@ -11,3 +11,7 @@
 | `python scripts/run_pipeline.py --split frozen` | 一键执行后三步 |
 
 `scripts/evidence/` 保存原 A 方案的审计脚本，仅用于历史复现，不属于当前产品主入口。
+
+## E6入口
+
+`run_chain_cut.py`：`--no-cut`为MRF基线，缺省为不路由图割，`--tau`启用路由；CSV随JSON前缀。见 [方法与复现](../docs/chain-cut.md)。

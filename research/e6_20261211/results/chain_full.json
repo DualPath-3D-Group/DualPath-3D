@@ -1,0 +1,52 @@
+{
+ "E1": {
+  "macro": 0.748186,
+  "micro": 0.904784,
+  "hd95": 2.2458,
+  "hit_any": 273,
+  "hit_fdi": 246,
+  "gteeth": 311,
+  "under": 28,
+  "frag": 0
+ },
+ "E4(gate)": {
+  "macro": 0.749372,
+  "micro": 0.905864,
+  "hd95": 2.2331,
+  "hit_any": 272,
+  "hit_fdi": 246,
+  "gteeth": 311,
+  "under": 29,
+  "frag": 0
+ },
+ "MRF": {
+  "macro": 0.75286,
+  "micro": 0.910234,
+  "hd95": 2.2388,
+  "hit_any": 274,
+  "hit_fdi": 247,
+  "gteeth": 311,
+  "under": 29,
+  "frag": 0
+ },
+ "E6=MRF+cut": {
+  "macro": 0.759077,
+  "micro": 0.909261,
+  "hd95": 2.2188,
+  "hit_any": 274,
+  "hit_fdi": 245,
+  "gteeth": 311,
+  "under": 29,
+  "frag": 0
+ },
+ "E7=E6+DP": {
+  "macro": 0.751322,
+  "micro": 0.909261,
+  "hd95": 2.2129,
+  "hit_any": 268,
+  "hit_fdi": 241,
+  "gteeth": 311,
+  "under": 29,
+  "frag": 0
+ }
+}

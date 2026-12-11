@@ -3,6 +3,8 @@
 本目录保留产品数字的原始解释材料。
 
 | 文件 | 内容 |
+| [../chain-cut.md](../chain-cut.md) | E6配对结果与阈值状态 |
+| [整合审计](../../results/final/e6_import_audit.json) | 原交付哈希和检查 |
 | --- | --- |
 | [metrics-source.md](metrics-source.md) | 最终数字源与历史口径 |
 | [error-analysis.md](error-analysis.md) | 311 颗牙逐颗错误分类 |

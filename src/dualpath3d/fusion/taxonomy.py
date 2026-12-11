@@ -7,7 +7,8 @@
     index 9..16        : 左上 21..28
     index 17..24       : 左下 31..38
     index 25..32       : 右下 41..48
-下颌 3x/4x 与上颌 1x/2x 共用索引（14 与 24 同一列），靠 jaw 字段区分。
+以上为33类名称清单。兼容接口 tooth_index 使用共用列：1x/4x→1..8，
+2x/3x→9..16；0是牙龈，17..32在该共用映射中不使用。解码必须带jaw。
 """
 from __future__ import annotations
 
@@ -27,6 +28,8 @@ LOWER_FDI = [31, 32, 33, 34, 35, 36, 37, 38, 41, 42, 43, 44, 45, 46, 47, 48]
 def tooth_index(fdi: int) -> int:
     q = fdi // 10
     unit = fdi % 10
+    if unit not in range(1, 9):
+        raise ValueError(f"非法 FDI: {fdi}")
     if q in (1, 4):
         return unit
     if q in (2, 3):
@@ -37,22 +40,23 @@ def tooth_index(fdi: int) -> int:
 def fdi_of_index(idx, jaw: str = "upper"):
     """类别索引 → FDI（显示用）。
 
-    **注意**：类别索引只编码"象限组 + 牙位"（1..8 与 9..16 各 8 个），
-    上颌与下颌共用同一列（这是成员1 taxonomy 的既定设计，也是"按颌过滤"
-    那个坑的来源）。显示成具体 FDI 时必须带 jaw：
-        上颌 index 1..8 → 11..18,  9..16 → 21..28
-        下颌 index 1..8 → 31..38,  9..16 → 41..48  （+20）
+    共用列：上颌1..8→11..18、9..16→21..28；
+    下颌1..8→41..48、9..16→31..38。背景标量返回None，数组返回-1。
     """
+    if jaw not in ("upper", "lower"):
+        raise ValueError("jaw 必须是 upper / lower")
+    fdis = UPPER_FDI if jaw == "upper" else LOWER_FDI
+    table = np.full(NUM_CLASSES, -1, dtype=np.int32)
+    for fdi in fdis:
+        table[tooth_index(fdi)] = fdi
+    values = np.asarray(idx, dtype=np.int32)
+    if np.any((values < 0) | (values >= NUM_CLASSES)):
+        raise ValueError("类别索引越界")
+    if np.any((values != GINGIVA) & (table[values] < 0)):
+        raise ValueError("未使用的共用类别索引")
     if isinstance(idx, np.ndarray):
-        out = np.full(idx.shape, -1, dtype=np.int32)
-        m = idx > 0
-        f = np.asarray(FDI, dtype=np.int32)[idx[m] - 1]
-        out[m] = f + (20 if jaw == "lower" else 0)
-        return out
-    if int(idx) == GINGIVA:
-        return None
-    f = FDI[int(idx) - 1]
-    return f + (20 if jaw == "lower" else 0)
+        return table[values]
+    return None if int(values) == GINGIVA else int(table[values])
 
 
 def describe() -> str:

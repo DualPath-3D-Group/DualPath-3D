@@ -41,7 +41,13 @@ function Assert-Near([string]$name, [double]$actual, [double]$expected, [double]
     "docs\provenance.md",
     "results\final\metrics_frozen_seed.json",
     "results\geometry\metrics_frozen_test.json",
-    "results\fastpath\binary_metrics.json"
+    "results\fastpath\binary_metrics.json",
+    "src\dualpath3d\fusion\chain.py",
+    "scripts\run_chain_cut.py",
+    "docs\chain-cut.md",
+    "results\final\metrics_chain_cut.json",
+    "results\final\metrics_mrf_baseline.json",
+    "results\final\e6_import_audit.json"
 ) | ForEach-Object { Require-File $_ }
 
 @("src\dualpath3d", "scripts", "configs", "data", "results", "docs", "demo") | ForEach-Object {
@@ -85,6 +91,19 @@ foreach ($relative in $forbidden) {
     }
 }
 
+$mrf = Get-Content -LiteralPath (Join-Path $root "results\final\metrics_mrf_baseline.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+$e6 = Get-Content -LiteralPath (Join-Path $root "results\final\metrics_chain_cut.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+Assert-Near "mrf.dice_macro" $mrf.summary.dice_macro 0.744834
+Assert-Near "mrf.dice_micro" $mrf.summary.dice_micro 0.916289
+Assert-Near "mrf.hd95_mm" $mrf.summary.hd95_mm 2.499287
+Assert-Near "e6.dice_macro" $e6.summary.dice_macro 0.749536
+Assert-Near "e6.dice_micro" $e6.summary.dice_micro 0.915638
+Assert-Near "e6.hd95_mm" $e6.summary.hd95_mm 2.482843
+if ($mrf.summary.n_hit -ne 269 -or $e6.summary.n_hit -ne 270) { $fail.Add("E6 hit comparison expected 269 -> 270") }
+if ($e6.summary.n_cases -ne 24 -or $e6.summary.n_gt_teeth -ne 311) { $fail.Add("E6 expected 24 cases and 311 GT teeth") }
+if ($e6.per_case.Count -ne 24 -or $mrf.per_case.Count -ne 24) { $fail.Add("E6 per-case evidence missing") }
+if ($e6.summary.violations -ne 0 -or $e6.summary.routed_cases -ne 12) { $fail.Add("E6 expected 0 violations and 12 routed cases") }
+
 if ($fail.Count -gt 0) {
     Write-Host "FAIL: $($fail.Count) issue(s)"
     $fail | ForEach-Object { Write-Host " - $_" }
@@ -93,4 +112,5 @@ if ($fail.Count -gt 0) {
 
 Write-Host "Product structure: README -> src -> scripts -> results -> docs -> demo"
 Write-Host "Final: dice_macro=0.711249, dice_micro=0.915880, hd95_mm=2.883331, hit=231/311"
+Write-Host "E6 exploratory: dice_macro=0.749536, dice_micro=0.915638, hd95_mm=2.482843, hit=270/311; tau pending val"
 Write-Host "PASS: DualPath-3D product package verified"

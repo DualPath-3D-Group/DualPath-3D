@@ -11,6 +11,9 @@ dependencies = [
   "numpy>=1.24",
 ]
 
+[project.optional-dependencies]
+fusion = ["scipy>=1.10", "PyMaxflow>=1.2.11"]
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 

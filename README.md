@@ -14,9 +14,32 @@ DualPath-3D 不是把牙颌简单分成“牙/牙龈”，而是回答：
 
 系统由“语义快路 + 几何慢路”组成。语义快路快速定位牙齿表面，几何慢路在网格上利用牙龈缘测地距离、牙弓先验与牙位约束，把相互粘连的牙齿切成实例并分配 FDI 编号。
 
-## 最终成绩
+## 2026-12-11 更新：E6探索性结果
 
-冻结测试集：**24 个单颌病例 / 311 颗 GT 牙**。最终交付配置为“融合 mask + seed 编号”。
+语义牙位概率 → 原生MRF（β=0.8）→ 牙–牙接触窄带图割 → 可选病例路由。
+
+| 仓库口径指标 | MRF基线 | E6 + τ=0.84 | 差值 |
+| --- | ---: | ---: | ---: |
+| Dice macro | 0.744834 | **0.749536** | +0.004702 |
+| Dice micro | 0.916289 | 0.915638 | −0.000651 |
+| HD95（mm） | 2.499287 | **2.482843** | −0.016444 |
+| 同FDI且IoU≥0.5命中 | 269 / 311 | **270 / 311** | +1 |
+
+**阈值待验证：** τ=0.84已查看frozen敏感性曲线，须在val复核；判据不读GT不能代替阈值选择纪律。micro确实下降，不称“全面不输”。
+
+[方法、口径与复现](docs/chain-cut.md) · [E6 JSON](results/final/metrics_chain_cut.json) · [MRF基线](results/final/metrics_mrf_baseline.json) · [整合审计](results/final/e6_import_audit.json)
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/run_chain_cut.py --no-cut --json results/reproduced/mrf_baseline.json
+python scripts/run_chain_cut.py --tau 0.84 --json results/reproduced/chain_cut_tau084.json
+```
+
+需恢复语义牙位检查点 `checkpoints/fastpath/best.pt` 与处理后数据。本次整合核验交付文件，未重新运行24例模型推理。
+
+## 历史交付成绩（2026-11-22）
+
+冻结测试集：**24 个单颌病例 / 311 颗 GT 牙**。这里的历史交付配置为“融合 mask + seed 编号”，不是E6。
 
 | 指标 | 结果 | 说明 |
 | --- | ---: | --- |
@@ -27,26 +50,7 @@ DualPath-3D 不是把牙颌简单分成“牙/牙龈”，而是回答：
 | 算法段耗时 | **0.0565 s/例** | mask 已给定时的几何与编号 |
 | 端到端耗时 | **1.2296 s/例** | 含读盘、推理、几何、融合与写盘 |
 
-### 语义概率 + MRF + 窄带图割（E6，当前最好成绩）
-
-`docs/chain-cut.md`。在语义 32 类概率上先跑项目原生 MRF（β=0.8），再在牙-牙窄带内做 α-expansion 图割：
-
-| 指标 | MRF 基线 | **E6** | 变化 |
-| --- | ---: | ---: | ---: |
-| Dice macro | 0.744834 | **0.749536** | +0.0047 |
-| Dice micro | 0.916289 | 0.915638 | −0.0007 |
-| HD95 | 2.499 mm | **2.483 mm** | −0.016 |
-| 逐牙命中 | 269 / 311 | **270 / 311** | +1 |
-| 窄带外越权 | — | **0** | — |
-
-```bash
-pip install pymaxflow
-python scripts/run_chain_cut.py --tau 0.84 --json results/final/metrics_chain_cut.json
-```
-
-`tau=0.84` 是病例级路由阈值（判据只用概率、不读 GT），须在 val 上复定后冻结；敏感性见 `docs/chain-cut.md §4`。
-
-### 结果真正说明了什么
+### 旧配置结果说明
 
 | 诊断 | 数值 | 产品含义 |
 | --- | ---: | --- |
@@ -60,7 +64,7 @@ python scripts/run_chain_cut.py --tau 0.84 --json results/final/metrics_chain_cu
 
 ## 部分实验结果
 
-以下数字均来自冻结测试集，任务边界不同，因此分开列出：
+以下保留旧版阶段结果，不能替代上面的E6与MRF同源对照：
 
 | 实验流程 | 输入 / 输出 | Dice macro | Dice micro | HD95 | 牙位召回 | 耗时 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -148,7 +152,8 @@ python scripts\evaluate_geometry.py --split frozen_test -v
 │   ├── data/                数据读取与 split
 │   ├── eval/                全项目唯一指标实现
 │   ├── fastpath/            语义快路
-│   └── geometry/            几何实例化与 FDI
+│   ├── geometry/            几何实例化与 FDI
+│   └── fusion/              E6图割与可选路由
 ├── scripts/                 所有命令入口
 ├── configs/                 数据、快速推理、评测、几何配置
 ├── data/                    split 与数据来源台账
@@ -163,6 +168,7 @@ python scripts\evaluate_geometry.py --split frozen_test -v
 
 | 想了解 | 阅读 |
 | --- | --- |
+| E6方法与复现 | [E6链路](docs/chain-cut.md) |
 | 系统如何工作 | [系统设计](docs/architecture.md) |
 | 每个数字如何得到 | [结果与评测](docs/results.md) |
 | 如何训练和部署 | [复现指南](docs/reproduction.md) |
@@ -173,7 +179,7 @@ python scripts\evaluate_geometry.py --split frozen_test -v
 ## 工程原则
 
 - **单一指标实现**：所有评测走 `src/dualpath3d/eval/metrics.py`。
-- **单一数字源**：最终结果只引用 `results/final/metrics_frozen_seed.json`。
+- **口径溯源**：E6配对引用 `metrics_chain_cut.json` 与 `metrics_mrf_baseline.json`；历史交付引用 `metrics_frozen_seed.json`，分析口径分开归档。
 - **算法与产品同名**：源码、配置、结果和演示均使用产品级命名。
 - **失败也交付**：负结果、上界分析和错误结构均保留在 `docs/evidence/`。
 - **许可优先**：代码与文档公开，第三方病例数据不随仓库分发。

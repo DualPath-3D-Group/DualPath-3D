@@ -15,6 +15,7 @@
 | `src/dualpath3d/data` | 网格读取、split、失败案例 |
 | `src/dualpath3d/eval` | 唯一指标实现 |
 | `src/dualpath3d/fastpath` | 稀疏化、EdgeConv、ROI 与 mask |
+| `src/dualpath3d/fusion` | E6图割、标签适配与病例路由 |
 | `src/dualpath3d/geometry` | GDT、Voronoi、实例化、FDI、区域生长 baseline |
 
 ## 命令入口
@@ -28,6 +29,7 @@
 | `scripts/run_geometry.py` | 几何实例与 FDI |
 | `scripts/evaluate_semantic.py` | 语义分割评测 |
 | `scripts/evaluate_geometry.py` | 最终逐牙指标评测 |
+| `scripts/run_chain_cut.py` | E6与MRF同源对照 |
 | `scripts/run_pipeline.py` | 一键执行推理、几何与评测 |
 | `scripts/verify_product.ps1` | 产品完整性与数字核验 |
 
@@ -45,6 +47,8 @@
 | 路径 | 内容 |
 | --- | --- |
 | `docs/architecture.md` | 产品结构和数据流 |
+| `docs/chain-cut.md` | E6结果与复现 |
+| `research/e6_20261211/` | 原始分析脚本、结果与图表 |
 | `docs/results.md` | 主结果与阶段结果 |
 | `docs/reproduction.md` | 复现步骤 |
 | `docs/limitations.md` | 限制与后续方向 |

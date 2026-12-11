@@ -120,3 +120,16 @@ python scripts\evaluate_geometry.py --split frozen_test -v
 ```
 
 或直接打开 `demo/index.html`。
+
+## 9. E6语义概率与窄带图割
+
+[完整复现步骤](chain-cut.md)。E6需要语义牙位检查点 `checkpoints/fastpath/best.pt`，不是二分类权重。`--no-cut`为同源MRF基线，缺省仅图割，显式 `--tau 0.84` 复现探索性路由；阈值待val复核。结果写入 `results/reproduced/`，CSV自动与JSON同前缀，避免覆盖原证据。
+
+无需病例数据的核验：
+
+```powershell
+& .\scriptserify_product.ps1
+python -m unittest discover -s tests -v
+```
+
+测试包含标签转换、求解保护、路由与JSON/CSV汇总。实际图割测试需PyMaxflow，缺失时明确跳过。

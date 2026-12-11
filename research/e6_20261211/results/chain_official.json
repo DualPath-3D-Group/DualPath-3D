@@ -1,0 +1,26 @@
+{
+ "MRF(official)": {
+  "macro": 0.757756,
+  "micro": 0.916289,
+  "hd95": 2.214,
+  "hit_any": 279,
+  "hit_fdi": 251,
+  "gteeth": 311,
+  "under": 28,
+  "frag": 0
+ },
+ "E6=MRF+cut": {
+  "macro": 0.765313,
+  "micro": 0.915538,
+  "hd95": 2.1846,
+  "hit_any": 277,
+  "hit_fdi": 249,
+  "gteeth": 311,
+  "under": 29,
+  "frag": 0
+ },
+ "band_ratio": 0.1999,
+ "changed_ratio": 0.0235,
+ "violations": 0,
+ "reverted": 3
+}

@@ -25,7 +25,7 @@ from .pipeline import CutConfig, _smooth_prob, build_band, energy_terms
 from .taxonomy import GINGIVA, NUM_CLASSES, tooth_index
 
 
-# 与成员2 交付包 ``configs/cut.yaml`` 逐项一致（全部在 val 上选定后冻结）。
+# 按成员1交付记录继承成员2的 val 配置；路由阈值不在此配置内。
 DEFAULT_CUT: Dict[str, Any] = {
     "band_mode": "contact",
     "band_rings": 1,
@@ -86,15 +86,19 @@ def fdi_to_index(labels: np.ndarray) -> np.ndarray:
 
 
 def index_to_fdi(idx: np.ndarray, jaw: str) -> np.ndarray:
-    """33 类共用索引 → FDI 码（必须带颌别，下颌 +20）。"""
-    base = ([11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28]
-            if jaw == "upper" else
-            [31, 32, 33, 34, 35, 36, 37, 38, 41, 42, 43, 44, 45, 46, 47, 48])
+    """共用列 → FDI；按 tooth_index 反向建表，保留下颌象限顺序。"""
+    if jaw not in FDI_BY_JAW:
+        raise ValueError("jaw 必须是 upper / lower")
     idx = np.asarray(idx, dtype=np.int32)
-    out = np.zeros_like(idx)
-    m = idx > 0
-    out[m] = np.asarray(base, dtype=np.int32)[idx[m] - 1]
-    return out
+    table = np.full(NUM_CLASSES, -1, dtype=np.int32)
+    table[GINGIVA] = 0
+    for fdi in FDI_BY_JAW[jaw]:
+        table[tooth_index(fdi)] = fdi
+    if np.any((idx < 0) | (idx >= NUM_CLASSES)):
+        raise ValueError("类别索引越界")
+    if np.any(table[idx] < 0):
+        raise ValueError("索引不是该共用标签空间的有效列")
+    return table[idx]
 
 
 @dataclass
@@ -120,9 +124,10 @@ def apply_chain(
 ) -> ChainResult:
     """在 ``init_fdi``（通常为原始 MRF 输出，FDI 码）上做窄带图割。
 
-    内部把标签与概率一起换到「本颌本地 0..16」空间：3x 与 4x 在 33 类共用索引里
-    同列，直接用共用索引做图割再回推 FDI 会把 37 与 47 混掉（实测往返只有 47.8%
-    顶点一致）。本地空间一一对应，往返无损。
+    内部把标签与概率一起换到「本颌本地 0..16」空间。共用列映射为
+    1x/4x → 1..8、2x/3x → 9..16；因此必须带颌别解码。
+    37 与 47 在同一颌内并不同列，不能使用简单的“下颌 +20”反向映射。
+    本地空间与 FDI 一一对应，主链往返无损。
 
     ``route_tau=None`` 表示不路由（纯 E6）；阈值应在 val 上选好后冻结。
     """

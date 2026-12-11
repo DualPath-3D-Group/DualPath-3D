@@ -51,3 +51,7 @@ $env:DP3D_RESULTS_ROOT = "D:\DualPath-3D\results"
 - [data/raw/SOURCES.md](../data/raw/SOURCES.md)
 
 不得将患者病例、预测 mask 或由病例数据恢复出的内容重新发布。
+
+## E6恢复补充
+
+需要内部语义牙位检查点 `checkpoints/fastpath/best.pt`、`configs/fastpath_research.yaml` 与相同处理后数据/划分。二分类权重不能替代。记录实际类别清单与概率列；prob33宽度不代表模型有33个输出类别。

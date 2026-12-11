@@ -136,17 +136,18 @@
   <section id="results">
     <div class="wrap">
       <div class="kicker">Frozen test · 24 cases · 311 teeth</div>
-      <h2>最终结果</h2>
-      <p class="lead">最终交付配置使用融合 mask 与 seed 编号。所有引用以冻结测试集和统一指标实现为准。</p>
+      <h2>E6最新实验结果</h2>
+      <p class="lead">2026-12-11：语义概率→MRF→窄带图割→病例路由。以下为交付证据；τ=0.84已查看测试集曲线，仍待val复核。</p>
 
       <div class="metrics">
-        <div class="metric"><strong>0.7112</strong><span>DICE MACRO</span></div>
-        <div class="metric"><strong>0.9159</strong><span>DICE MICRO</span></div>
-        <div class="metric"><strong>2.883 mm</strong><span>HD95</span></div>
-        <div class="metric"><strong>231 / 311</strong><span>TOOTH HITS</span></div>
+        <div class="metric"><strong>0.749536</strong><span>DICE MACRO</span></div>
+        <div class="metric"><strong>0.915638</strong><span>DICE MICRO</span></div>
+        <div class="metric"><strong>2.482843 mm</strong><span>HD95</span></div>
+        <div class="metric"><strong>270 / 311</strong><span>TOOTH HITS</span></div>
       </div>
 
-      <h2 style="font-size:30px;margin-top:54px">部分实验结果</h2>
+      <p class="lead" style="margin-top:20px">同源MRF：Macro 0.744834、Micro 0.916289、HD95 2.499287mm、命中269/311。E6的Micro下降0.000651，不能称全面占优。<a href="docs/chain-cut.md">查看证据 →</a></p>
+      <h2 style="font-size:30px;margin-top:54px">历史交付与阶段对照</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -156,7 +157,7 @@
             <tr><td>语义快路（交付态）</td><td>网格 → 牙/龈 mask</td><td>—</td><td class="num">0.916193</td><td>—</td><td class="num">前景顶点 0.937875</td><td class="num">0.434819 s</td></tr>
             <tr><td>快路 33 类（研究态）</td><td>网格 → 逐点 FDI</td><td class="num">0.744834</td><td class="num">0.916289</td><td class="num">2.499 mm</td><td class="num">0.822548（macro）</td><td class="num">0.305073 s</td></tr>
             <tr><td>几何阶段</td><td>语义 mask → 实例 + FDI</td><td class="num">0.7108</td><td class="num">0.9159</td><td class="num">2.889 mm</td><td class="num">233 / 311</td><td class="num">0.060 s</td></tr>
-            <tr class="final-row"><td>最终交付配置</td><td>融合 mask → 实例 + FDI</td><td class="num">0.7112</td><td class="num">0.9159</td><td class="num">2.883 mm</td><td class="num">231 / 311</td><td class="num">0.0565 s</td></tr>
+            <tr class="final-row"><td>2026-11历史交付</td><td>融合 mask → 实例 + FDI</td><td class="num">0.7112</td><td class="num">0.9159</td><td class="num">2.883 mm</td><td class="num">231 / 311</td><td class="num">0.0565 s</td></tr>
           </tbody>
         </table>
       </div>
@@ -167,7 +168,7 @@
   <section id="scope">
     <div class="wrap">
       <div class="kicker">Engineering truth</div>
-      <h2>结果边界</h2>
+      <h2>历史交付的诊断边界</h2>
       <div class="two-col">
         <div class="statement">
           <div class="kicker" style="color:#80d8ca">Fusion gain</div>
@@ -175,7 +176,7 @@
           <p>结果层融合仅覆盖约 0.2% 的操作面，24 例中只有 1 例获得明显正增益。真正瓶颈是邻牙切分，而不是继续叠加融合规则。</p>
         </div>
         <div class="note-card">
-          <h3>错误结构</h3>
+          <h3>旧配置错误结构（不是E6）</h3>
           <ul>
             <li>命中：231 颗，占 74.3%</li>
             <li>编号错位：31 颗，占 10.0%</li>
@@ -207,6 +208,7 @@
       <h2>继续阅读</h2>
       <div class="docs">
         <a class="doc" href="docs/architecture.md"><b>系统设计</b><span>→</span></a>
+        <a class="doc" href="docs/chain-cut.md"><b>E6最新实验</b><span>→</span></a>
         <a class="doc" href="docs/results.md"><b>完整结果与评测</b><span>→</span></a>
         <a class="doc" href="docs/reproduction.md"><b>复现指南</b><span>→</span></a>
         <a class="doc" href="docs/limitations.md"><b>限制与后续</b><span>→</span></a>

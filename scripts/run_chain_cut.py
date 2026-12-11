@@ -63,7 +63,7 @@ def main(argv=None) -> int:
     ap.add_argument("--beta", type=float, default=0.8)
     ap.add_argument("--no-cut", action="store_true", help="只输出初始（MRF）标签，做同口径基线")
     ap.add_argument("--json", default="results/final/metrics_chain_cut.json")
-    ap.add_argument("--csv", default="results/final/metrics_chain_cut_per_case.csv")
+    ap.add_argument("--csv", default=None, help="逐例CSV；缺省与--json同目录、同前缀，避免覆盖其他实验")
     args = ap.parse_args(argv)
 
     project = Path(args.project).resolve()
@@ -123,8 +123,13 @@ def main(argv=None) -> int:
 
     summary = {
         "split": args.split,
-        "method": "semantic 32-class prob + native MRF(beta=%.2f) + narrow-band cut%s"
-                  % (args.beta, ("" if args.tau is None else " + case routing(tau=%.2f)" % args.tau)),
+        "method": ("semantic checkpoint prob + native MRF(beta=%.2f)" % args.beta)
+                  + ("" if args.no_cut else " + narrow-band cut")
+                  + (" + case routing(tau=%.2f)" % args.tau
+                     if args.tau is not None and not args.no_cut else ""),
+        "route_tau": None if args.no_cut else args.tau,
+        "route_validation_status": "not_applicable" if args.no_cut or args.tau is None
+                                   else "caller_must_document_validation_provenance",
         "n_cases": len(rows),
         "n_gt_teeth": sum(r["n_gt_teeth"] for r in rows),
         "n_hit": sum(r["n_hit"] for r in rows),
@@ -138,8 +143,9 @@ def main(argv=None) -> int:
         "wall_s": round(time.perf_counter() - t0, 2),
     }
     out_json = project / args.json
-    out_csv = project / args.csv
+    out_csv = project / args.csv if args.csv else out_json.with_name(out_json.stem + "_per_case.csv")
     out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps({"summary": summary, "per_case": rows}, ensure_ascii=False, indent=1),
                         encoding="utf-8")
     with open(out_csv, "w", newline="", encoding="utf-8") as fh:
