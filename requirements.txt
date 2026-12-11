@@ -10,3 +10,5 @@ trimesh>=4.0
 scikit-learn>=1.3
 pandas>=2.1
 tqdm>=4.66
+# 窄带 α-expansion 图割（E6，见 docs/chain-cut.md）
+PyMaxflow>=1.2.11
