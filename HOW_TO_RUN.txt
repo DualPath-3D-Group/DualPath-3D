@@ -1,0 +1,72 @@
+DualPath-3D 一体化离线平台
+============================
+
+快速启动
+--------
+Windows 下双击根目录的 DualPath3D演示.exe 或 打开演示.cmd。
+
+也可以直接打开 platform/index.html，或启动本地服务：
+
+    python platform/launcher.py
+
+本地服务默认地址为 http://127.0.0.1:8765/index.html。会诊多席位同步和部分在线状态使用该 HTTP 地址。
+
+演示视频
+--------
+    demo/DualPath-3D-Demo.mp4
+    demo/DualPath-3D-demo-poster.jpg
+
+视频为最终汇报 PPT 内嵌的 91 秒演示，包含语义前景预览、误差复核、三维查看、最终指标和多角色会诊。
+
+六个页面
+--------
+概览
+    最终指标、逐例 Dice、方案对照、难度分布、几何体检与官方口径复算。
+
+病例
+    24 例逐例明细、筛选排序、逐牙指标、报告导出，以及三维与会诊入口。
+
+会诊
+    五席位会诊房间、真实事件流、视角同步、确认单导出和 JSON 合并。
+    会诊过程对网格、标注和预测文件只读。
+
+三维查看
+    24 例真实网格，支持预测、真值、差异和分区视图，以及牙弓间隙、逐牙检查、PNG/PLY/STL 导出。
+
+方法与迭代
+    六步算法流程、关键参数、失败案例归因、五代方案采用或替换原因，以及公开资源对照。
+
+口径与来源
+    指标定义、来源文件、数据依赖、键盘操作、限制与数据指纹。
+
+数据
+----
+处理后病例位于 data/processed/，共 120 例，其中 24 例为冻结测试集。
+原始扫描与下载压缩包不在仓库内。
+
+页面数值来源：
+    results/final/metrics_chain_cut.json              最终交付链路逐例指标
+    results/final/metrics_frozen_seed_per_case.csv   融合 mask + seed 配置对照
+    results/final/metrics_mrf_baseline_per_case.csv  MRF 基线对照
+    platform/viewer_data.js                          24 例真实网格与逐顶点标签
+    platform/contact.js                              逐顶点对颌距离
+
+工具
+----
+需要 NumPy：
+
+    python tools/new_case_to_platform.py --npz data/processed/<病例>.npz --pred <预测.npz> --out 新病例.json
+    python tools/official_metrics.py --gt data/processed --out official_metrics.json
+    python tools/qc_geometry.py --gt data/processed --out qc.json
+    python tools/arch_gaps.py --gt data/processed --out arch.json
+    python tools/clinical_findings.py --gt data/processed --arch arch.json --out clinical.json
+
+报告与演示
+----------
+    reports/DualPath-3D_Final_Report.pdf
+    reports/DualPath-3D_Final_Report.docx
+    reports/DualPath-3D_Defense_Deck.pptx
+
+三维页的逐顶点标签为「融合 mask + seed 编号」配置；右下成绩面板为最终交付链路配置。两套口径在页面中分别标注。
+
+咬合间隙表示同一次扫描上下颌在位姿下的几何距离，未做咬合配准，不代表咬合力或真实接触面积。

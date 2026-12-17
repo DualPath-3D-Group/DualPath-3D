@@ -1,11 +1,8 @@
 # 原始交付档案
 
-本目录保留团队原始工作线的版本说明，供审计使用。
+本目录保留未进入当前产品主流程的历史配置与原查看器代码，供版本审计使用。内部任务排期、沟通稿和汇报话术不属于产品文档，已从当前版本移除。
 
 当前产品结构和最终版本映射以 [../provenance.md](../provenance.md) 为准。
 
-- `a-delivery-guide.md`：原 A 收尾交付说明。
-- `a-work-division.md`：原收尾分工卡。
-- `a-module-handover.md`：数据与评测模块接口。
-- `viewer-code/`：原 3D viewer 代码；病例数据未公开。
+- `viewer-code/`：原 3D 查看器代码；当前产品使用 `platform/`。
 - `legacy-slowpath.yaml`：未进入最终产品的历史配置。

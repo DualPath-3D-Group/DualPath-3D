@@ -36,7 +36,7 @@
    迁入后已从新位置重跑 `prepare_data.py` → `evaluate.py` 全链路：
    40 个文件 sha256 与源逐位一致、金标准比对 5/5 通过、退出码 0。
 
-### 1.3 网络与代理（踩过的坑，直接决定能不能下到数据）
+### 1.3 网络与代理
 
 | 事实 | 说明 |
 | --- | --- |
@@ -44,7 +44,7 @@
 | 后果 | 同一个 URL，PowerShell 能通、Python 报 `WinError 10060 / 10054` |
 | 对策 | 给 Python / curl 显式挂代理：`$env:HTTPS_PROXY="http://127.0.0.1:7890"`；curl 用 `-x http://127.0.0.1:7890` |
 | 国际链路带宽 | 到 OSF 文件后端（`storage.googleapis.com`）与 `huggingface.co` 实测 **0.3 – 0.8 MB/s** 波动；同时刻 `download.pytorch.org` 有 4.8 MB/s ⇒ 瓶颈在国际链路，不是本机 |
-| 已知死路（勿重复尝试） | `hf-mirror.com` → 308；HF `tree` API 带 `recursive=true` → 400；figshare 搜索 API → 403；Wayback `available` → 429 |
+| 已确认不可用的端点 | `hf-mirror.com` → 308；HF `tree` API 带 `recursive=true` → 400；figshare 搜索 API → 403；Wayback `available` → 429 |
 
 以上细节与数据下载预算见 `docs/data_acquisition.md` §4。
 

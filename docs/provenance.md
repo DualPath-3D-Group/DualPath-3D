@@ -19,12 +19,12 @@
 - 旧 y_rank 结果明确作废。
 - 负结果和切分调优证据继续保留，避免重复踩坑。
 
-## 原始来源说明
+## 来源索引
 
-- A 的最终说明与分工记录：`docs/provenance/a-*.md`
+- A 的数据、评测与结果证据：`src/dualpath3d/data`、`src/dualpath3d/eval`、`results/final`、`docs/evidence/`
 - B 的来源和交接细节：`docs/fastpath/`
 - C 的完整报告与负结果：`docs/geometry/`
-- D 的完整产品叙事：`docs/consultlink/`
+- D 的协作体验设计与实现：`docs/consultlink/`
 - 历史复现脚本：`scripts/evidence/`
 
-历史脚本保留用于审计，不承诺在当前统一产品接口下直接运行。
+原始任务排期、内部沟通稿和汇报话术不再作为产品文档公开。历史脚本保留用于审计，不承诺在当前统一产品接口下直接运行。

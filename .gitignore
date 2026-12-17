@@ -4,7 +4,7 @@ __pycache__/
 venv/
 *.egg-info/
 
-# 中间数据（interim）不提交；processed 病例与模型权重随仓库交付（私有仓库）。
+# 中间数据（interim）不提交；processed 病例与模型权重随产品仓库公开交付。
 data/interim/
 **/data/interim/
 

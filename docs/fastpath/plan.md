@@ -49,7 +49,7 @@
 
 ---
 
-## 3. 方法设计（快通路到底怎么做）
+## 3. 快通路方法设计
 
 ### 3.1 数据流
 
@@ -87,7 +87,7 @@ data/processed/<pid>.npz (vertices N×3, faces, labels FDI, instances)
 | `dens` | 局部点密度：kNN 平均距离的倒数（归一化） | ④ 局部点密度 |
 
 > 明确不喂给快通路：顶点法向、邻域曲率、形状矩、FDI 先验（那四类是慢通路的）。
-> 坐标是任何点云网络的必要输入，不算「多读基元」——这句话要在报告里写明，否则会被反问。
+> 坐标是任何点云网络的基础输入，不计入额外输入基元。
 
 ### 3.4 网络（轻量，不自研）
 
@@ -164,9 +164,9 @@ data/processed/<pid>.npz (vertices N×3, faces, labels FDI, instances)
 
 ---
 
-## 5. 验收判据（逐条可复现，不许自证）
+## 5. 可复现验收判据
 
-| 判据 | 阈值 | 用什么证明 |
+| 判据 | 阈值 | 验证方式 |
 | --- | --- | --- |
 | J1 推理可跑 | 退出码 0 | `python scripts/infer_fast.py --ckpt checkpoints/fastpath/best.pt --pid <pid>` 在冻结集逐例跑完 |
 | J2 ROI 落盘 | 24 份 | `results/roi/` 文件数 == 冻结集例数，且每个都过 4 字段 schema 校验 |

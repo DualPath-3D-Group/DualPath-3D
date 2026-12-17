@@ -12,15 +12,15 @@ python -m pip install -r requirements.txt
 
 GPU 训练需要与驱动匹配的 PyTorch。纯几何阶段只依赖 NumPy、Matplotlib 等轻量组件。
 
-## 2. 数据恢复
+## 2. 数据准备
 
-Teeth3DS 数据本体不随公开仓库分发。先按官方入口获取数据，并放到：
+仓库已经包含处理后的病例数据。需要从原始数据重新制备时，按官方入口获取 Teeth3DS 数据集，并放到：
 
 ```text
 data/raw/teeth3ds_subset/
 ```
 
-数据来源、许可和本地恢复细节见 [data-and-models.md](data-and-models.md)。
+数据来源、许可和目录结构见 [data-and-models.md](data-and-models.md)。
 
 ## 3. 数据制备
 
@@ -51,8 +51,7 @@ python scripts\train_fast.py --config configs\fastpath_binary.yaml
 checkpoints/fastpath_binary/best.pt
 ```
 
-公开仓库不包含权重。恢复已有的本地权重时，将原交付包中的
-`fastpath_binary` 目录复制到 `checkpoints/`。
+仓库已包含权重 `checkpoints/fastpath_binary/best.pt`。重新训练时可将新权重写回该路径。
 
 ## 5. 一键运行推理、几何和评测
 
@@ -128,7 +127,7 @@ python scripts\evaluate_geometry.py --split frozen_test -v
 无需病例数据的核验：
 
 ```powershell
-& .\scriptserify_product.ps1
+& .\scripts\verify_product.ps1
 python -m unittest discover -s tests -v
 ```
 

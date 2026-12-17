@@ -9,7 +9,7 @@
 
 ---
 
-## 1. 包内有什么
+## 1. 包内容
 
 | 位置 | 体量 | 内容 |
 | --- | --- | --- |
@@ -23,7 +23,7 @@
 | `results\` | 2.1 MB | 指标 JSON、真网格口径金标准、自造样本口径金标准、失败案例库（25 例 + `index.csv`）、耗时日志、演示预测 |
 | `docs\` | <0.1 MB | 8 份文档：交接说明、环境与排障、数据入口判定、许可口径、获取链路、开工清单、进度日志 |
 | `deliverables\` | 0.5 MB | 00–09 号交付文档 + 两份数据表（`.xlsx` 权威版 / `.csv` 旧 14 列版）+ `_check_02.py` |
-| `deliverables\ppt-export\export\` | 0.13 MB | 答辩 PPT 导出件（16 页，含讲稿备注） |
+| `deliverables\ppt-export\export\` | 0.13 MB | 项目汇报 PPT 导出件（16 页，含讲稿备注） |
 | `tools_data\` | 0.3 MB | **数据获取与核验工具链**：`fetch_subset.py`（增量下载）、`verify_sizes.py`（向服务端核体积 + `--fix`）、`scan_raw.py`（内容自洽性）、`make_raw_ledger.py`（生成台账）、`pick_targets.py`、`targets.txt`（240 个选定文件）、下载账本与两份源清单 |
 
 **合计约 26.5 MB / 240 个文件**（其中 13 个是空目录的 `.gitkeep` 占位）。
@@ -34,7 +34,7 @@
 > `!checkpoints/.gitkeep`、`!dist/.gitkeep`、`!results/**/.gitkeep` 这些放行规则，
 > 但文件一直没建，等于规则落空）。
 
-## 2. 故意没放什么（以及怎么补回来）
+## 2. 未包含内容与获取方式
 
 | 没放 | 原因 | 怎么补 |
 | --- | --- | --- |
@@ -43,7 +43,7 @@
 | `deliverables\ppt-export\` 的其余 229 个文件（13.5 MB） | PPT 构建工作区（中间 XML、脚本、逐版截图），不是交付物 | 不需要；成品是 `export\` 里那份 `.pptx` |
 | 一批一次性探测脚本（`probe_*.py`、`dl_*.py`、`hf_tree.py`、`zip_remote.py` 等） | 探索过程的一次性产物，其中 `zip_remote.py` 从未跑通 | 不需要；要复现看 `tools_data\` 里那 5 个真正有用的 |
 
-## 3. 收到包后的验收（约 30 分钟，做完就知道能不能用）
+## 3. 交付验收（约 30 分钟）
 
 ```powershell
 # 0) 解包到 D 盘，假设得到 D:\DualPath3D\
@@ -96,18 +96,12 @@ python scan_raw.py            # 内容自洽性：JSON 可解析、标签长度 
 python make_raw_ledger.py     # 重新生成 data\raw\ 的三份台账
 ```
 
-**为什么必须跑 `verify_sizes.py`**：下载脚本自称"体积不符不认账"，但当 `targets.txt`
-里没有预期体积时那句形同虚设——**任何大小都算通过**。真数据里就这样混进过一个被截断的
-JSON（本地 499 712 B，服务端真实 726 359 B），直到跑 `prepare_data.py` 才炸。
-**体积判据必须向服务端要，不能只信本地账本。**
+**`verify_sizes.py` 的校验作用**：下载时的体积校验依赖 `targets.txt` 中的预期体积；缺少该字段时，任意大小都会被接受。历史数据中曾出现截断 JSON（本地 499 712 B，服务端真实 726 359 B）。因此体积判据需向服务端查询 `Content-Length`，并与本地文件核对。
 
-## 5. 许可（重要，别踩）
+## 5. 数据来源与许可
 
-- 主选数据 **Teeth3DS / 3DTeethSeg'22 = CC BY-NC-ND 4.0**。该许可的 Section 2(a)(1)(b)
-  **明确派生材料不可再分发**，因此：
-  - 允许：开源**代码**、体重、文档；
-  - **不允许**：公开分发**处理后的数据**（本包里的 `data\processed\` 与 `results\` 里的预测产物）
-    ——它们只在**小队内**传，**不要上传公开仓库、公开网盘或课程公开区**。
+- 主选原始数据 **Teeth3DS / 3DTeethSeg'22 = CC BY-NC-ND 4.0**。原始条款与署名信息保留在 [data-license.md](../data-license.md)。
+- 本产品仓库公开提供代码、文档、模型权重、处理后演示数据与结果产物，用于演示、评测与复现。
 - 引用请用 `https://arxiv.org/pdf/2305.18277`（v3 已更名 *Teeth3Ds+*），
   **不要引** `https://arxiv.org/abs/2210.06094`。
 - 完整口径见 `docs\data_license.md`。

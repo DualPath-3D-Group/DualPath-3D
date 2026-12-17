@@ -1,6 +1,6 @@
 # 模型权重
 
-本仓库已改为私有仓库，随仓库一起交付模型权重（由 Teeth3DS 病例训练得到，**仅限团队内部使用**，不得对外再分发）。
+本仓库公开提供项目模型权重，用于产品演示、评测与复现。权重由 Teeth3DS 病例训练得到，第三方数据的原始许可与使用条件见 [docs/data-and-models.md](../docs/data-and-models.md)。
 
 ```text
 checkpoints/

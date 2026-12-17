@@ -63,7 +63,7 @@
 
 ## 复现
 
-Python≥3.11，安装 `requirements.txt`。准备同一处理后数据与患者划分，以及语义牙位检查点 `checkpoints/fastpath/best.pt`，核对其类别清单；二分类 `fastpath_binary/best.pt` 不能替代。公开仓库不含数据和权重。
+Python≥3.11，安装 `requirements.txt`。仓库包含处理后数据、患者划分以及语义牙位检查点 `checkpoints/fastpath/best.pt`；运行时核对类别清单。二分类 `fastpath_binary/best.pt` 仅用于二分类快路。
 
 ```bash
 python -m pip install -r requirements.txt

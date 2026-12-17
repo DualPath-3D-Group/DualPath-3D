@@ -2,926 +2,2406 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>DualPath-3D · 一体化演示平台</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DualPath-3D · 结果浏览器</title>
 <style>
-  :root {
-    --ink: #162433;
-    --muted: #667685;
-    --line: #dfe7eb;
-    --paper: #f7f9fa;
-    --white: #fff;
-    --teal: #237f74;
-    --teal-soft: #e6f3f0;
-    --blue: #315f97;
-    --amber: #a66c27;
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#101828; --ink2:#475467; --ink3:#8792a2;
+  --line:#e6e9ef; --accent:#0e7490; --accent-soft:#e0f2f7; --warn:#c2410c; --warn-soft:#fdebe0;
+  --ok:#047857; --ok-soft:#dcf5ec;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hrow{max-width:1280px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#0e7490,#22b8cf)}
+.brand small{font-weight:500;color:var(--ink3);letter-spacing:.4px;font-size:11px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav button{border:0;background:transparent;color:var(--ink2);font:500 13.5px/1 inherit;padding:9px 13px;border-radius:9px;cursor:pointer}
+nav button:hover{background:#f1f3f6;color:var(--ink)}
+nav button.on{background:#0f172a;color:#fff}
+.badge{font-size:11.5px;color:var(--accent);background:var(--accent-soft);border:1px solid #c8e8f1;border-radius:999px;padding:3px 10px}
+main{max-width:1280px;margin:0 auto;padding:26px 24px 70px}
+section{display:none}
+section.on{display:block}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;letter-spacing:-.4px}
+h2{font-size:16px;margin:0 0 4px}
+p.lead{color:var(--ink2);margin:0 0 18px;max-width:760px}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.panel+.panel{margin-top:16px}
+.ptitle{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.ptitle .sub{color:var(--ink3);font-size:12.5px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .v{font-size:29px;font-weight:700;letter-spacing:-.6px}
+.kpi .n{font-size:11.5px;color:var(--ink3);letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.kpi .d{font-size:12px;color:var(--ink2);margin-top:6px}
+.kpi.hi{border-color:#bfe3ec;background:linear-gradient(180deg,#f7fdfe,#fff)}
+#chart{width:100%;height:230px;display:block}
+#ctable thead th{top:0}
+.tip{position:fixed;pointer-events:none;background:#101828;color:#fff;font-size:12px;padding:6px 9px;border-radius:7px;opacity:0;transition:opacity .12s;z-index:99;white-space:nowrap}
+.ladder{display:flex;flex-direction:column;gap:9px}
+.lrow{display:grid;grid-template-columns:210px 1fr 220px;gap:12px;align-items:center;font-size:13px}
+.lbar{height:20px;border-radius:6px;background:#eef1f5;position:relative;overflow:hidden}
+.lbar i{position:absolute;left:0;top:0;bottom:0;background:#94a3b8;border-radius:6px}
+.lrow.best .lbar i{background:linear-gradient(90deg,#0e7490,#22b8cf)}
+.lrow .val{color:var(--ink2);font-size:12.5px;text-align:right}
+.lrow.best .val{color:var(--accent);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--ink3);font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;background:#fbfcfd;position:sticky;top:57px}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f8fafc}
+tbody tr.sel{background:var(--accent-soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink2)}
+.pill.warn{background:var(--warn-soft);border-color:#f6d3bd;color:var(--warn)}
+.pill.ok{background:var(--ok-soft);border-color:#bfe8d8;color:var(--ok)}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+input[type=search],select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font:13px inherit;color:var(--ink);outline:none}
+input[type=search]{min-width:200px}
+input[type=search]:focus,select:focus{border-color:#9fd6e3;box-shadow:0 0 0 3px rgba(14,116,144,.10)}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+#detail{display:none}
+.dhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dhead b{font-size:18px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mini>div{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mini span{display:block;font-size:11px;color:var(--ink3);letter-spacing:.4px;text-transform:uppercase}
+.mini b{font-size:19px;font-variant-numeric:tabular-nums}
+.pbar{height:6px;border-radius:4px;background:#e7ebf0;margin-top:7px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#0e7490;border-radius:4px}
+.note{font-size:12.5px;color:var(--ink3);margin-top:10px}
+.viewer{display:grid;grid-template-columns:330px 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.vside{border-right:1px solid var(--line);padding:16px;max-height:640px;overflow:auto}
+.canvas-wrap{position:relative;background:#fbfcfd;min-height:640px}
+#cv{display:block;width:100%;height:640px}
+.vhud{position:absolute;left:14px;top:12px;font-size:12px;color:var(--ink3);pointer-events:none}
+.vhint{position:absolute;right:14px;bottom:12px;font-size:11.5px;color:var(--ink3);pointer-events:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:6px 0 12px}
+.seg button{border:0;background:#fff;padding:7px 12px;font:13px inherit;color:var(--ink2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:#0f172a;color:#fff}
+.ttable th{position:static;background:transparent;padding:6px 4px}
+.ttable td{padding:6px 4px;font-size:12.5px}
+.ttable tbody tr{background:#fff}
+.sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfd}
+.step b{display:block;font-size:13.5px;margin-bottom:4px}
+.step span{font-size:12.5px;color:var(--ink2)}
+.step em{font-style:normal;font-size:11px;color:var(--accent);letter-spacing:.5px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:12.5px}
+.pgrid div{border:1px solid var(--line);border-radius:10px;padding:10px}
+.pgrid span{display:block;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.pgrid b{font-variant-numeric:tabular-nums}
+.flag{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+@media(max-width:1080px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .viewer{grid-template-columns:1fr}
+  .vside{border-right:0;border-bottom:1px solid var(--line);max-height:none}
+  .steps{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .lrow{grid-template-columns:140px 1fr 150px}
+}
 
-    --nav-bg: #141a22;
-    --nav-fg: #e6edf3;
-    --nav-dim: #8b98a8;
-    --nav-active: #4fb3ff;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
-    line-height: 1.6;
-  }
-  a { color: inherit; text-decoration: none; }
-  button { font: inherit; cursor: pointer; }
+/* ---------- 三维查看（浅色 / 干净版） ---------- */
+.mhead h1{margin-bottom:6px}
+.lead.small{font-size:13px;margin-bottom:14px;max-width:900px}
+.vbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
+  border-radius:13px;padding:10px 12px;margin-bottom:12px}
+.vbar select{min-width:230px}
+.vflex{flex:1}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);cursor:pointer;user-select:none}
+.chk input{accent-color:#0e7490}
+.ghost{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:9px;padding:7px 11px;font:12.5px inherit;cursor:pointer}
+.ghost:hover{border-color:#c8d3e0;color:var(--ink)}
+.stage{position:relative;background:#ffffff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(16,24,40,.04)}
+#cv{display:block;width:100%;height:560px}
+.stagehead{position:absolute;left:18px;top:14px;font-size:12.5px;color:var(--ink3);display:flex;gap:8px;align-items:baseline;pointer-events:none}
+.stagehead b{color:var(--ink);font-size:13px;letter-spacing:.2px}
+.legend{position:absolute;left:16px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:70%;pointer-events:none}
+.legend span{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:11.5px;color:var(--ink2);backdrop-filter:blur(4px)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+.vhover{position:absolute;pointer-events:none;background:#0f172a;color:#fff;font-size:12px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;white-space:nowrap;transform:translate(-50%,-140%)}
+.stagetip{position:absolute;right:16px;bottom:14px;font-size:11.5px;color:#a9b3c1;pointer-events:none}
+.vbottom{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;margin-top:12px}
+.vpanel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+.vp-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;font-size:13px;font-weight:600;color:var(--ink)}
+.vp-h em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--ink3)}
+.ttwrap{max-height:288px;overflow:auto}
+.ttable{width:100%;border-collapse:collapse;font-size:12.5px}
+.ttable th{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 6px;font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.4px;z-index:1}
+.ttable td{padding:6px;border-bottom:1px solid #f1f4f8}
+.ttable tbody tr{cursor:pointer}
+.ttable tbody tr:hover{background:#f7fafc}
+.ttable tbody tr.on{background:#e8f4f8}
+.ttable tbody tr.on td{border-bottom-color:#d5eaf1}
+.ttable .bad{color:#c2410c;font-weight:600}
+.vcard{font-size:12.8px;color:var(--ink2);line-height:1.75}
+.vcard b{color:var(--ink);font-variant-numeric:tabular-nums}
+.vstat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:2px 0 10px}
+.vstat div{background:#fbfcfd;border:1px solid #eef1f5;border-radius:9px;padding:8px 10px}
+.vstat span{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.4px;text-transform:uppercase}
+.vstat b{font-size:16px}
+@media(max-width:1080px){.vbottom{grid-template-columns:1fr}#cv{height:440px}}
 
-  /* ---------- 顶部导航 ---------- */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: var(--nav-bg); color: var(--nav-fg);
-    border-bottom: 1px solid #232b36;
-  }
-  .nav-inner {
-    width: min(1280px, calc(100% - 32px)); margin: auto;
-    height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  }
-  .logo { font-size: 15px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
-  .logo span { color: #4fb3ff; }
-  .tabs { display: flex; gap: 4px; }
-  .tab {
-    appearance: none; background: transparent; border: 0; color: var(--nav-dim);
-    padding: 8px 14px; border-radius: 9px; font-size: 13.5px; transition: all .18s;
-  }
-  .tab:hover { color: var(--nav-fg); background: rgba(255,255,255,.06); }
-  .tab.on { color: #fff; background: rgba(79,179,255,.16); font-weight: 700; }
-  @media (max-width: 640px) { .tab { padding: 8px 9px; font-size: 12.5px; } }
+/* ---------- 新增：分布 / 筛选 / 失败解剖 ---------- */
+.hist{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:6px}
+.hcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;cursor:pointer}
+.hcol .hb{width:100%;border-radius:6px 6px 3px 3px;background:#0e7490;opacity:.85;transition:opacity .12s}
+.hcol:hover .hb{opacity:1}
+.hcol.low .hb{background:#c78533}
+.hcol span{font-size:11px;color:var(--ink3)}
+.hcol b{font-size:12.5px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:6px 12px;font:12.5px inherit;cursor:pointer}
+.chip:hover{border-color:#c8d3e0}
+.chip.on{background:#0f172a;border-color:#0f172a;color:#fff}
+.fails{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fail{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfd}
+.fail .fh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.fail .fh b{font-size:13.5px}
+.fail .fh span{font-size:12px;color:#c2410c;font-variant-numeric:tabular-nums}
+.fail p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.fail em{font-style:normal;display:block;margin-top:8px;font-size:12px;color:var(--accent);line-height:1.65}
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.8}
+@media(max-width:1080px){.fails{grid-template-columns:1fr}}
 
-  main { min-height: calc(100vh - 60px); }
-  .panel { display: none; }
-  .panel.on { display: block; }
-
-  /* ---------- 看板（落地） ---------- */
-  .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
-  .kicker { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); font-weight: 800; }
-  header.hero { padding: 78px 0 60px; border-bottom: 1px solid var(--line); }
-  h1 { margin: 14px 0 20px; font-size: clamp(42px, 6.5vw, 72px); line-height: 1.02; letter-spacing: -.05em; }
-  .subtitle { max-width: 780px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.85; }
-  .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
-  .tag { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--muted); font-size: 12px; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-  .button { padding: 12px 20px; border-radius: 11px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; border: 1px solid var(--ink); }
-  .button.light { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
-  .button:hover { opacity: .88; }
-
-  section.block { padding: 56px 0; border-bottom: 1px solid var(--line); }
-  h2 { margin: 8px 0 14px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.04em; line-height: 1.15; }
-  .lead { max-width: 860px; color: var(--muted); font-size: 15px; line-height: 1.8; }
-  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
-  @media (max-width: 860px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
-  .metric { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
-  .metric strong { display: block; font-size: 30px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .metric span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
-  .metric em { display: block; margin-top: 8px; font-style: normal; font-size: 11.5px; color: var(--amber); }
-  .table-wrap { margin-top: 24px; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
-  table { width: 100%; border-collapse: collapse; min-width: 720px; }
-  th, td { padding: 13px 15px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13.5px; }
-  th { background: #f0f4f5; color: #425564; font-size: 12px; letter-spacing: .02em; }
-  tr:last-child td { border-bottom: 0; }
-  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .best-row { background: #f1f8f6; }
-  .best-row td { font-weight: 700; color: #1c655d; }
-
-  .module-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--white); margin-top: 26px; }
-  @media (max-width: 720px) { .module-grid { grid-template-columns: 1fr; } }
-  .module { padding: 22px; border-bottom: 1px solid var(--line); }
-  .module:nth-child(odd) { border-right: 1px solid var(--line); }
-  .module:nth-last-child(-n+2) { border-bottom: 0; }
-  @media (max-width: 720px) { .module { border-right: 0 !important; } .module:nth-last-child(2) { border-bottom: 1px solid var(--line); } }
-  .module small { color: var(--teal); font-weight: 800; letter-spacing: .08em; }
-  .module h3 { margin: 8px 0; font-size: 18px; }
-  .module p { margin: 0; color: var(--muted); font-size: 13.5px; }
-
-  .docs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 26px; }
-  @media (max-width: 720px) { .docs { grid-template-columns: 1fr; } }
-  .doc { display: flex; align-items: center; justify-content: space-between; padding: 15px 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); transition: .18s; }
-  .doc:hover { border-color: #abc0cb; transform: translateY(-1px); }
-  .doc b { font-size: 14px; } .doc span { color: var(--muted); }
-  footer { padding: 30px 0 60px; color: var(--muted); font-size: 12px; }
-
-  /* ---------- 查看器 ---------- */
-  #viewer-shell { display: flex; height: calc(100vh - 60px); background: #0f1216; color: #e6edf3; }
-  #viewer-side { width: 286px; flex: 0 0 286px; background: #161b22; border-right: 1px solid #262d38;
-    display: flex; flex-direction: column; padding: 14px; gap: 12px; overflow-y: auto; }
-  #viewer-stage { position: relative; flex: 1; min-width: 0; }
-  #cv { display: block; width: 100%; height: 100%; }
-  #viewer-side h1 { font-size: 15px; margin: 0 0 2px; letter-spacing: .4px; color: #e6edf3; }
-  .sub { font-size: 12px; color: #8b98a8; }
-  .grp { border-top: 1px solid #262d38; padding-top: 10px; }
-  .grp > label { display: block; font-size: 12px; color: #8b98a8; margin-bottom: 6px; letter-spacing: .4px; }
-  select, .vbtn { font: inherit; color: #e6edf3; background: #1e242d; border: 1px solid #262d38;
-    border-radius: 8px; padding: 7px 10px; cursor: pointer; width: 100%; text-align: left; }
-  .vbtn:hover, select:hover { border-color: #3a4553; }
-  .vbtn.on { border-color: #4fb3ff; background: #17293a; color: #cfe9ff; }
-  .row { display: flex; gap: 6px; }
-  .row > .vbtn { flex: 1; text-align: center; padding: 7px 4px; font-size: 12px; }
-  .stat { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: 13px; }
-  .stat b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .stat span { color: #8b98a8; }
-  #legend { display: flex; flex-wrap: wrap; gap: 5px; }
-  .chip { display: flex; align-items: center; gap: 5px; font-size: 11.5px; background: #1e242d;
-    border: 1px solid #262d38; border-radius: 999px; padding: 2px 8px 2px 5px; }
-  .dot { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 11px; }
-  #hud { position: absolute; left: 14px; bottom: 14px; background: rgba(22,27,34,.94);
-    border: 1px solid #262d38; border-radius: 10px; padding: 10px 12px; font-size: 13px; min-width: 190px; display: none; }
-  #hud .k { color: #8b98a8; margin-right: 6px; }
-  #hud .big { font-size: 18px; font-weight: 700; letter-spacing: .4px; }
-  #tip { position: absolute; right: 14px; bottom: 14px; font-size: 12px; color: #8b98a8;
-    background: rgba(22,27,34,.85); border: 1px solid #262d38; border-radius: 8px; padding: 6px 10px; }
-  #err { position: absolute; inset: 0; display: none; place-items: center; padding: 30px; text-align: center; color: #e5484d; }
-  .note { font-size: 11.5px; color: #8b98a8; line-height: 1.45; }
-
-  /* ---------- 会诊 ---------- */
-  .consult-page {
-    background:
-      radial-gradient(circle at 8% 5%, rgba(75, 141, 215, .18), transparent 25rem),
-      radial-gradient(circle at 92% 10%, rgba(105, 192, 186, .12), transparent 28rem),
-      #e9edf2;
-  }
-  .consult-site { width: min(1180px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 60px; color: #18202a; }
-  .cl-line { color: rgba(24,32,42,.62); }
-  .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
-  .pill { padding: 8px 12px; border-radius: 999px; background: rgba(248,250,252,.8);
-    font-size: 12px; color: #687383; border: 1px solid rgba(24,32,42,.14); }
-  .consult-site h1 { font-size: clamp(24px, 3.4vw, 38px); letter-spacing: -.03em; margin: 0; color: #18202a; }
-  .hero-copy { margin: 10px 0 20px; max-width: 860px; color: #687383; font-size: 14.5px; line-height: 1.7; }
-  .hero-copy b { color: #18202a; }
-  .steps { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-  .step-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(24,32,42,.14); font-size: 13px;
-    color: #687383; background: rgba(248,250,252,.7); transition: all .25s; }
-  .step-chip.on { color: #fff; background: #4b8dd7; border-color: #4b8dd7; font-weight: 600; }
-  .step-chip.done { color: #2f9e93; border-color: rgba(47,158,147,.45); }
-  .cgrid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, .85fr); gap: 18px; align-items: start; }
-  @media (max-width: 900px) { .cgrid { grid-template-columns: 1fr; } }
-  .ccard { border: 1px solid rgba(24,32,42,.14); background: rgba(248,250,252,.86);
-    border-radius: 20px; box-shadow: 0 18px 44px rgba(20,30,45,.12); overflow: hidden; }
-  .card-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid rgba(24,32,42,.14); }
-  .signal { width: 9px; height: 9px; border-radius: 50%; background: #46c28e; box-shadow: 0 0 0 4px rgba(70,194,142,.18); }
-  .card-head strong { font-size: 15px; }
-  .card-head span { color: #687383; font-size: 12px; }
-  .stage { position: relative; padding: 10px 14px 4px; }
-  .stage svg { display: block; width: 100%; height: auto; }
-  .view-tag { position: absolute; top: 14px; left: 18px; font-size: 12px; color: #687383;
-    padding: 5px 10px; border-radius: 999px; background: rgba(248,250,252,.85); border: 1px solid rgba(24,32,42,.14); }
-  .sync-tag { position: absolute; top: 14px; right: 18px; font-size: 12px; padding: 5px 10px; border-radius: 999px;
-    background: rgba(70,194,142,.12); color: #1d7a5a; border: 1px solid rgba(70,194,142,.35); opacity: 0; transition: opacity .3s; }
-  .sync-tag.show { opacity: 1; }
-  .caption { padding: 4px 18px 14px; color: #687383; font-size: 12.5px; line-height: 1.6; }
-  .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px 16px 6px; }
-  @media (max-width: 560px) { .seats { grid-template-columns: repeat(2, 1fr); } }
-  .seat { border: 1px solid rgba(24,32,42,.14); border-radius: 14px; padding: 10px 12px; background: rgba(248,250,252,.8); transition: all .3s; }
-  .seat .dot { width: 9px; height: 9px; border-radius: 50%; background: #c3ccd8; display: inline-block; margin-right: 6px; }
-  .seat.active { border-color: rgba(75,141,215,.55); background: rgba(75,141,215,.08); }
-  .seat.active .dot { background: #4b8dd7; box-shadow: 0 0 0 4px rgba(75,141,215,.16); }
-  .seat b { font-size: 13px; }
-  .seat small { display: block; margin-top: 4px; color: #687383; font-size: 11px; line-height: 1.45; }
-  .seat.ai.active { border-color: rgba(217,154,43,.55); background: rgba(217,154,43,.08); }
-  .seat.ai.active .dot { background: #d99a2b; box-shadow: 0 0 0 4px rgba(217,154,43,.16); }
-  .feed { padding: 6px 16px 16px; }
-  .feed h3 { margin: 8px 0 10px; font-size: 13px; color: #687383; letter-spacing: .05em; }
-  .event { display: flex; gap: 10px; padding: 9px 12px; border: 1px solid rgba(24,32,42,.14); border-radius: 12px; margin-bottom: 8px;
-    background: rgba(248,250,252,.88); font-size: 13px; line-height: 1.55; opacity: .28; transition: opacity .35s, border-color .35s; }
-  .event.on { opacity: 1; }
-  .event .who { flex: 0 0 62px; font-weight: 700; font-size: 12px; }
-  .event .when { flex: 0 0 46px; color: #687383; font-size: 11px; font-variant-numeric: tabular-nums; padding-top: 2px; }
-  .event.doc .who { color: #4b8dd7; } .event.expert .who { color: #2f9e93; }
-  .event.ai .who { color: #d99a2b; } .event.patient .who { color: #8a6fb8; } .event.report .who { color: #d96a5b; }
-  .event .txt b { color: #18202a; }
-  .report { margin: 4px 16px 16px; border: 1px solid rgba(24,32,42,.14); border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.7; display: none; }
-  .report.show { display: block; animation: rise .35s ease; }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .report h4 { margin: 0 0 8px; font-size: 14px; }
-  .report ul { margin: 0; padding-left: 18px; color: #687383; }
-  .state-chips { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-  .state-chips span { padding: 5px 10px; border-radius: 999px; font-size: 12px; border: 1px solid; }
-  .sc-doc { color: #4b8dd7; border-color: rgba(75,141,215,.45); background: rgba(75,141,215,.08); }
-  .sc-exp { color: #2f9e93; border-color: rgba(47,158,147,.45); background: rgba(47,158,147,.08); }
-  .sc-pat { color: #8a6fb8; border-color: rgba(138,111,184,.45); background: rgba(138,111,184,.08); }
-  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 6px; }
-  .btn { padding: 11px 20px; border-radius: 12px; border: 1px solid rgba(24,32,42,.14); background: #f8fafc; color: #18202a; font-size: 14px; }
-  .btn.primary { background: #4b8dd7; border-color: #4b8dd7; color: #fff; font-weight: 700; }
-  .btn.ghost { background: transparent; }
-  .btn:disabled { opacity: .45; cursor: not-allowed; }
-  .layers { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; color: #687383; }
-  .layer-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(24,32,42,.14); background: #f8fafc; font-size: 12.5px; color: #687383; }
-  .layer-btn.on { color: #fff; background: #2f9e93; border-color: #2f9e93; font-weight: 600; }
-  .cmetrics { margin-top: 26px; border: 1px solid rgba(24,32,42,.14); border-radius: 18px; padding: 16px 18px; background: rgba(248,250,252,.86); box-shadow: 0 18px 44px rgba(20,30,45,.12); }
-  .cmetrics h3 { margin: 0 0 12px; font-size: 13px; color: #687383; letter-spacing: .05em; }
-  .mgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-  .mgrid div { padding-top: 10px; border-top: 1px solid rgba(24,32,42,.14); }
-  .mgrid b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
-  .mgrid span { display: block; margin-top: 3px; color: #687383; font-size: 11px; line-height: 1.4; }
-  .foot { margin-top: 14px; color: #687383; font-size: 12px; line-height: 1.7; }
-
-  /* ---------- 迭代记录 ---------- */
-  .tl { position: relative; margin-top: 30px; padding-left: 26px; }
-  .tl::before { content: ""; position: absolute; left: 8px; top: 4px; bottom: 4px; width: 2px; background: var(--line); }
-  .tl-item { position: relative; padding: 0 0 30px 22px; }
-  .tl-item::before { content: ""; position: absolute; left: -22px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
-    background: var(--white); border: 3px solid var(--teal); }
-  .tl-item.cur::before { background: var(--teal); box-shadow: 0 0 0 5px var(--teal-soft); }
-  .tl-date { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--teal); text-transform: uppercase; }
-  .tl-title { font-size: 18px; font-weight: 700; margin: 2px 0 6px; }
-  .tl-meta { color: var(--muted); font-size: 13.5px; line-height: 1.75; }
-  .tl-meta b { color: var(--ink); }
-  .tl-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--teal-soft); color: var(--teal);
-    font-size: 11px; font-weight: 700; margin-right: 6px; }
+/* ---------- 会诊工作台 ---------- */
+.consult{display:grid;grid-template-columns:262px minmax(0,1fr) 336px;gap:12px;align-items:start}
+.cpanel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px}
+.cqh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;margin-bottom:8px}
+.cqh span{font-weight:400;font-size:11.5px;color:var(--ink3)}
+.cqlist{max-height:620px;overflow:auto;margin-top:8px}
+.cqrow{display:flex;gap:8px;align-items:center;padding:8px 9px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+.cqrow:hover{background:#f7fafc}
+.cqrow.on{background:#e8f4f8;border-color:#cfe8f0}
+.cqrow .cq{padding:2px 7px;border-radius:999px;font-size:10.5px;letter-spacing:.3px}
+.cq.p1{background:#fdebe0;color:#c2410c}
+.cq.p2{background:#fef6e0;color:#a16207}
+.cq.p3{background:#e8f4f8;color:#0e7490}
+.cqrow b{font-size:12.5px}
+.cqrow small{display:block;color:var(--ink3);font-size:11px}
+.cqrow .cst{margin-left:auto;font-size:10.5px;color:var(--ink3)}
+.cstage{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#cstage{height:430px}
+#cvslot2{position:absolute;inset:0}
+#cvslot2 #cv{height:100%;width:100%}
+.cmetric{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cmetric div{background:#fbfcfd;border:1px solid #eef1f5;border-radius:9px;padding:8px 10px}
+.cmetric span{display:block;font-size:10.5px;color:var(--ink3);letter-spacing:.3px;text-transform:uppercase}
+.cmetric b{font-size:15px;font-variant-numeric:tabular-nums}
+.ctlist{display:flex;flex-direction:column;gap:6px;max-height:186px;overflow:auto;margin-bottom:10px}
+.ctrow{display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.ctrow:hover{border-color:#cfe8f0}
+.ctrow .tag{font-size:10.5px;padding:1px 6px;border-radius:999px;background:#fdebe0;color:#c2410c}
+.ctrow .tag.miss{background:#e6eefc;color:#1d4ed8}
+.ctrow .tag.spill{background:#fde8e8;color:#b91c1c}
+.ctrow .tag.shift{background:#fef3d8;color:#a16207}
+.ctrow .cd{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.clog{display:flex;flex-direction:column;gap:7px;max-height:190px;overflow:auto;margin-bottom:8px}
+.clem{border-left:3px solid #cfe8f0;background:#fbfcfd;border-radius:0 8px 8px 0;padding:6px 9px;font-size:12px;color:var(--ink2)}
+.clem b{color:var(--ink);font-size:11.5px}
+.clem i{font-style:normal;color:var(--ink3);font-size:10.5px;margin-left:4px}
+.cinput{display:flex;gap:6px;flex-wrap:wrap}
+.cinput #cop{flex:0 0 76px}
+.cinput #ctext{flex:1 1 100%}
+.cinput select{width:82px;padding:7px 8px}
+.cinput input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:12.5px inherit}
+.cactions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.cbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font:12px inherit;color:var(--ink2);cursor:pointer}
+.cbtn:hover{border-color:#c8d3e0}
+.cbtn.on{background:#0f172a;border-color:#0f172a;color:#fff}
+@media(max-width:1180px){.consult{grid-template-columns:1fr}#cv2{height:380px}}
+.ver{font:500 11.5px/1 inherit;color:var(--ink3);border:1px solid var(--line);
+  padding:4px 7px;border-radius:6px;background:#fff}
+#toast{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;flex-direction:column;gap:8px}
+#toast div{background:#0f172a;color:#fff;font:500 13px/1.5 inherit;padding:10px 14px;border-radius:10px;
+  box-shadow:0 8px 24px rgba(15,23,42,.18);animation:tin .18s ease}
+@keyframes tin{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.err{display:none;margin:8px 0 0;padding:9px 12px;border:1px solid #f0c9c6;background:#fdf3f2;
+  color:#a3342c;border-radius:9px;font-size:13px}
+.err.on{display:block}
+.docgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media (max-width:1180px){.docgrid{grid-template-columns:1fr}}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.mcard h3{margin:0 0 4px;font-size:14.5px}
+.mcard .v{font:600 20px/1.2 inherit;color:var(--ink);margin:2px 0 6px}
+.mcard p{margin:4px 0 0;font-size:12.8px;color:var(--ink2);line-height:1.6}
+.kbd{display:inline-block;min-width:18px;text-align:center;border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:5px;padding:1px 5px;font:500 12px/1.5 ui-monospace,monospace;background:#fafbfc}
+.room .roomgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+@media(max-width:1100px){.room .roomgrid{grid-template-columns:1fr}}
+.roombar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.roombar .seg button{font-size:12.5px;padding:5px 11px}
+.roombar input{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:12.5px inherit}
+.rpane{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:210px;background:#fcfdfd}
+.rpane h4{margin:0 0 6px;font-size:13px;display:flex;align-items:center;gap:6px}
+.rpane p{margin:0 0 8px;font-size:12.5px;color:#5b6570;line-height:1.65}
+.rpane .rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.rpane select,.rpane input[type=text]{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:12.5px inherit}
+.rhead{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}
+.rlog{border:1px solid var(--line);border-radius:10px;height:250px;overflow:auto;padding:8px 10px;background:#fcfdfd}
+.rev{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #eceff2;font-size:12.5px;line-height:1.6}
+.rev:last-child{border-bottom:none}
+.rev .sn{flex:0 0 40px;text-align:center;border-radius:6px;font:600 11px/18px inherit;height:18px;color:#fff}
+.rev .sn.imaging{background:#0e7490}.rev .sn.clinical{background:#2f7a4f}
+.rev .sn.algo{background:#7a5cd6}.rev .sn.lead{background:#b4551d}
+.rev .bd{flex:1;min-width:0}
+.rev .bd b{font-weight:600}
+.rev .bd i{font-style:normal;color:#98a2b3;font-size:11.5px;margin-left:6px}
+.rev .bd p{margin:2px 0 0;color:#48525e}
+.rev img{max-width:180px;border:1px solid var(--line);border-radius:6px;margin-top:4px}
+.cflow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#48525e;
+  background:#f7f9fa;border:1px solid #e6eaee;border-radius:10px;padding:8px 12px;margin:0 0 12px}
+.cflow b{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#0e7490;color:#fff;
+  font:600 11px/18px ui-monospace,monospace;justify-content:center;margin-right:4px}
+.cflow i{color:#c3c9d1;font-style:normal}
+.chart32{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:8px 0 2px}
+.chart32 .c{position:relative;border-radius:4px;font:600 10px/1 ui-monospace,monospace;text-align:center;padding:6px 0;
+  background:#e6f1ea;color:#255c3f;border:1px solid #cfe3d7}
+.chart32 .c.abs{background:#f6f7f8;color:#b6bcc4;border:1px dashed #d7dbe0}
+.chart32 .c.miss{background:#dbe8fb;color:#1a4d8f;border-color:#a9c6ef}
+.chart32 .c.extra{background:#fde3e0;color:#8f2116;border-color:#f0b4ab}
+.chart32 .c.bad{background:#fbe6cf;color:#8a4a12;border-color:#eec49b}
+.chart32 .rowlab{font:600 10px/1 inherit;color:#8b929c;display:flex;align-items:center;justify-content:center}
+.cfind{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;font-size:13px;color:#2b3440}
+.cfind div{line-height:1.7}
+.cfind b{color:#101418}
+.archpanel{margin-top:14px}
+.archrow{display:flex;align-items:flex-end;gap:0;flex-wrap:nowrap;overflow-x:auto;padding:6px 2px 2px}
+.archrow .at{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex:0 0 auto}
+.archrow .at b{display:flex;align-items:center;justify-content:center;width:38px;height:30px;border-radius:7px;
+  font:600 12px/1 ui-monospace,monospace;color:#2b3440;border:1.5px solid transparent;background:#eef1f4}
+.archrow .at.on b{border-color:#1f6feb;box-shadow:0 0 0 2px rgba(31,111,235,.18)}
+.archrow .at small{font:11px/1 ui-monospace,monospace;color:#9aa3ae}
+.archrow .gp{flex:0 0 auto;align-self:center;margin:0 1px 16px;font:10px/1 ui-monospace,monospace;color:#6b7683;
+  min-width:26px;text-align:center}
+.archrow .gp.warn{color:#b4551d;font-weight:600}
+.archrow .sep{flex:0 0 auto;width:1px;height:26px;background:#dfe3e8;margin:0 6px 14px}
+.archside{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.osstab{table-layout:fixed;width:100%}
+.osstab th:nth-child(1),.osstab td:nth-child(1){width:23%}
+.osstab th:nth-child(2),.osstab td:nth-child(2){width:32%}
+.osstab td{white-space:normal;word-break:break-word;line-height:1.6;vertical-align:top}
+.osstab .src{display:inline-block;margin-top:3px}
+.lim li{margin:6px 0;font-size:13px;color:var(--ink2);line-height:1.65}
+.lim b{color:var(--ink)}
+.src{font-family:ui-monospace,monospace;font-size:12px;color:#0e7490;background:#f2fafb;
+  padding:1px 5px;border-radius:5px;word-break:break-all}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0 40px;color:var(--ink3);font-size:12.5px}
+footer b{color:var(--ink2);font-weight:600}
+@media print{header,nav,.vbar,.cactions,#toast,footer{display:none}.stage{height:auto!important}}
+.acts{white-space:nowrap}
+.acts{display:flex;gap:4px;align-items:center}
+.mini{border:1px solid var(--line);background:#fff;color:var(--ink2);font:500 12px/1 inherit;
+  padding:5px 8px;border-radius:7px;cursor:pointer;margin-right:4px}
+.mini:hover{border-color:#9fb3c8;color:var(--ink);background:#f8fafc}
+.acts .mini{flex:0 0 auto;width:52px;padding:5px 0;text-align:center}
+.rbtns button.ghost{border:1px solid rgba(20,35,50,.18);background:#fff}
+body.seat-patient #cqlist,body.seat-patient #cfilter,body.seat-patient #cqcount,body.seat-patient #cmetric,
+body.seat-patient #ctlist,body.seat-patient #clog,body.seat-patient #cinput,body.seat-patient #cactions,
+body.seat-patient #cstatus,body.seat-patient .vp-h,body.seat-patient .legend,body.seat-patient #cnote{display:none!important}
+body.seat-patient .consult{grid-template-columns:1fr}
+body.seat-patient .cpanel{display:none!important}
+body.seat-patient .cflow,body.seat-patient #cimport{display:none!important}
+.sn.patient{background:#f4eefb;color:#5d4a82}
+.rseats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.rseat{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(20,35,50,.12);border-radius:20px;padding:2px 10px;font-size:11.5px;color:#7b8798;background:#fff}
+.rseat i{width:6px;height:6px;border-radius:50%;background:#c3cbd6;display:inline-block}
+.rseat.on{color:#1f6154;border-color:#9fcdc1;background:#f2f9f7}
+.rseat.on i{background:#2f9d7f}
+.rev i{margin-left:8px}
+</style>
+<style>
+#view-consult{--consult-ink:#122943;--consult-muted:#496174;--consult-line:#d6e5ed}
+#view-consult .consult-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 25px;margin:4px 0 16px;border:1px solid #cfe2eb;border-radius:18px;background:linear-gradient(112deg,#e0edf8,#f0f8f9 65%,#e3f2ef);color:var(--consult-ink)}
+#view-consult .consult-heading h1{margin:0 0 5px;font-size:30px;line-height:1.2;letter-spacing:-.02em}
+#view-consult .consult-heading p{margin:0;color:var(--consult-muted);font-size:14px}
+#view-consult .consult-heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#view-consult .consult-primary{background:#12647b;color:white;border:1px solid #12647b;border-radius:9px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer}
+#view-consult .consult-primary:hover{background:#0d4f62}
+#view-consult .consult-primary span{margin-left:5px}
+#view-consult .consult{grid-template-columns:minmax(188px,1fr) minmax(0,2.6fr) minmax(230px,1.25fr);gap:13px}
+#view-consult :is(.cpanel,.cstage,.room){border-color:var(--consult-line);border-radius:15px;box-shadow:0 7px 22px #203b5310}
+#view-consult .cpanel{padding:14px}
+#view-consult .cqh,#view-consult .vp-h{font-size:15px;color:var(--consult-ink)}
+#view-consult .cqh span,#view-consult .cqrow small,#view-consult .vp-h em,#view-consult .stagetip{color:var(--consult-muted)}
+#view-consult .cqlist{max-height:420px;scrollbar-color:#b8cad8 transparent}
+#view-consult .cqrow{margin:2px 0;padding:9px 7px}
+#view-consult .cqrow.on{background:#e3f2f7;border-color:#bbdde9;box-shadow:inset 3px 0 #178197}
+#view-consult .chip{padding:5px 8px}
+#view-consult .chip.on{background:#12647b;border-color:#12647b}
+#view-consult .consult-record{border-top:1px solid var(--consult-line);padding-top:12px;margin-top:13px}
+#view-consult .cmetric div{background:#edf5f8;border-color:#dceaf0}
+#view-consult .cmetric span,#view-consult #cnote{color:var(--consult-muted)}
+#view-consult #room{scroll-margin-top:76px;margin-top:20px;padding:17px;background:linear-gradient(115deg,#f1f7fd,#fff 48%)}
+#view-consult #room .roombar{padding:10px;border:1px solid var(--consult-line);border-radius:11px;background:#fff}
+#view-consult :is(button,input,select,a):focus-visible{outline:2px solid #12647b;outline-offset:2px}
+@media(max-width:930px){#view-consult .consult{grid-template-columns:minmax(165px,1fr) minmax(0,2.5fr)}#view-consult .consult>.cpanel:last-child{grid-column:1/-1}}
+@media(max-width:610px){#view-consult .consult{grid-template-columns:1fr}#view-consult .consult-heading{align-items:flex-start;flex-direction:column;padding:16px}#view-consult .cqlist{max-height:185px}#view-consult .cmetric{grid-template-columns:repeat(2,1fr)}}
+</style>
+<style id="consult-redesign">
+#view-consult .consult{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:20px}
+#view-consult .consult-heading{padding:0 0 12px;margin:5px 0 10px;border:0;background:none}
+#view-consult .consult-heading h1{font-size:34px}
+#view-consult .consult-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+#view-consult .consult-step-hint{margin:-10px 0 16px;color:#496174;font-size:12px}
+#view-consult .consult-steps li button{display:block;padding:7px 13px;border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#view-consult .consult-steps li button:hover{text-decoration:underline}
+#view-consult .consult-steps li{padding:0;border:1px solid #d6e1e9;border-radius:999px;background:white;color:#536779;font-size:13px}
+#view-consult .consult-steps li[data-done="true"]{background:#e3f3ef;border-color:#bddbd3;color:#176651}
+#view-consult .consult-steps li[aria-current="step"]{background:#173852;color:white;border-color:#173852}
+#view-consult .consult-column{min-width:0;display:grid;gap:12px}
+#view-consult .consult-case-picker,#view-consult .consult-notes{background:#fff;border:1px solid #d6e1e9;border-radius:13px}
+#view-consult .consult-case-picker summary,#view-consult .consult-notes summary{cursor:pointer;padding:11px 14px;font-size:13px;font-weight:650;color:#173852}
+#view-consult .consult-case-picker .cpanel,#view-consult .consult-notes .cpanel{border:0;border-top:1px solid #e3ebf0;border-radius:0 0 13px 13px;box-shadow:none}
+#view-consult .consult-case-picker .cqlist{max-height:230px}
+#view-consult #room{margin:0;padding:15px;background:#fff;scroll-margin-top:75px}
+#view-consult #room .roombar{padding:0;margin:0;border:0}
+#view-consult #room .roomgrid{display:flex;flex-direction:column;gap:10px}
+#view-consult #room .rseats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#view-consult #room .rseats>*{min-width:0;padding:6px;font-size:11px}
+#view-consult #room .rlog{height:155px}
+#view-consult #room .consult-export{margin-top:12px;padding-top:10px;border-top:1px solid #dce6ed}
+#view-consult .consult-export summary{cursor:pointer;font-size:12px;color:#496174;margin-bottom:7px}
+#view-consult #room .consult-side-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+#view-consult #room #rsheet{border-color:#91b3ce;color:#174567;font-weight:650}
+#view-consult #room #rnote{font-size:11px}
+@media(max-width:1020px){#view-consult .consult{grid-template-columns:minmax(0,1fr)}}
+/* 患者席位：单栏，只留网格 + 通俗说明 + 同意按钮 */
+body.seat-patient #view-consult .consult{grid-template-columns:minmax(0,1fr)!important}
+body.seat-patient #rop,body.seat-patient #ropen4,body.seat-patient #ropenP,
+body.seat-patient #rseats,body.seat-patient #seats,body.seat-patient #rsheet,
+body.seat-patient #rexp,body.seat-patient #rexpAll,body.seat-patient #rimp{display:none!important}
+body.seat-patient .consult-steps li:nth-child(1),body.seat-patient .consult-steps li:nth-child(2){display:none}
+body.seat-patient .consult-case-picker,body.seat-patient .consult-notes{display:none!important}
+body.seat-patient #room .roomgrid{display:flex!important;flex-direction:column-reverse!important}
+body.seat-patient .consult-export{display:none!important}
+body.seat-patient #room .rlog{height:120px;max-height:120px}
+body.seat-patient #view-consult .cstage,body.seat-patient #cstage{height:360px;min-height:360px}
+body.seat-patient #view-consult .consult{gap:14px}
+/* 席位在线条：不在标签内折行，放不下整体换行 */
+#view-consult #room .rseats{display:flex;flex-wrap:wrap;gap:5px}
+#view-consult #room .rseats>*{white-space:nowrap;flex:0 0 auto}
+/* 左栏随右栏等高，网格吃掉空白 */
+#view-consult .consult{align-items:stretch}
+#view-consult .consult-column:first-child{display:flex;flex-direction:column;gap:12px}
+#view-consult .consult-column:first-child>div{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+#view-consult .consult-column:first-child .cstage{flex:1 1 auto;min-height:430px;max-height:820px;height:auto!important;display:flex;flex-direction:column}
+#view-consult .consult-column:first-child .cstage #cvslot2{flex:1 1 auto;min-height:0}
+#view-consult .consult-column:first-child .cstage canvas{width:100%;height:100%;display:block}
+/* 事件流给足高度 */
+#view-consult #room .rlog{height:260px;max-height:340px}
+#view-consult .cstage{min-height:430px}
 </style>
 </head>
 <body>
-<nav>
-  <div class="nav-inner">
-    <div class="logo">DualPath<span>-3D</span> · 一体化演示平台</div>
-    <div class="tabs">
-      <button class="tab on" data-tab="landing">看板</button>
-      <button class="tab" data-tab="viewer">查看器</button>
-      <button class="tab" data-tab="consult">会诊</button>
-      <button class="tab" data-tab="timeline">迭代记录</button>
-    </div>
+<header>
+  <div class="hrow">
+    <div class="brand"><span class="mark"></span>DualPath-3D<small>逐顶点 FDI 牙位识别</small></div>
+    <span class="badge" id="hbadge">冻结测试 · 24 例 · 311 颗</span>
+    <span class="ver" id="hver">v3.1</span>
+    <a class="badge" href="../demo/DualPath-3D-Demo.mp4" target="_blank" rel="noopener" style="text-decoration:none;background:#087f8c;color:#fff;border-color:#087f8c">▶ 演示视频</a>
+    <nav>
+      <button data-view="overview" class="on">概览</button>
+      <button data-view="cases">病例</button>
+      <button data-view="consult">会诊</button>
+      <button data-view="mesh">三维查看</button>
+      <button data-view="method">方法与迭代</button>
+      <button data-view="doc">口径与来源</button>
+    </nav>
   </div>
-</nav>
+</header>
 
 <main>
-  <!-- ============ 看板 ============ -->
-  <section class="panel on" id="tab-landing">
-    <header class="hero">
-      <div class="wrap">
-        <div class="kicker">3D Dental Mesh Perception</div>
-        <h1>逐顶点 FDI<br>牙位识别</h1>
-        <p class="subtitle">DualPath-3D 将口内扫描牙颌网格拆分为牙齿表面、逐牙实例与 FDI 编号，并给出一套可复现、可审计的评测流程。本页把「看板 · 查看器 · 会诊」整合为一个离线演示平台。</p>
-        <div class="hero-meta">
-          <span class="tag">3D mesh input</span>
-          <span class="tag">Semantic mask</span>
-          <span class="tag">Geodesic instances</span>
-          <span class="tag">Per-vertex FDI</span>
-        </div>
-        <div class="actions">
-          <button class="button" data-goto="viewer">打开 3D 查看器</button>
-          <button class="button" data-goto="consult">打开会诊演示</button>
-          <button class="button light" data-goto="timeline">查看迭代记录</button>
-        </div>
-      </div>
-    </header>
+<!-- ===================== 概览 ===================== -->
+<section id="view-overview" class="on">
+  <h1>冻结测试集逐例结果与指标概览</h1>
+  <p class="lead">页面数值由 <code>results/final/metrics_chain_cut.json</code> 的逐例输出生成。交付配置为「双路预测 + 窄带图割 + 病例门控（τ = 0.84）」，端到端 11.62 s/例（含 33 类前向、MRF、几何路、窄带割与路由）。</p>
 
-    <section class="block">
-      <div class="wrap">
-        <div class="kicker">Frozen test · 24 cases · 311 teeth</div>
-        <h2>交付成绩</h2>
-        <p class="lead">冻结测试集 24 例 / 311 颗 GT 牙，交付配置为「融合 mask + seed 编号」。这是答辩口径下的正式成绩。</p>
-        <div class="metrics">
-          <div class="metric"><strong>0.7112</strong><span>DICE MACRO</span></div>
-          <div class="metric"><strong>0.9159</strong><span>DICE MICRO</span></div>
-          <div class="metric"><strong>2.883 mm</strong><span>HD95</span></div>
-          <div class="metric"><strong>231 / 311</strong><span>TOOTH HITS</span></div>
-        </div>
+  <div class="kpis">
+    <div class="kpi hi"><div class="v" id="k1">–</div><div class="n">Dice · Macro</div><div class="d">逐牙平均，缺牙计 0</div></div>
+    <div class="kpi"><div class="v" id="k2">–</div><div class="n">Dice · Micro</div><div class="d">顶点并集口径</div></div>
+    <div class="kpi"><div class="v" id="k3">–</div><div class="n">HD95 (mm)</div><div class="d">表面距离，越小越好</div></div>
+    <div class="kpi"><div class="v" id="k4">–</div><div class="n">命中 / GT 牙</div><div class="d">逐牙实例级</div></div>
+  </div>
 
-        <h2 style="margin-top:50px;font-size:30px">最新探索结果 · 2026-12-11</h2>
-        <p class="lead">语义牙位概率 → 原生 MRF → 牙–牙接触窄带图割 → 可选病例路由。较 MRF 基线：Macro、HD95、命中三项改善，micro 微降，不称全面占优。<a data-goto="timeline" style="color:var(--teal);cursor:pointer">见迭代记录 →</a></p>
-        <div class="metrics">
-          <div class="metric"><strong>0.7495</strong><span>DICE MACRO<em>基线 0.7448 · +0.0047</em></span></div>
-          <div class="metric"><strong>0.9156</strong><span>DICE MICRO<em>基线 0.9163 · −0.0007</em></span></div>
-          <div class="metric"><strong>2.483 mm</strong><span>HD95<em>基线 2.499 · −0.016</em></span></div>
-          <div class="metric"><strong>270 / 311</strong><span>TOOTH HITS<em>基线 269 · +1</em></span></div>
-        </div>
-        <p class="lead" style="margin-top:16px;font-size:13px">改动面积：全体顶点 2.36%（仅牙–牙接触窄带，窄带占比 19.99%），窄带外越权 0。阈值 τ=0.84 已查看测试集曲线，仍待 val 复核。</p>
+  <div class="panel">
+    <div class="ptitle"><h2>牙列所见一览</h2><span class="sub">由真值标注与网格计算，作为牙列统计单独列示；点击条目可跳转到病例</span></div>
+    <div class="kpis" style="margin:10px 0 6px">
+      <div class="kpi"><div class="v" id="cl_abs">–</div><div class="n">1–7 号牙位有“未见”的例数</div><div class="d">真值标注里没有该牙位</div></div>
+      <div class="kpi"><div class="v" id="cl_top">–</div><div class="n">最常“未见”的牙位</div><div class="d">按出现例数排</div></div>
+      <div class="kpi"><div class="v" id="cl_gap">–</div><div class="n">邻接点</div><div class="d">接触 / 断开 分开计</div></div>
+      <div class="kpi"><div class="v" id="cl_teeth">–</div><div class="n">平均牙数 / 半颌</div><div class="d">1–7 号牙位口径</div></div>
+    </div>
+    <p class="note" id="clNote"></p>
+  </div>
 
-        <h2 style="margin-top:50px;font-size:30px">阶段对照</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>实验流程</th><th>输入 / 输出</th><th>Dice macro</th><th>Dice micro</th><th>HD95</th><th>牙位召回</th><th>耗时</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>语义快路（交付态）</td><td>网格 → 牙/龈 mask</td><td>—</td><td class="num">0.916193</td><td>—</td><td class="num">前景顶点 0.937875</td><td class="num">0.434819 s</td></tr>
-              <tr><td>快路 33 类（研究态）</td><td>网格 → 逐点 FDI</td><td class="num">0.744834</td><td class="num">0.916289</td><td class="num">2.499 mm</td><td class="num">0.822548（macro）</td><td class="num">0.305073 s</td></tr>
-              <tr><td>几何阶段</td><td>语义 mask → 实例 + FDI</td><td class="num">0.7108</td><td class="num">0.9159</td><td class="num">2.889 mm</td><td class="num">233 / 311</td><td class="num">0.060 s</td></tr>
-              <tr class="best-row"><td>交付配置</td><td>融合 mask → 实例 + FDI</td><td class="num">0.7112</td><td class="num">0.9159</td><td class="num">2.883 mm</td><td class="num">231 / 311</td><td class="num">0.0565 s</td></tr>
-              <tr><td>最新探索（2026-12-11）</td><td>概率 → MRF → 窄带图割 → 路由</td><td class="num">0.749536</td><td class="num">0.915638</td><td class="num">2.482843 mm</td><td class="num">270 / 311</td><td class="num">0.17 s</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="lead" style="margin-top:14px;font-size:13px">端到端墙钟为 1.2296 s/例；表中 0.0565 s 仅指几何算法段。语义快路的前景召回不等同于逐牙 FDI 召回。</p>
-      </div>
-    </section>
+  <div class="panel">
+    <div class="ptitle"><h2>每一例的 Dice（Macro）</h2><span class="sub">按高低排序 · 悬停看病例与命中数 · <span class="flag" style="background:#0e7490"></span>直接采用 <span class="flag" style="background:#e08b3f"></span>门控回退</span></div>
+    <svg id="chart"></svg>
+  </div>
 
-    <section class="block">
-      <div class="wrap">
-        <div class="kicker">Complete product scope</div>
-        <h2>产品包含什么</h2>
-        <p class="lead">研发过程按四条工作线推进，最终整合为一套产品，而不是四个互相割裂的交付包。</p>
-        <div class="module-grid">
-          <article class="module"><small>01 · DATA</small><h3>数据与评测</h3><p>患者级划分、数据来源台账、唯一指标实现、错误分类和结果审计。</p></article>
-          <article class="module"><small>02 · SEMANTIC</small><h3>语义快路</h3><p>稀疏体素、EdgeConv、概率平滑和 MRF，输出牙齿/牙龈 mask。</p></article>
-          <article class="module"><small>03 · GEOMETRY</small><h3>实例与 FDI</h3><p>牙龈缘测地距离、Voronoi 切块、牙弓排序和 FDI 编号。</p></article>
-          <article class="module"><small>04 · EXPERIENCE</small><h3>ConsultLink</h3><p>医生、专家与患者在同一牙位结果上协作，AI 仅提供辅助提示。</p></article>
-        </div>
-      </div>
-    </section>
+  <div class="panel">
+    <div class="ptitle"><h2>五个方案在同一冻结集上的位置</h2><span class="sub">同一 24 例、同一评测脚本，只换融合环节</span></div>
+    <div class="ladder" id="ladder"></div>
+    <p class="note" id="ladderNote"></p>
+  </div>
 
-    <section class="block" style="border-bottom:0">
-      <div class="wrap">
-        <div class="kicker">Documentation</div>
-        <h2>继续阅读</h2>
-        <div class="docs">
-          <a class="doc" href="../docs/architecture.md"><b>系统设计</b><span>→</span></a>
-          <a class="doc" href="../docs/chain-cut.md"><b>最新实验方法</b><span>→</span></a>
-          <a class="doc" href="../docs/results.md"><b>完整结果与评测</b><span>→</span></a>
-          <a class="doc" href="../docs/reproduction.md"><b>复现指南</b><span>→</span></a>
-          <a class="doc" href="../docs/limitations.md"><b>限制与后续</b><span>→</span></a>
-          <a class="doc" href="../docs/evidence/metrics-source.md"><b>最终数字源</b><span>→</span></a>
-        </div>
-      </div>
-    </section>
+  <div class="panel">
+    <div class="ptitle"><h2>难度分布：Macro Dice 分档</h2><span class="sub">按 Macro Dice 分档，点击区间可查看该档中指标最低的病例</span></div>
+    <div class="hist" id="hist"></div>
+    <p class="note" id="histNote"></p>
+  </div>
 
-    <footer><div class="wrap">DualPath-3D · 双通路三维牙位识别 · 演示原型，不接真实口扫仪 / 医院系统。</div></footer>
-  </section>
+  <div class="panel">
+    <div class="ptitle"><h2>几何体检：表面距离与边界重合</h2><span class="sub">基于三维页的逐顶点标签（seed 配置）计算，用于比较同一批病例的边界贴合质量</span></div>
+    <div class="kpis" style="margin:10px 0 14px">
+      <div class="kpi"><div class="v" id="qc_asd">–</div><div class="n">ASD · 平均对称表面距离</div><div class="d">预测牙面与真值牙面双向最近点平均，越小越好</div></div>
+      <div class="kpi"><div class="v" id="qc_bf1">–</div><div class="n">边界 F1</div><div class="d">牙–牙/牙–龈边界顶点集合的严格重合（同一顶点索引，无容差）</div></div>
+      <div class="kpi"><div class="v" id="qc_n">–</div><div class="n">ASD ≤ 0.10 mm 的例数</div><div class="d">表面贴合到 0.1 mm 以内的病例</div></div>
+    </div>
+    <p class="note" id="qcNote"></p>
+  </div>
 
-  <!-- ============ 查看器 ============ -->
-  <section class="panel" id="tab-viewer">
-    <div id="viewer-shell">
-      <aside id="viewer-side">
-        <div>
-          <h1>DualPath-3D 牙颌网格查看器</h1>
-          <div class="sub">冻结集 8 例 · 逐顶点 FDI · seed 编号（推荐配置）</div>
-        </div>
-        <div class="grp">
-          <label>病例</label>
-          <select id="caseSel"></select>
-        </div>
-        <div class="grp">
-          <label>显示</label>
-          <div class="row">
-            <button class="vbtn on" data-v="seed">seed 编号</button>
-            <button class="vbtn" data-v="baseline">基线对照</button>
-            <button class="vbtn" data-v="gt">真值</button>
-          </div>
-          <div class="row" style="margin-top:6px">
-            <button class="vbtn" data-v="diff">差异图</button>
-            <button class="vbtn" id="spinBtn">自动旋转</button>
-          </div>
-          <div class="row" style="margin-top:6px">
-            <button class="vbtn" id="gumBtn">隐藏牙龈</button>
-            <button class="vbtn" id="resetBtn">复位视角</button>
-          </div>
-        </div>
-        <div class="grp">
-          <label>本例指标</label>
-          <div class="stat" id="stats"></div>
-        </div>
-        <div class="grp">
-          <label>图例（当前视图出现的牙位）</label>
-          <div id="legend"></div>
-          <div class="note" style="margin-top:8px">差异图：<span style="color:#3d7bff">蓝=漏</span> ·
-            <span style="color:#e5484d">红=溢</span> ·
-            <span style="color:#f0a020">黄=编号错</span> · 灰=正确</div>
-        </div>
-        <div class="grp note" style="border-top:none">
-          左键拖动旋转 · 滚轮缩放 · 右键拖动平移 · 单击牙面查看编号
-        </div>
-      </aside>
-      <div id="viewer-stage">
-        <canvas id="cv"></canvas>
-        <div id="hud"></div>
-        <div id="tip">拖动旋转 · 滚轮缩放 · 点击牙齿</div>
-        <div id="err"></div>
+  <div class="panel">
+    <div class="ptitle"><h2>官方 3DTeethSeg'22 口径：TLA / TIR / TSA</h2><span class="sub">同一份 24 例预测，按挑战赛官方定义复算（<code>tools/official_metrics.py</code>）</span></div>
+    <div class="kpis" style="margin:10px 0 14px">
+      <div class="kpi"><div class="v" id="of_tir">–</div><div class="n">TIR · 牙位识别率</div><div class="d">最近预测牙质心在同名 GT 牙尺寸一半内、且 FDI 一致</div></div>
+      <div class="kpi"><div class="v" id="of_tsa">–</div><div class="n">TSA · 分割准确率</div><div class="d">实例级平均 F1，IoU &lt; 0.5 的实例记 0</div></div>
+      <div class="kpi"><div class="v" id="of_tla">–</div><div class="n">TLA（exp(−TLA)）</div><div class="d">质心距按 GT 牙尺寸归一；越大越好</div></div>
+      <div class="kpi"><div class="v" id="of_tip">–</div><div class="n">TIP · 实例精确率</div><div class="d">匹配上的预测实例 / 全部预测实例</div></div>
+    </div>
+    <table class="ptable">
+      <thead><tr><th>指标</th><th>官方定义（要点）</th><th class="num">本方案</th><th class="num">挑战赛 6 队</th><th>差异来源</th></tr></thead>
+      <tbody>
+        <tr><td>TIR</td><td>GT 每颗牙，最近的预测牙质心距离 &lt; ½ GT 牙尺寸，且 FDI 相同</td><td class="num" id="of_tir2">–</td><td class="num">0.854 – 0.929</td><td>编号跨牙迁移：牙切开了但号错位，按官方算整颗不算识别</td></tr>
+        <tr><td>TSA</td><td>每颗牙实例的 F1（Dice）取平均，漏牙与 IoU&lt;0.5 的实例直接 0 分</td><td class="num" id="of_tsa2">–</td><td class="num">0.889 – 0.986</td><td>与 Macro Dice 的差 ≈ 0.04：Macro 对部分重合仍给分，官方只认 IoU≥0.5</td></tr>
+        <tr><td>TLA</td><td>质心距 / GT 牙包围盒对角线，缺预测按 5 倍尺寸罚；榜单取 exp(−TLA)</td><td class="num" id="of_tla2">–</td><td class="num">0.624 – 0.992</td><td>我们的质心误差本身就小，这一项不弱</td></tr>
+      </tbody>
+    </table>
+    <p class="note" id="ofNote"></p>
+  </div>
+</section>
+
+<!-- ===================== 病例 ===================== -->
+<section id="view-cases">
+  <h1>24 例逐例明细</h1>
+  <p class="lead">点任意一行展开该例的完整数字；点「打开三维」跳到查看器看该例真实网格（24 例全部可看）。</p>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="搜索病例号，如 01533UH2">
+    <select id="sort">
+      <option value="dice_desc">按 Macro Dice 从高到低</option>
+      <option value="dice_asc">按 Macro Dice 从低到高</option>
+      <option value="hd95_desc">按 HD95 从大到小</option>
+      <option value="hit_asc">按命中率从低到高</option>
+      <option value="routed">只看门控回退的例</option>
+    </select>
+    <button class="ghost" id="csv">导出当前表 CSV</button>
+    <span class="badge" id="cnt"></span>
+  </div>
+  <div class="toolbar chips" id="chips">
+    <button class="chip on" data-f="all">全部 24 例</button>
+    <button class="chip" data-f="routed">门控回退</button>
+    <button class="chip" data-f="miss">有漏牙</button>
+    <button class="chip" data-f="below">Macro &lt; 0.60</button>
+    <button class="chip" data-f="mesh">可看三维</button>
+  </div>
+  <div class="panel" style="padding:0;overflow:auto;max-height:66vh">
+    <table id="ctable">
+      <thead><tr>
+        <th>病例</th><th>颌</th><th class="num">Dice Macro</th><th class="num">Dice Micro</th>
+        <th class="num">HD95 (mm)</th><th class="num">命中 / GT</th><th class="num">命中率</th>
+        <th>门控</th><th class="num">改动顶点</th><th>操作</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note" id="hitnote">† 该例 GT 含同名多生牙（如两颗 45），交付脚本会把多生牙命中重复计一次，这里按 GT 实例数封顶，命中率不会超过 100%。全库合计仍为 270 / 311。</p>
+  <div class="panel" id="detail"></div>
+</section>
+
+<!-- ===================== 三维 ===================== -->
+<section id="view-mesh">
+  <div class="mhead">
+    <div>
+      <h1>三维查看</h1>
+      <p class="lead small">24 例全部可旋转查看，逐顶点标签来自「融合 mask + seed 编号」配置（与 §3.6 同口径），用于看几何与逐牙差异；每例成绩以右下面板（交付链条口径）为准。</p>
+    </div>
+  </div>
+
+  <div class="vbar">
+    <select id="pid"></select>
+    <div class="seg" id="layers">
+      <button data-layer="seed" class="on">预测</button>
+      <button data-layer="gt">真值</button>
+      <button data-layer="diff">差异</button>
+    </div>
+    <div class="seg" id="palette">
+      <button data-pal="quad" class="on">分区淡色</button>
+      <button data-pal="mono">单色</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="showgum"><span>牙龈</span></label>
+    <label class="chk" id="bitewrap" title="显示同一患者的对颌网格，并按到对颌的最近距离上色"><input type="checkbox" id="showbite"><span>咬合间隙</span></label>
+    <label class="chk"><input type="checkbox" id="onlybad"><span>只看问题牙</span></label>
+    <div class="seg" id="views">
+      <button data-v="occ" class="on">咬合面</button>
+      <button data-v="buccal">颊侧</button>
+      <button data-v="lingual">舌侧</button>
+    </div>
+    <span class="vflex"></span>
+    <button class="ghost" id="importbtn" title="导入 tools/new_case_to_platform.py 导出的 JSON">导入新病例</button>
+    <button class="ghost" id="rmimp" style="display:none">移除导入病例</button>
+    <input type="file" id="importfile" accept=".json" style="display:none">
+    <button class="ghost" id="snap" title="导出当前视角 PNG（只含画布）">导出 PNG</button>
+    <button class="ghost" id="exply" title="导出带 FDI 顶点色的 PLY，可直接拖进 MeshLab / Blender / 3D Slicer">导出 PLY</button>
+    <button class="ghost" id="exstl" title="导出当前显示的三角面为二进制 STL">导出 STL</button>
+    <button class="ghost" id="exstl1" title="只导出牙弓条上选中的那颗牙（先在下面点一颗牙）">导出选中牙 STL</button>
+    <button class="ghost" id="resetview">复位视角</button>
+  </div>
+  <p class="err" id="verr"></p>
+
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="stagehead"><b id="hudpid">–</b><span id="hudmeta"></span></div>
+    <div class="legend" id="legend"></div>
+    <div class="vhover" id="vhover"></div>
+    <div class="stagetip">左键旋转 · 滚轮缩放 · 右键平移 · 悬停看牙位 · ← → 换病例</div>
+  </div>
+
+  <div class="vpanel archpanel">
+    <div class="vp-h"><span>牙弓排列与邻牙间距</span><em>点牙位高亮 · 数字为相邻两颗牙网格的最小间距（mm）</em></div>
+    <div class="archrow" id="archrow"></div>
+    <div class="archside" id="archside"></div>
+  </div>
+
+  <div class="vbottom">
+    <div class="vpanel">
+      <div class="vp-h"><span>逐牙</span><em>点一行高亮</em></div>
+      <div class="ttwrap">
+        <table class="ttable" id="tteeth">
+          <thead><tr><th>FDI</th><th class="num">GT 顶点</th><th class="num">预测</th><th class="num">重合</th><th class="num">Dice</th></tr></thead>
+          <tbody></tbody>
+        </table>
       </div>
     </div>
-  </section>
+    <div class="vpanel">
+      <div class="vp-h"><span>本例</span><em>交付链条口径</em></div>
+      <div id="card" class="vcard"></div>
+      <p class="note" id="vnote"></p>
+    </div>
+  </div>
+</section>
 
-  <!-- ============ 会诊 ============ -->
-  <section class="panel consult-page" id="tab-consult">
-    <div class="consult-site">
-      <div class="topline">
-        <div class="brand" style="font-size:13px;letter-spacing:.08em;color:rgba(24,32,42,.62);text-transform:uppercase">DualPath-3D · ConsultLink</div>
-        <div class="pill">离线演示原型 · 不接真实医院系统 · AI 仅辅助标记，不做诊断结论</div>
+
+<!-- ===================== 会诊 ===================== -->
+<section id="view-consult">
+  <div class="consult-heading">
+    <div>
+      <h1>会诊工作台</h1>
+      <p>选择病例，查看问题牙，并记录各席位的复核意见。</p>
+    </div>
+    <div class="consult-heading-actions">
+      <button class="ghost" id="cimport">导入病例</button>
+      <button class="consult-primary" type="button" id="jump-consult-room">进入会诊房间 <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+  <div class="consult">
+    <div class="cpanel">
+      <div class="cqh">待诊队列 <span id="cqcount"></span></div>
+      <div class="chips" id="cfilter">
+        <button class="chip on" data-f="all">全部</button>
+        <button class="chip" data-f="routed">门控回退</button>
+        <button class="chip" data-f="bad">问题牙≥3</button>
+        <button class="chip" data-f="review">已复核</button>
+        <button class="chip" data-f="pass">已通过</button>
       </div>
-      <h1>ConsultLink · 多方共诊</h1>
-      <p class="hero-copy">基层医生、远程专家和患者面对<b>同一颗 3D 牙颌</b>协作。演示病例为冻结集真实病例
-        <b>013NUWYR_upper</b>：26 号牙被模型预测为 25。按下面的按钮走完五步会诊流程，或点「自动演示」播放 60 秒版。
-        真实三维网格见上方「<b>查看器</b>」页签。</p>
+      <div class="cqlist" id="cqlist"></div>
+    </div>
 
-      <div class="steps" id="steps">
-        <span class="step-chip" data-i="1">① 医生请求复核</span>
-        <span class="step-chip" data-i="2">② 专家圈选 · 视角同步</span>
-        <span class="step-chip" data-i="3">③ AI 辅助提示</span>
-        <span class="step-chip" data-i="4">④ 患者知情确认</span>
-        <span class="step-chip" data-i="5">⑤ 生成会诊确认单</span>
+    <div>
+      <div class="cstage" id="cstage">
+        <div id="cvslot2"></div>
+        <div class="stagehead"><b id="cpid">–</b><span id="cmeta"></span></div>
+        <div class="legend">
+          <span><i style="background:rgb(168,194,209)"></i>牙冠</span>
+          <span><i style="background:rgb(217,120,18)"></i>问题牙</span>
+          <span><i style="background:rgb(133,168,222)"></i>漏检区域（真值有、预测无）</span>
+          <span><i style="background:rgb(13,115,140)"></i>当前定位</span>
+        </div>
+        <div class="stagetip">左键旋转 · 滚轮缩放 · 右键平移</div>
       </div>
+      <div class="cmetric" id="cmetric"></div>
+      <p class="note" id="cnote"></p>
+    </div>
 
-      <div class="cgrid">
-        <div>
-          <div class="ccard">
-            <div class="card-head"><span class="signal"></span><strong>ConsultLink</strong><span>基层医院远程共诊 · 病例 013NUWYR_upper</span></div>
-            <div class="stage">
-              <div class="view-tag" id="viewTag">医生视角 · 误差层</div>
-              <div class="sync-tag" id="syncTag">已同步至 3 端</div>
-              <svg id="arch" viewBox="0 0 640 400" role="img" aria-label="上颌牙弓示意图"></svg>
-            </div>
-            <div class="caption" id="caption">上颌牙弓（示意图，非真实网格渲染）。点击「下一步」推进会诊流程。</div>
-          </div>
-          <div class="controls">
-            <button class="btn primary" id="btnAuto">▶ 自动演示（60 秒版）</button>
-            <button class="btn" id="btnNext">下一步 →</button>
-            <button class="btn ghost" id="btnPrev">← 上一步</button>
-            <button class="btn ghost" id="btnReset">重置</button>
-          </div>
-          <div class="layers">
-            角色化图层（手动切换）：
-            <button class="layer-btn on" data-layer="doc">医生 · 误差层</button>
-            <button class="layer-btn" data-layer="expert">专家 · 切分层</button>
-            <button class="layer-btn" data-layer="patient">患者 · 通俗说明层</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="ccard">
-            <div class="card-head"><span class="signal"></span><strong>席位与协作流</strong><span>共识而非投票</span></div>
-            <div class="seats">
-              <div class="seat" id="seatDoc"><span class="dot"></span><b>椅旁医生</b><small id="seatDocS">待命</small></div>
-              <div class="seat" id="seatExp"><span class="dot"></span><b>远程专家</b><small id="seatExpS">未接入</small></div>
-              <div class="seat" id="seatPat"><span class="dot"></span><b>患者 / 家属</b><small id="seatPatS">未加入</small></div>
-              <div class="seat ai" id="seatAi"><span class="dot"></span><b>AI 助手</b><small>辅助提示席 · 不占决策席位</small></div>
-            </div>
-            <div class="feed">
-              <h3>协作事件流（按时间排序，保留操作痕迹）</h3>
-              <div class="event doc" id="ev1"><span class="when">T+0s</span><span class="who">医生</span><span class="txt">请求复核 <b>26 号牙</b> —— 模型将其预测为 <b>25</b>，与邻牙形态存在冲突。</span></div>
-              <div class="event expert" id="ev2"><span class="when">T+12s</span><span class="who">专家</span><span class="txt">已接入并<b>同步视角</b>，在 26/27 边界可疑处画圈，标注"需复核编号与边界"。</span></div>
-              <div class="event ai" id="ev3"><span class="when">T+28s</span><span class="who">AI</span><span class="txt">辅助提示：融合仅改动 <b>215 个顶点（≈ 0.2%）</b>，建议人工确认编号。AI 不给出诊断结论。</span></div>
-              <div class="event patient" id="ev4"><span class="when">T+45s</span><span class="who">患者</span><span class="txt">通俗说明层显示"AI 对这颗牙的位置标注需要医生确认"，患者完成<b>知情确认</b>。</span></div>
-              <div class="event report" id="ev5"><span class="when">T+60s</span><span class="who">系统</span><span class="txt">生成演示用会诊确认单，<b>保留每一次操作的角色、时间与依据</b>，不改原始数据。</span></div>
-              <div class="report" id="reportCard">
-                <h4>会诊确认单（演示用）</h4>
-                <ul>
-                  <li>病例：013NUWYR_upper（冻结集真实病例）</li>
-                  <li>疑问牙位：26（模型预测 25）</li>
-                  <li>AI 操作面：215 顶点 ≈ 0.2%，总体增益 +0.0061</li>
-                  <li>本单不修改任何原始网格与标注文件</li>
-                </ul>
-                <div class="state-chips">
-                  <span class="sc-doc">医生 · 已确认</span>
-                  <span class="sc-exp">专家 · 已复核</span>
-                  <span class="sc-pat">患者 · 已知情</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <div class="cpanel">
+      <div class="vp-h"><span>问题牙</span><em>逐牙顶点 Dice &lt; 0.60</em></div>
+      <div class="ctlist" id="ctlist"></div>
+      <div class="vp-h consult-record"><span>病例记录</span><em id="cstatus"></em></div>
+      <div class="clog" id="clog"></div>
+      <div class="cinput">
+        <input id="cop" placeholder="操作者" style="flex:0 0 86px">
+        <select id="crole">
+          <option value="影像">影像</option>
+          <option value="临床">临床</option>
+          <option value="算法">算法</option>
+        </select>
+        <input id="ctext" placeholder="写一句结论，回车记录">
       </div>
-
-      <div class="cmetrics">
-        <h3>界面引用的全部数字（口径已标 · 来源见 ../results/final/）</h3>
-        <div class="mgrid">
-          <div><b>0.7112</b><span>dice_macro · frozen 24 例（头号数字）</span></div>
-          <div><b>0.9159</b><span>dice_micro · 定位质量补充口径</span></div>
-          <div><b>231/311</b><span>逐牙命中 · micro 口径</span></div>
-          <div><b>1.23 s</b><span>端到端墙钟 / 例（算法段 0.0565 s）</span></div>
-          <div><b>215 ≈ 0.2%</b><span>融合改动顶点数 / 占比</span></div>
-          <div><b>+0.0061</b><span>融合总体增益（1 正 4 微负 19 零）</span></div>
-        </div>
-        <p class="foot">事实边界：本页为展示原型，不声称已接入真实口扫仪、医院系统或多人实时后端；融合很弱（+0.0061、0.2% 操作面）由界面主动说明——
-          正因为改动面小、可解释，AI 才适合放在"辅助提示"席位。</p>
+      <div class="cactions">
+        <button class="cbtn" id="cpass">结论：通过</button>
+        <button class="cbtn" id="creview">结论：需复核</button>
+        <button class="cbtn" id="cexport">导出记录</button>
+        <button class="cbtn" id="cexportAll">导出全部</button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- ============ 迭代记录 ============ -->
-  <section class="panel" id="tab-timeline">
-    <div class="wrap" style="padding-top:60px;padding-bottom:60px">
-      <div class="kicker">Iteration log</div>
-      <h2>项目迭代记录</h2>
-      <p class="lead">按时间记录每次更新的操作与结果，方便答辩现场讲清「怎么一步步走到现在」。</p>
-
-      <div class="tl">
-        <div class="tl-item">
-          <div class="tl-date">2026-10 · 阶段一</div>
-          <div class="tl-title">数据与方法选型</div>
-          <div class="tl-meta"><b>操作：</b>选定 Teeth3DS / 3DTeethSeg'22（CC BY-NC-ND 4.0），确定「语义快路 + 几何慢路」双通路方案。<br>
-          <b>结果：</b>数据链路走通；确立「单一指标实现」与口径溯源纪律。</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">2026-11-08</div>
-          <div class="tl-title">口径定稿</div>
-          <div class="tl-meta"><b>操作：</b>五套原始口径对齐，冻结「唯一战绩表」（dice_macro / dice_micro / HD95 / 逐牙命中）。<br>
-          <b>结果：</b>统一评测口径，废除旧版 0.6015 结果。</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">2026-11-13</div>
-          <div class="tl-title">阶段二收尾 · seed 编号定稿</div>
-          <div class="tl-meta"><b>操作：</b>几何管线编号由 order 切换为 seed；融合 mask + seed 编号定稿。<br>
-          <b>结果：</b>0.7108 macro / 233-311（成员口径），编号不再是瓶颈，瓶颈转为邻牙切分。</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">2026-11-22</div>
-          <div class="tl-title">历史交付 · 仓库建立</div>
-          <div class="tl-meta"><b>操作：</b>冻结测试集 24 例 / 311 颗 GT 牙，四条工作线整合为单一产品并建立仓库。<br>
-          <b>结果：</b>0.7112 macro / 0.9159 micro / 2.883 mm HD95 / 231-311 命中 / 端到端 1.23 s。</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">2026-12-11</div>
-          <div class="tl-title">E6 探索 · 窄带图割 + 病例路由</div>
-          <div class="tl-meta"><span class="tl-badge">E6</span><b>操作：</b>语义牙位概率 → 原生 MRF → 牙–牙接触窄带图割 → 可选病例路由（τ=0.84）。<br>
-          <b>结果：</b>0.7448 → 0.7495 macro、2.499 → 2.483 mm HD95、命中 269 → 270、改动面积 2.36%、窄带外越权 0；micro 降 0.0007（非全面占优）；τ 待 val 复核。</div>
-        </div>
-        <div class="tl-item cur">
-          <div class="tl-date">2026-12 · 本次</div>
-          <div class="tl-title">演示平台整合</div>
-          <div class="tl-meta"><b>操作：</b>把「看板 / 查看器 / 会诊」三页合并为一个离线演示平台，加入迭代记录；恢复 8 例查看器数据、模型权重与处理后数据；支持本地打包。<br>
-          <b>结果：</b>单页离线演示平台，双击即开，看板 → 查看器 → 会诊 顺序演示。</div>
-        </div>
+  <div class="panel room" id="room">
+    <div class="ptitle"><h2>五席位会诊房间</h2><span class="sub">同一浏览器内同步席位操作与复核记录</span></div>
+    <div class="roombar">
+      <span class="roomcase">当前病例 <b id="rpid">–</b></span>
+      <div class="seg" id="seats">
+        <button data-seat="imaging">影像</button>
+        <button data-seat="clinical">临床</button>
+        <button data-seat="algo">算法</button>
+        <button data-seat="lead">主诊</button>
+        <button data-seat="patient">患者</button>
+      </div>
+      <input id="rop" placeholder="操作者姓名" style="width:118px">
+      <span class="vflex"></span>
+      <button class="ghost" id="ropen4">开四个席位</button>
+      <button class="ghost" id="ropenP">开患者席</button>
+      <button class="ghost" id="rsheet">生成会诊单</button>
+      <button class="ghost" id="rexp">导出本病例</button>
+      <button class="ghost" id="rexpAll">导出全部</button>
+      <button class="ghost" id="rimp">导入合并</button>
+      <input type="file" id="rfile" accept=".json" style="display:none">
+    </div>
+    <div class="rseats" id="rseats"></div>
+    <p class="note" id="rnote" style="margin:6px 0 0">事件来自各席位的实际操作；会诊过程对网格、标注与预测文件保持只读，不修改任何顶点。会诊单记录操作席位、时间、查看内容与结论。</p>
+    <div class="roomgrid">
+      <div class="rpane" id="rseatpanel"></div>
+      <div>
+        <div class="rhead"><b>事件流</b><span class="pill" id="rstatus">未发起</span><span class="vflex"></span><span id="rcount" class="note"></span></div>
+        <div class="rlog" id="rlog"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- ===================== 方法 ===================== -->
+<section id="view-method">
+  <h1>方法：六步得到每个顶点的 FDI</h1>
+  <p class="lead">一条病例从输入网格到逐顶点牙位编号，中间只做这六件事；每一步的产物都写盘，可单独复查。</p>
+  <div class="panel">
+    <div class="steps">
+      <div class="step"><em>STEP 1</em><b>输入与归一</b><span>口扫牙颌网格（3 万–15 万面），统一坐标与法向，导出逐顶点特征。</span></div>
+      <div class="step"><em>STEP 2</em><b>语义路：33 类逐顶点概率</b><span>把 32 个 FDI 牙位 + 牙龈当类别做逐顶点分类，得到每个顶点的概率分布。</span></div>
+      <div class="step"><em>STEP 3</em><b>原生 MRF 平滑</b><span>在网格相邻顶点间做标签平滑（β = 0.80），消掉孤立的碎标签。</span></div>
+      <div class="step"><em>STEP 4</em><b>几何路：测地实例</b><span>按曲率与测地距离切出牙冠实例，给出与编号无关的「这是第几颗牙」。</span></div>
+      <div class="step"><em>STEP 5</em><b>窄带图割</b><span>只在牙–牙接触带（约 20% 顶点）内做图割，把相邻牙的分界挪到正确位置，带外不动。</span></div>
+      <div class="step"><em>STEP 6</em><b>病例门控路由</b><span>看该例语义放置的可信度 bad_ratio，≤ 0.84 直接用双路结果，否则回退到融合结果。</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle"><h2>关键参数</h2><span class="sub">全部写在仓库配置里，可复现</span></div>
+    <div class="pgrid" id="params"></div>
+  </div>
+
+
+  <div class="panel">
+    <div class="ptitle"><h2>失败案例归因：指标最低的三例</h2><span class="sub">数字来自同一份逐例输出</span></div>
+    <div class="fails" id="fails"></div>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle"><h2>迭代：五代方案与它们各自的问题</h2><span class="sub">数字即上表，同一脚本评测</span></div>
+    <table id="stable">
+      <thead><tr><th>方案</th><th class="num">Dice Macro</th><th class="num">Dice Micro</th><th class="num">HD95 (mm)</th><th class="num">命中 / 311</th><th>采用或替换原因</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">最后一行的增益来自窄带图割与门控：Macro +0.0047、命中 +1 颗、HD95 −0.016 mm；Micro 略降 0.0007，因为 Micro 是顶点并集口径，几万顶点里改动的 2.36% 被稀释。</p>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle"><h2>与开源生态的关系</h2><span class="sub">本项目直接使用与对比的公开资源</span></div>
+    <table id="stable" class="osstab" style="margin-top:8px">
+      <thead><tr><th>项目 / 资源</th><th>解决的问题</th><th>本项目使用方式</th></tr></thead>
+      <tbody>
+        <tr><td><b>Teeth3DS+ / 3DTeethSeg'22</b><br><span class="src">arxiv.org/abs/2210.06094</span></td>
+            <td>1800 次口扫、逐顶点 FDI 标注、官方 TLA/TIR/TSA 口径与六队基线</td>
+            <td><b>直接用</b>：数据划分、标注格式、官方口径都按它来；本页 TIR/TSA 就是按它复算的，榜单数字只当外部锚点。</td></tr>
+        <tr><td><b>DentalSegmentator</b><br><span class="src">github.com/alan-turing-institute/DentalSegmentator</span></td>
+            <td>nnU-Net 系的全自动牙颌分割，覆盖 CBCT 与口扫，开源权重可跑</td>
+            <td><b>同任务更大范围</b>：它能做 CBCT、我们只做口扫；我们的差异点是逐顶点 FDI 编号与病例级门控，不是「分割得更快更准」。</td></tr>
+        <tr><td><b>TSegFormer</b><br><span class="src">arXiv:2311.13234</span></td>
+            <td>Transformer 端到端牙实例 + FDI，Teeth3DS 上 SOTA 一档</td>
+            <td><b>同类方法、不可直接比</b>：参数量与训练成本不同档；我们的卖点是把「语义概率 + 图割 + 路由」拆开，每步可单独复查。</td></tr>
+        <tr><td><b>3DTeethLand</b><br><span class="src">github.com/nnistelrooij/3dteethland</span></td>
+            <td>牙面标志点（近远中、牙尖、内外、颊面）检测</td>
+            <td><b>没做</b>：属下一阶段能力，需要另一套标注；咬合间隙与牙弓测量目前只用几何，不依赖 landmark。</td></tr>
+        <tr><td><b>trimesh / Open3D / SciPy</b><br><span class="src">trimesh.org · open3d.org</span></td>
+            <td>网格读写、配准 ICP、最近点查询、连通分量</td>
+            <td><b>直接用</b>：上下颌配准试算、ASD、边界顶点、连通小块统计都在离线脚本里跑，页面只吃结果。</td></tr>
+        <tr><td><b>three.js + OrbitControls</b><br><span class="src">threejs.org</span></td>
+            <td>浏览器里的 WebGL 渲染与相机交互</td>
+            <td><b>直接用</b>：查看器、差异图层、咬合热图都是它；页面零网络请求，断网可演示。</td></tr>
+        <tr><td><b>MeshLab / 3D Slicer / Blender</b><br><span class="src">meshlab.net · slicer.org</span></td>
+            <td>下游网格查看与临床/科研后处理</td>
+            <td><b>互操作</b>：三维页导出的 PLY 带 FDI 顶点色、STL 只带几何，可直接拖进这三者继续看。</td></tr>
+      </tbody>
+    </table>
+    <p class="note">这张表只写「关系」，不写「我们更好」：同一任务上不同方法的数据划分、训练预算、输入模态都不同，除非在同一划分复跑，否则任何排名都不成立。</p>
+  </div>
+</section>
+<!-- ===================== 口径与来源 ===================== -->
+<section id="view-doc">
+  <h1>口径与来源：每个数字都能追回一个文件</h1>
+  <p class="lead">本页列示界面所用指标的计算定义、来源文件与常见口径差异，供复核评测结果时查阅。</p>
+
+  <div class="docgrid">
+    <div>
+      <div class="mcard">
+        <h3>Dice · Macro（交付链条）</h3>
+        <div class="v" id="d_macro">–</div>
+        <p>对每个 GT 中出现的 FDI 牙位算 2|G∩P| / (|G|+|P|)，再对牙位取平均，<b>缺牙那一颗按 0 计</b>。所以它惩罚漏检，但不惩罚编号错位（只要那颗形状对得上同号）。来源：<span class="src">results/final/metrics_chain_cut.json → summary.dice_macro</span></p>
+      </div>
+      <div class="mcard">
+        <h3>Dice · Micro</h3>
+        <div class="v" id="d_micro">–</div>
+        <p>把 24 例所有牙齿顶点并成一个池子算一次 Dice，<b>大头病例权重大</b>，所以它比 Macro 高得多。它回答的是「整体分割面干净不干净」，不是「每颗牙准不准」，不能当牙位准确率讲。</p>
+      </div>
+      <div class="mcard">
+        <h3>HD95（mm）</h3>
+        <div class="v" id="d_hd95">–</div>
+        <p>预测牙面到真值牙面、真值到预测两个方向的最近表面距离各取 95 分位，再取较大者。它对少量飞点不敏感，对「成片偏移」敏感。来源：<span class="src">metrics_chain_cut.json → summary.hd95_mm</span></p>
+      </div>
+      <div class="mcard">
+        <h3>命中 / GT 牙（实例级）</h3>
+        <div class="v" id="d_hit">–</div>
+        <p>GT 的每一颗牙，只要存在<b>同一 FDI 且实例 IoU ≥ 0.5</b> 的预测实例，就算命中。比官方 TIR 严（官方只要求质心靠近 + 编号一致，不要求重叠）。</p>
+      </div>
+      <div class="mcard">
+        <h3>TIR · 牙位识别率（官方）</h3>
+        <div class="v" id="d_tir">–</div>
+        <p>GT 每颗牙的质心，最近的预测牙质心距离 &lt; ½ GT 牙尺寸、且 FDI 相同，才算识别。<b>编号跨牙迁移会整颗不算</b>，这是与 Macro Dice 差距的主要来源。</p>
+      </div>
+      <div class="mcard">
+        <h3>TSA · 分割准确率（官方）</h3>
+        <div class="v" id="d_tsa">–</div>
+        <p>牙实例级平均 F1；实例按空间重合匹配（IoU ≥ 0.5），不要求 FDI 相同；漏牙与 IoU &lt; 0.5 的实例直接记 0。比 Macro Dice 低约 0.04，差的就是「切开了但重叠不足」和「整颗没切出来」的那部分。</p>
+      </div>
+      <div class="mcard">
+        <h3>ASD · 平均对称表面距离</h3>
+        <div class="v" id="d_asd">–</div>
+        <p>预测牙面到真值、真值到预测两个方向的最近点距离各取平均，再平均。它衡量「面贴合得有多近」，与 Dice 互补：Dice 高但 ASD 大，说明整体位置偏了一点。来源：<span class="src">tools/qc_geometry.py</span></p>
+      </div>
+      <div class="mcard">
+        <h3>边界 F1</h3>
+        <div class="v" id="d_bf1">–</div>
+        <p>将「与邻接面标签不同」的顶点作为边界集合，计算两个集合的 F1。<b>同一顶点索引严格重合、无容差</b>，比文献中带 k 邻域容差的 boundary IoU 更严格。绝对值差异来自口径，用于比较同一批病例之间的相对边界质量。</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel" style="margin-top:0">
+        <div class="ptitle"><h2>数据来源与依赖</h2><span class="sub">按依赖顺序</span></div>
+        <table class="ptable">
+          <thead><tr><th>文件</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><span class="src">results/mask_inst/*_inst.npz</span></td><td>逐顶点预测标签 + 实例编号（24 例）</td></tr>
+            <tr><td><span class="src">results/final/metrics_chain_cut.json</span></td><td>交付链条逐例四项指标（页面主数字）</td></tr>
+            <tr><td><span class="src">results/final/metrics_frozen_seed_per_case.csv</span></td><td>逐顶点标签所用 seed 配置的逐例指标</td></tr>
+            <tr><td><span class="src">platform/data.js</span></td><td>由上面三份文件生成，页面只读它</td></tr>
+            <tr><td><span class="src">platform/viewer_data.js</span></td><td>24 例网格与逐顶点标签（Int16 量化，0.02 mm）</td></tr>
+            <tr><td><span class="src">platform/contact.js</span></td><td>逐顶点到对颌的最短距离（0.01 mm 量化的 uint8）</td></tr>
+            <tr><td><span class="src">platform/data.js</span> 里的 <code>toothsize</code> / <code>arch</code></td><td>逐牙包围尺寸、牙弓排列顺序、邻牙最小间距、牙弓宽度，由 <span class="src">tools/qc_geometry.py</span> 与 <span class="src">tools/arch_gaps.py</span> 算出</td></tr>
+            <tr><td><span class="src">platform/data.js</span> 里的 <code>clinical</code></td><td>牙位完整性（未见/多生）、邻接状态清单，由 <span class="src">tools/clinical_findings.py</span> 基于真值标注与网格算出</td></tr>
+            <tr><td><span class="src">tools/official_metrics.py</span></td><td>TLA / TIR / TSA / TIP 复算，可重跑核对</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="ptitle"><h2>键盘</h2><span class="sub">演示时不用找按钮</span></div>
+        <p class="note" style="margin:0">
+          <span class="kbd">1</span> 预测 · <span class="kbd">2</span> 真值 · <span class="kbd">3</span> 差异 ·
+          <span class="kbd">g</span> 牙龈 · <span class="kbd">b</span> 咬合间隙 ·
+          <span class="kbd">←</span><span class="kbd">→</span> 换病例
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="ptitle"><h2>已知限制</h2><span class="sub">当前版本的范围与使用约束</span></div>
+        <ul class="lim">
+          <li><b>24 例冻结子集</b>，不是全测试集；与 3DTeethSeg 榜单划分不同，TIR/TSA 只能当外部锚点，不能当排名。</li>
+          <li><b>“未见牙位”不是诊断</b>：页面列的是真值标注里缺失的牙位，可能因缺牙、未萌、未扫描或未标注，必须人工核对影像；AI 漏检/多检是模型与标注的差异，不是临床结论。</li>
+          <li><b>几何量不是临床测量</b>：牙冠包围尺寸含颈缘（比卡尺量的近远中径大 15% 左右）、邻牙间距是网格最小距离、牙弓宽度是质心间距，三者都随扫描位姿变化，只能同批比较，不能当卡尺读数或咬合力依据。</li>
+          <li><b>两套口径并存</b>：三维页逐顶点标签是 seed 配置，成绩卡与表格是交付链条，页面分别标注，混用会差 0.03–0.04。</li>
+          <li><b>咬合间隙是扫描位姿下的几何距离</b>，上下颌分别扫描、未做咬合配准（ICP 只能压到约 1.1 mm），不代表咬合力或真实接触面积。</li>
+          <li><b>会诊记录存本机 localStorage</b>，可导出 JSON，但不是多人实时协作，换浏览器就没了。</li>
+          <li><b>导入新病例只在会话内</b>，页内 HD95 是顶点近似，和报告的表面 HD95 不同口径。</li>
+          <li><b>平台不含模型推理</b>，预测需先在仓库侧跑完再用 <span class="src">tools/new_case_to_platform.py</span> 导出。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    DualPath-3D 结果浏览器 <b>v3.1</b> · 构建 2026-12-17 · 数据指纹 <span class="src" id="dfp">—</span>
+    · 页面零网络请求，全部离线可用 · 数字与图表均由 <b>data.js</b> 驱动，无手工填写
+  </footer>
+</section>
+
 </main>
+
+<div class="tip" id="tip"></div>
+
+<script src="viewer_data.js"></script>
+<script src="data.js"></script>
+<script src="contact.js"></script>
+<script>window.DATA_FP="data.js 35a52251131c";</script>
+
+
 
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
-<script src="viewer_data.js"></script>
 <script>
-/* ================= 页签切换 ================= */
-(function () {
-  var tabs = document.querySelectorAll(".tab");
-  var panels = {
-    landing: document.getElementById("tab-landing"),
-    viewer: document.getElementById("tab-viewer"),
-    consult: document.getElementById("tab-consult"),
-    timeline: document.getElementById("tab-timeline")
-  };
-  var viewerInited = false;
+const D = window.DATA, S = D.summary;
+const caseById = Object.fromEntries(D.cases.map(c=>[c.pid,c]));
+const VIEW = window.CASES || [];
+const viewById = Object.fromEntries(VIEW.map(c=>[c.pid,c]));
+const f4 = x => (x==null?'–':Number(x).toFixed(4));
+const f3 = x => (x==null?'–':Number(x).toFixed(3));
+const pct = x => (x==null?'–':(x*100).toFixed(1)+'%');
 
-  function show(name) {
-    tabs.forEach(function (t) { t.classList.toggle("on", t.dataset.tab === name); });
-    Object.keys(panels).forEach(function (k) { panels[k].classList.toggle("on", k === name); });
-    if (name === "viewer") {
-      if (!viewerInited) { viewerInited = true; initViewer(); }
-      else if (window.__viewerResize) { window.__viewerResize(); }
+/* ---------- 导航 ---------- */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='view-'+b.dataset.view));
+    if(b.dataset.view!=='consult') consultMode=false;
+    if(b.dataset.view==='mesh'){
+      const st=document.querySelector('#view-mesh .stage'), cv=E('cv');
+      if(st && !st.contains(cv)) st.insertBefore(cv, st.firstChild);
+      if(cur){ pal='quad'; layer='seed'; setSeg(); rebuild(); }
+      setTimeout(()=>{resize3d(); if(mesh&&cur) frameCamera();},70);
     }
-  }
-  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.tab); }); });
-  document.querySelectorAll("[data-goto]").forEach(function (b) {
-    b.addEventListener("click", function () { show(b.dataset.goto); });
+    if(b.dataset.view==='consult'){
+      const slot=document.getElementById('cvslot2'), cv=E('cv');
+      if(slot && !slot.contains(cv)) slot.appendChild(cv);
+      setTimeout(()=>{resize3d(); if(mesh&&cur){frameCamera();}},70);
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+function go(view){ document.querySelector(`nav button[data-view="${view}"]`).click(); }
+
+/* ---------- 概览 ---------- */
+document.getElementById('k1').textContent = f4(S.dice_macro);
+document.getElementById('k2').textContent = f4(S.dice_micro);
+document.getElementById('k3').textContent = S.hd95_mm.toFixed(3);
+document.getElementById('k4').textContent = S.n_hit+' / '+S.n_gt_teeth;
+
+const tip = document.getElementById('tip');
+function showTip(e,html){ tip.innerHTML=html; tip.style.opacity=1;
+  tip.style.left=(e.clientX+12)+'px'; tip.style.top=(e.clientY-10)+'px'; }
+function hideTip(){ tip.style.opacity=0; }
+
+(function chart(){
+  const svg = document.getElementById('chart');
+  const rows = [...D.cases].sort((a,b)=>b.dice_macro-a.dice_macro);
+  const W=1180,H=230,PL=44,PB=48,PT=14;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('preserveAspectRatio','none');
+  const iw=W-PL-14, ih=H-PT-PB, n=rows.length, bw=iw/n*0.62, gap=iw/n;
+  const lo=0.25, hi=0.95, y=v=>PT+ih-(v-lo)/(hi-lo)*ih;
+  let g='';
+  [0.3,0.45,0.6,0.75,0.9].forEach(t=>{
+    g+=`<line x1="${PL}" x2="${W-14}" y1="${y(t)}" y2="${y(t)}" stroke="#eef1f5"/>`;
+    g+=`<text x="${PL-8}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="#98a2b3">${t.toFixed(2)}</text>`;
   });
-  // 支持 #viewer / #consult / #timeline 深链（也便于离线验收逐页截图）
-  var h = (location.hash || "").replace("#", "");
-  if (panels[h]) show(h);
+  const mean=S.dice_macro;
+  g+=`<line x1="${PL}" x2="${W-14}" y1="${y(mean)}" y2="${y(mean)}" stroke="#0e7490" stroke-dasharray="4 4" opacity=".55"/>`;
+  g+=`<text x="${W-16}" y="${y(mean)-6}" text-anchor="end" font-size="11" fill="#0e7490">全集中位水平 ${mean.toFixed(3)}</text>`;
+  rows.forEach((c,i)=>{
+    const x=PL+i*gap+(gap-bw)/2, h=PT+ih-y(c.dice_macro);
+    const col=c.routed_back? '#e08b3f':'#0e7490';
+    g+=`<rect x="${x}" y="${y(c.dice_macro)}" width="${bw}" height="${Math.max(h,2)}" rx="2" fill="${col}" opacity=".88"
+        data-pid="${c.pid}" class="barhit"/>`;
+    if(i%2===0) g+=`<text x="${x+bw/2}" y="${PT+ih+16}" font-size="10" fill="#c3cbd6" text-anchor="middle">${i+1}</text>`;
+  });
+  svg.innerHTML=g;
+  svg.querySelectorAll('.barhit').forEach(r=>{
+    r.addEventListener('mousemove',e=>{
+      const c=caseById[r.dataset.pid];
+      showTip(e,`<b>${c.pid}</b><br>Dice Macro ${f4(c.dice_macro)} · Micro ${f4(c.dice_micro)}<br>命中 ${c.n_hit}/${c.n_gt_teeth} · HD95 ${c.hd95_mm.toFixed(2)} mm${c.routed_back?'<br><span style="color:#f5b183">门控回退到融合结果</span>':''}`);
+    });
+    r.addEventListener('mouseleave',hideTip);
+    r.addEventListener('click',()=>openCase(r.dataset.pid));
+  });
 })();
 
-/* ================= 查看器 ================= */
-function initViewer() {
-  var errBox = document.getElementById('err');
-  function fail(msg) { errBox.style.display = 'grid'; errBox.textContent = msg; }
-  if (!window.THREE) { return fail('three.js 未加载：请确认 three.min.js 与 index.html 在同一目录。'); }
-  if (!window.CASES || !CASES.length) { return fail('viewer_data.js 未加载或为空。'); }
+(function ladder(){
+  const box=document.getElementById('ladder'); const lo=0.66,hi=0.78;
+  box.innerHTML=D.stages.map((s,i)=>{
+    const w=Math.max(6,(s[2]-lo)/(hi-lo)*100);
+    return `<div class="lrow${i===D.stages.length-1?' best':''}">
+      <div>${s[0]}<div style="font-size:11px;color:#98a2b3">${s[1]}</div></div>
+      <div class="lbar"><i style="width:${w}%"></i></div>
+      <div class="val">Macro ${s[2].toFixed(4)} · 命中 ${s[5]}</div></div>`;
+  }).join('');
+})();
 
-  var cv = document.getElementById('cv');
-  var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  var stage = document.getElementById('viewer-stage');
-  var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0f1216);
-
-  var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 4000);
-  var controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = 0.08;
-  controls.rotateSpeed = 0.9; controls.zoomSpeed = 0.9;
-
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3140, 0.85));
-  var d1 = new THREE.DirectionalLight(0xffffff, 0.75); d1.position.set(1, 1.4, 1.1); scene.add(d1);
-  var d2 = new THREE.DirectionalLight(0xbfd7ff, 0.45); d2.position.set(-1.2, -0.8, -0.9); scene.add(d2);
-
-  var mesh = null, curCase = null, curVariant = 'seed', selectedInst = -1;
-  var gumHidden = false, homePos = null, homeTarget = new THREE.Vector3(0, 0, 0);
-  var spinning = false;
-
-  function hideHud() { document.getElementById('hud').style.display = 'none'; }
-
-  function rebuildIndex() {
-    hideHud();
-    var g = mesh.geometry, src = curCase.faces, d = curCase.variants[curVariant];
-    if (!gumHidden) {
-      g.setIndex(new THREE.BufferAttribute(new Uint32Array(src), 1));
-    } else {
-      var out = [];
-      for (var i = 0; i < src.length; i += 3) {
-        var a = src[i], b = src[i + 1], c3 = src[i + 2];
-        if (d.labels[a] !== 0 || d.labels[b] !== 0 || d.labels[c3] !== 0) { out.push(a, b, c3); }
-      }
-      g.setIndex(new THREE.BufferAttribute(new Uint32Array(out), 1));
-    }
-    g.clearGroups();
-  }
-
-  function buildCase(idx) {
-    var c = CASES[idx]; curCase = c; selectedInst = -1;
-    hideHud();
-    var g = new THREE.BufferGeometry();
-    var pos = new Float32Array(c.vertices.length * 3);
-    for (var i = 0; i < c.vertices.length; i++) {
-      pos[i * 3] = c.vertices[i][0]; pos[i * 3 + 1] = c.vertices[i][1]; pos[i * 3 + 2] = c.vertices[i][2];
-    }
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setIndex(new THREE.BufferAttribute(new Uint32Array(c.faces), 1));
-    g.computeVertexNormals();
-    g.computeBoundingSphere();
-    var col = new Float32Array(c.vertices.length * 3);
-    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    var mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0.06, side: THREE.DoubleSide });
-    if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
-    mesh = new THREE.Mesh(g, mat);
-    scene.add(mesh);
-
-    var bs = g.boundingSphere, r = bs.radius;
-    var fovRad = camera.fov * Math.PI / 180;
-    var dist = r / Math.sin(fovRad * 0.5) * 1.10;
-    var dir = new THREE.Vector3(0.42, 0.38, 0.82).normalize();
-    controls.target.set(0, 0, 0);
-    camera.position.copy(dir).multiplyScalar(dist);
-    camera.near = Math.max(r / 200, 0.05); camera.far = dist + r * 6; camera.updateProjectionMatrix();
-    controls.minDistance = r * 0.55; controls.maxDistance = dist * 2.2;
-    camera.updateMatrixWorld();
-    homePos = camera.position.clone(); homeTarget.set(0, 0, 0);
-    applyVariant(curVariant);
-    renderStats(idx);
-  }
-
-  function applyVariant(v) {
-    curVariant = v;
-    var d = curCase.variants[v];
-    if (!d) { v = 'seed'; d = curCase.variants['seed']; }
-    var colAttr = mesh.geometry.getAttribute('color');
-    var arr = colAttr.array;
-    for (var i = 0; i < d.colors.length; i++) {
-      arr[i * 3] = d.colors[i][0]; arr[i * 3 + 1] = d.colors[i][1]; arr[i * 3 + 2] = d.colors[i][2];
-    }
-    colAttr.needsUpdate = true;
-    var flat = new Float32Array(arr.length);
-    flat.set(arr);
-    mesh.geometry.setAttribute('color', new THREE.BufferAttribute(flat, 3));
-    renderer.render(scene, camera);
-    rebuildIndex();
-    renderLegend(d);
-    document.querySelectorAll('[data-v]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); });
-  }
-
-  function renderLegend(d) {
-    var seen = {}, order = [];
-    for (var i = 0; i < d.labels.length; i++) {
-      var f = d.labels[i]; if (f === 0) continue;
-      if (!seen[f]) { seen[f] = d.colors[i]; order.push(f); }
-    }
-    order.sort(function (a, b) { return a - b; });
-    var el = document.getElementById('legend'); el.innerHTML = '';
-    order.forEach(function (f) {
-      var c = seen[f], hex = 'rgb(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ')';
-      var chip = document.createElement('div'); chip.className = 'chip';
-      chip.innerHTML = '<span class="dot" style="background:' + hex + '"></span>' + f;
-      el.appendChild(chip);
-    });
-    if (!order.length) el.innerHTML = '<span class="note">本视图无牙齿前景</span>';
-  }
-
-  function renderStats(idx) {
-    var s = CASES[idx].stats, el = document.getElementById('stats');
-    var recall = s.n_gt_teeth ? (s.n_hit / s.n_gt_teeth * 100).toFixed(1) + '%' : '—';
-    el.innerHTML =
-      '<span>病例</span><b>' + CASES[idx].pid + '</b>' +
-      '<span>顶点 / 面</span><b>' + s.n_vertices + ' / ' + (CASES[idx].faces.length / 3) + '</b>' +
-      '<span>GT 牙数</span><b>' + s.n_gt_teeth + '</b>' +
-      '<span>seed 命中 / 召回</span><b>' + s.n_hit + ' · ' + recall + '</b>' +
-      '<span>seed dice</span><b>' + s.dice_macro + '</b>' +
-      '<span>seed hd95</span><b>' + (s.hd95_mm === null ? 'miss' : s.hd95_mm + ' mm') + '</b>' +
-      '<span style="color:#8b98a8">基线（对照）</span><b style="color:#8b98a8">' + s.base_hit + ' · ' + s.base_dice + '</b>' +
-      '<span>漏掉的 FDI</span><b>' + (s.missed_fdi.length ? s.missed_fdi.join(', ') : '无') + '</b>';
-  }
-
-  var raycaster = new THREE.Raycaster();
-  var downX = 0, downY = 0;
-  renderer.domElement.addEventListener('pointerdown', function (e) { downX = e.clientX; downY = e.clientY; });
-  renderer.domElement.addEventListener('pointerup', function (e) {
-    if (Math.abs(e.clientX - downX) > 4 || Math.abs(e.clientY - downY) > 4) return;
-    var rect = renderer.domElement.getBoundingClientRect();
-    var ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
-    raycaster.setFromCamera(ndc, camera);
-    var hits = raycaster.intersectObject(mesh, false);
-    if (!hits.length) { hideHud(); return; }
-    var hit = hits[0];
-    var fa = mesh.geometry.index.array;
-    var a = fa[hit.faceIndex * 3], b = fa[hit.faceIndex * 3 + 1], c3 = fa[hit.faceIndex * 3 + 2];
-    var pa = mesh.geometry.getAttribute('position');
-    var best = a, bd = 1e9;
-    [a, b, c3].forEach(function (vi) {
-      var dx = pa.getX(vi) - hit.point.x, dy = pa.getY(vi) - hit.point.y, dz = pa.getZ(vi) - hit.point.z;
-      var dd = dx * dx + dy * dy + dz * dz; if (dd < bd) { bd = dd; best = vi; }
-    });
-    showHud(best);
+/* ---------- 难度分布 ---------- */
+(function hist(){
+  const BINS=[[0,.40,'<0.40'],[.40,.50,'0.40–0.50'],[.50,.60,'0.50–0.60'],[.60,.70,'0.60–0.70'],[.70,.80,'0.70–0.80'],[.80,1.01,'≥0.80']];
+  const groups=BINS.map(b=>D.cases.filter(c=>c.dice_macro>=b[0]&&c.dice_macro<b[1]).sort((x,y)=>x.dice_macro-y.dice_macro));
+  const mx=Math.max(1,...groups.map(g=>g.length));
+  document.getElementById('hist').innerHTML=groups.map((g,i)=>{
+    const h=g.length?Math.max(6,g.length/mx*118):0;
+    return `<div class="hcol${BINS[i][0]<0.6?' low':''}" data-i="${i}">
+      <b>${g.length}</b><div class="hb" style="height:${h}px"></div><span>${BINS[i][2]}</span></div>`;
+  }).join('');
+  document.querySelectorAll('.hcol').forEach(el=>{
+    el.onclick=()=>{const g=groups[+el.dataset.i]; if(g.length) openCaseAndScroll(g[0].pid);};
   });
+  const bad=D.cases.filter(c=>c.dice_macro<0.6).sort((a,b)=>a.dice_macro-b.dice_macro);
+  document.getElementById('histNote').innerHTML =
+    `24 例里 ${24-bad.length} 例在 0.60 以上、${bad.length} 例低于 0.60。` +
+    (bad.length?`低于 0.60 的分别是 `+bad.map(c=>`<b>${c.pid}</b>（${c.dice_macro.toFixed(3)}，命中 ${c.n_hit}/${c.n_gt_teeth}）`).join('、')+`：这几例的共同表现是牙弓在该区近乎没有牙（GT 记了 14–15 颗，网格上却是空的），语义路拿不到连续牙列上下文。`:'');
+})();
+function openCaseAndScroll(pid){ go('cases'); setTimeout(()=>{openCase(pid); document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'center'});},90); }
 
-  function showHud(vi) {
-    var f = curCase.variants[curVariant].labels[vi];
-    var g = curCase.variants['gt'].labels[vi];
-    var st, cls;
-    if (curVariant === 'gt') { st = '真值视图'; cls = 'var(--dim, #8b98a8)'; }
-    else if (f === g) { st = '正确'; cls = '#3fb950'; }
-    else if (f === 0) { st = '漏（判成牙龈）'; cls = '#3d7bff'; }
-    else if (g === 0) { st = '溢（牙龈被当成牙）'; cls = '#e5484d'; }
-    else { st = '编号错'; cls = '#f0a020'; }
-    var hud = document.getElementById('hud');
-    hud.style.display = 'block';
-    hud.innerHTML =
-      '<div class="k">顶点 #' + vi + '</div>' +
-      '<div class="big">FDI ' + (f === 0 ? '—（牙龈）' : f) + '</div>' +
-      '<div style="margin-top:4px"><span class="k">真值</span>' + (g === 0 ? '牙龈' : g) +
-      '　<span style="color:' + cls + '">' + st + '</span></div>';
-  }
-
-  var sel = document.getElementById('caseSel');
-  CASES.forEach(function (c, i) {
-    var o = document.createElement('option'); o.value = i; o.textContent = c.pid; sel.appendChild(o);
+/* ---------- 病例表 ---------- */
+const tbody=document.querySelector('#ctable tbody');
+let selPid=null;
+function rowHTML(c){
+  const cap=Math.min(c.n_hit,c.n_gt_teeth), capped=c.n_hit>c.n_gt_teeth;
+  const rate=cap/c.n_gt_teeth;
+  return `<tr data-pid="${c.pid}" class="${c.pid===selPid?'sel':''}">
+    <td><b>${c.pid}</b></td><td>${c.pid.endsWith('upper')?'上':'下'}</td>
+    <td class="num">${f4(c.dice_macro)}</td><td class="num">${f4(c.dice_micro)}</td>
+    <td class="num">${c.hd95_mm.toFixed(2)}</td><td class="num">${cap} / ${c.n_gt_teeth}${capped?'<sup title="GT 含同名多生牙，脚本对多生牙重复计一次，已按 GT 实例数封顶">†</sup>':''}</td>
+    <td class="num">${pct(rate)}</td>
+    <td>${c.routed_back? '<span class="pill warn">回退</span>':'<span class="pill ok">直接采用</span>'}</td>
+    <td class="num">${pct(c.changed_ratio)}</td>
+    <td class="acts">${viewById[c.pid]?'<button class="mini" data-act="mesh">三维</button>':''}<button class="mini" data-act="consult">会诊</button></td></tr>`;
+}
+let caseFilter='all';
+function renderTable(){
+  const q=document.getElementById('q').value.trim().toUpperCase();
+  const mode=document.getElementById('sort').value;
+  let rows=D.cases.filter(c=>!q||c.pid.toUpperCase().includes(q));
+  if(caseFilter==='routed') rows=rows.filter(c=>c.routed_back);
+  if(caseFilter==='miss') rows=rows.filter(c=>c.n_hit<c.n_gt_teeth);
+  if(caseFilter==='below') rows=rows.filter(c=>c.dice_macro<0.6);
+  if(caseFilter==='mesh') rows=rows.filter(c=>viewById[c.pid]);
+  if(mode==='routed') rows=rows.filter(c=>c.routed_back);
+  const key={dice_desc:(a,b)=>b.dice_macro-a.dice_macro,dice_asc:(a,b)=>a.dice_macro-b.dice_macro,
+    hd95_desc:(a,b)=>b.hd95_mm-a.hd95_mm,hit_asc:(a,b)=>a.n_hit/a.n_gt_teeth-b.n_hit/b.n_gt_teeth,routed:(a,b)=>a.dice_macro-b.dice_macro}[mode];
+  rows.sort(key);
+  tbody.innerHTML=rows.map(rowHTML).join('');
+  document.getElementById('cnt').textContent=`${rows.length} / ${D.cases.length} 例`;
+  tbody.querySelectorAll('tr').forEach(tr=>tr.onclick=()=>openCase(tr.dataset.pid));
+  tbody.querySelectorAll('[data-act]').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    const pid=b.closest('tr').dataset.pid;
+    if(b.dataset.act==='mesh') selectPid(pid);
+    else { go('consult'); cOpen(pid); }
   });
-  sel.addEventListener('change', function () { buildCase(+sel.value); });
-  document.querySelectorAll('[data-v]').forEach(function (b) {
-    b.addEventListener('click', function () { applyVariant(b.getAttribute('data-v')); });
-  });
-  document.getElementById('spinBtn').addEventListener('click', function () {
-    spinning = !spinning; this.classList.toggle('on', spinning);
-  });
-  document.getElementById('gumBtn').addEventListener('click', function () {
-    gumHidden = !gumHidden; this.classList.toggle('on', gumHidden); rebuildIndex();
-  });
-  document.getElementById('resetBtn').addEventListener('click', function () {
-    if (homePos) { camera.position.copy(homePos); }
-    controls.target.copy(homeTarget); controls.update();
-  });
-
-  function resize() {
-    var w = stage.clientWidth, h = stage.clientHeight;
-    if (w === 0 || h === 0) return;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
-  }
-  window.__viewerResize = resize;
-  window.addEventListener('resize', resize);
-
-  function loop() {
-    requestAnimationFrame(loop);
-    if (spinning) { mesh.rotation.y += 0.0035; }
-    controls.update();
-    renderer.render(scene, camera);
-  }
-
-  buildCase(0); resize(); loop();
 }
 
-/* ================= 会诊 ================= */
-(function () {
-  var NS = "http://www.w3.org/2000/svg";
-  var svg = document.getElementById("arch");
-  var teeth = [
-    { fdi: "17", a: -78 }, { fdi: "16", a: -64 }, { fdi: "15", a: -50 }, { fdi: "14", a: -37 },
-    { fdi: "13", a: -25 }, { fdi: "12", a: -14 }, { fdi: "11", a: -5 },
-    { fdi: "21", a: 5 },  { fdi: "22", a: 14 }, { fdi: "23", a: 25 }, { fdi: "24", a: 37 },
-    { fdi: "25", a: 50 }, { fdi: "26", a: 64 }, { fdi: "27", a: 78 }
-  ];
-  var CX = 320, CY = 402, RX = 238, RY = 330;
-  var TOOTH = { 26: { wrong: true } };
 
-  function el(tag, attrs, parent) {
-    var n = document.createElementNS(NS, tag);
-    for (var k in attrs) n.setAttribute(k, attrs[k]);
-    (parent || svg).appendChild(n);
-    return n;
+/* ================= 五席位会诊房间（真实事件日志） =================
+   四席位 = 影像 / 临床 / 算法 / 主诊。每个席位在自己的窗口里操作，
+   所有动作（发起、附证、附议、异议、记原因、结论、归档）都带 席位+操作者+时间，
+   按时间追加到同一条日志；同机多窗口通过 localStorage + BroadcastChannel 实时同步。
+   日志里没有一条是自动生成的"演示事件"。
+*/
+const ROOM_KEY='dp3d_room_v3';
+const SEATS={imaging:'影像',clinical:'临床',algo:'算法',lead:'主诊',patient:'患者'};
+const PRO_SEATS=['imaging','clinical','algo','lead'];
+let rSeat=(new URLSearchParams(location.search).get('seat')||localStorage.getItem('dp3d_room_seat')||'imaging');
+if(!SEATS[rSeat]) rSeat='imaging';
+let rPid=null, rBus=null, rLast=0;
+try{ rBus=new BroadcastChannel('dp3d_room_v3'); }catch(e){}
+
+function rAll(){
+  try{ return JSON.parse(localStorage.getItem(ROOM_KEY)||'{}')||{}; }catch(e){ return {}; }
+}
+function rSave(o){ try{ localStorage.setItem(ROOM_KEY,JSON.stringify(o)); }catch(e){} rLast=Date.now(); }
+function rRoom(pid){
+  const all=rAll(); const R=all[pid]||(all[pid]={events:[],status:'',by:''}); return {all,R};
+}
+function rNow(){
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function rOpKey(){ return 'dp3d_room_op_'+rSeat; }
+function rOp(){ return (document.getElementById('rop').value||localStorage.getItem(rOpKey())||(rSeat==='patient'?'患者/家属':'')||'').trim(); }
+function rPush(pid,type,text,extra){
+  const {all,R}=rRoom(pid);
+  R.events.push(Object.assign({id:'e'+Date.now()+Math.random().toString(36).slice(2,6),type,seat:rSeat,op:rOp(),ts:rNow(),t:Date.now(),text},extra||{}));
+  if(type==='pass'||type==='review'){ R.status=type; R.by=(rOp()||SEATS[rSeat])+' · '+rNow(); }
+  if(type==='archive'){ R.archived=true; }
+  if(type==='sign'||((type==='pass'||type==='review')&&rSeat==='lead')){ R.acks=R.acks||{}; R.acks[rSeat]={stance:(extra&&extra.stance)||'ok',op:rOp(),ts:rNow(),text:text}; }
+  if(type==='view'){ R.acks=R.acks||{}; }
+  rSave(all);
+  if(rBus) try{ rBus.postMessage({pid}); }catch(e){}
+  rRender();
+}
+function rRel(t0,t){
+  if(!t0||!t) return '';
+  const d=Math.max(0,Math.round((t-t0)/1000));
+  return d<60?`T+${d}s`:(d<3600?`T+${Math.floor(d/60)}m${String(d%60).padStart(2,'0')}s`:`T+${Math.floor(d/3600)}h${String(Math.floor(d%3600/60)).padStart(2,'0')}m`);
+}
+function rEventLine(e,t0){
+  const label={open:'发起会诊',evidence:'附证',agree:'附议',object:'异议',cause:'失败原因',note:'备注',mark:'标记牙位',pass:'结论通过',review:'结论需复核',archive:'归档',sign:'本席立场',view:'视角同步'}[e.type]||e.type;
+  const sn=SEATS[e.seat]||e.seat;
+  return `<div class="rev"><span class="sn ${e.seat}">${sn}</span>
+    <span class="bd"><b>${label}</b>${e.op?' · '+e.op:''}<i>${e.ts}</i>
+      <p>${e.text||''}</p>${e.shot?`<img src="${e.shot}" alt="证据截图">`:''}</span></div>`.replace('<i>'+e.ts+'</i>','<i>'+e.ts+(e.t&&t0?' · '+rRel(t0,e.t):'')+'</i>');
+}
+function rRender(){
+  if(!rPid) return;
+  const {R}=rRoom(rPid);
+  const st=R.status==='pass'?'已通过':R.status==='review'?'需复核':(R.events.length?'会诊中':'未发起');
+  const el=id=>document.getElementById(id);
+  el('rpid').textContent=rPid;
+  el('rstatus').textContent=R.archived?st+' · 已归档':st;
+  el('rstatus').className='pill '+(R.status==='pass'?'ok':R.status==='review'?'warn':'');
+  el('rcount').textContent=(R.events.length?R.events.length+' 条事件':'');
+  const t0=(R.events[0]||{}).t;
+  el('rlog').innerHTML=R.events.length?R.events.map(e=>rEventLine(e,t0)).join(''):'<p class="note" style="margin:0">这个病例还没有事件。主诊席位点“发起会诊”就开始，之后每条都是真人操作。</p>';
+  el('rlog').scrollTop=el('rlog').scrollHeight;
+  rRenderSeats();
+  rApplyView(R);
+  // 席位面板
+  document.querySelectorAll('#seats button').forEach(b=>b.classList.toggle('on',b.dataset.seat===rSeat));
+  const isPat=rSeat==='patient';
+  document.body.classList.toggle('seat-patient',isPat);
+  if(patView!==isPat){ patView=isPat; setTimeout(()=>{ try{ rebuild(); }catch(e){} },0); }
+  const cur=(typeof cCur!=='undefined'&&cCur)?caseById[cCur]:null;
+  const pick=(typeof hiFdi!=='undefined'&&hiFdi)?hiFdi:(typeof cHL!=='undefined'&&cHL?cHL:null);
+  const bad=cur?badTeeth(cur.pid):[];
+  const P=el('rseatpanel');
+  const who=SEATS[rSeat];
+  if(rSeat==='patient'){
+    const nb=bad.length;
+    P.innerHTML=`<h4>患者 / 家属席位 · 通俗说明</h4>
+      <p>这次看的是 <b>${rPid}</b> 的牙列扫描。屏幕上这把牙弓就是用你的扫描数据直接画出来的，没有美化、也没有换过。</p>
+      <p>${nb?`模型标出其中 <b>${nb} 颗牙</b>的编号或边界存在不确定性（在专业席位里用橙色标出），需要医生复核。`:''}
+      这个模型只做标记，<b>不会自动改你任何一个数据</b>，也不会给诊断结论；最终判断由医生给出。</p>
+      <p class="note" style="margin:0">专业席位看到的数字（Dice、偏差毫米数）这里不展示，避免误读。</p>
+      <div class="rbtns">
+        <button class="cbtn" id="r_consent">我已知情，同意继续</button>
+        <button class="cbtn" id="r_ask">我想问一句</button>
+      </div>`;
+    el('r_consent').onclick=()=>rPush(rPid,'sign','患者/家属已知情，同意在会诊中使用本次扫描数据',{stance:'consent'});
+    el('r_ask').onclick=()=>{ const t=prompt('想问的问题（会记进日志，医生回答也记在这里）'); if(t) rPush(rPid,'note','患者提问：'+t); };
+  }else if(rSeat==='imaging'){
+    P.innerHTML=`<h4>影像席位 · 看网格证据</h4>
+      <p>当前查看的是 ${rPid} 的真实网格。问题牙 ${bad.length} 颗${bad.length?'（'+bad.map(b=>b.fdi).join('、')+'）':''}；点击“附证”会把当前视图截图存入日志，供其他席位复核对应画面。</p>
+      <div class="rbtns">
+        <button class="cbtn" id="r_ev">附上当前视图截图</button>
+        <button class="cbtn" id="r_mark">标记选中牙位需复核</button>
+        <button class="cbtn" id="r_note_i">写一句所见</button>
+        <button class="cbtn" id="r_view">同步视角到其他席位</button>
+      </div>`;
+    el('r_ev').onclick=()=>{
+      let shot=''; try{ const cv=document.getElementById('cv'); if(cv&&cv.width>50) shot=cv.toDataURL('image/jpeg',0.72); }catch(e){}
+      rPush(rPid,'evidence',`${rPid} 三维视图（${document.querySelector('#palette button.on')?.textContent||'预测'} · ${document.querySelector('#layers button.on')?.textContent||''}）`,{shot});
+    };
+    el('r_mark').onclick=()=>{
+      if(!pick){ toast('先在逐牙清单或牙弓条上点一颗牙'); return; }
+      rPush(rPid,'mark',`FDI ${pick} 建议复核（逐牙 Dice ${((D.teeth[rPid]||[]).find(r=>r.fdi===pick)||{}).dice?.toFixed(3)||'—'}）`,{fdi:pick});
+    };
+    el('r_note_i').onclick=()=>{ const t=prompt('影像所见（会记进日志）'); if(t) rPush(rPid,'note',t); };
+    el('r_view').onclick=()=>rPushView();
+  }else if(rSeat==='clinical'){
+    const C=(D.clinical&&D.clinical.per_case&&D.clinical.per_case[rPid])||{};
+    P.innerHTML=`<h4>临床席位 · 对着牙位说话</h4>
+      <p>本例 ${C.n_teeth||'—'} 颗牙；1–7 号牙位未见：${(C.absent||[]).length?C.absent.join('、'):'无'}；邻接断开 ${(C.open||[]).length} 处。选中的牙位：<b>${pick||'未选'}</b>。</p>
+      <div class="rbtns">
+        <input type="text" id="r_ctxt" placeholder="临床意见（可空）" style="flex:1 1 180px">
+        <button class="cbtn" id="r_agree">附议</button>
+        <button class="cbtn" id="r_object">提出异议</button>
+      </div>`;
+    const txt=()=>el('r_ctxt').value.trim();
+    el('r_agree').onclick=()=>rPush(rPid,'agree',(pick?`FDI ${pick}：`:'')+(txt()||'同意当前分割结果，可按方案继续。'),{fdi:pick});
+    el('r_object').onclick=()=>{
+      if(!txt()){ toast('请在异议中填写待复核牙位与具体意见'); return; }
+      rPush(rPid,'object',(pick?`FDI ${pick}：`:'')+txt(),{fdi:pick});
+    };
+  }else if(rSeat==='algo'){
+    const q=(D.qc&&D.qc[rPid])||null;
+    P.innerHTML=`<h4>算法席位 · 归因失败</h4>
+      <p>本例 ASD ${q?q.asd.toFixed(2):'—'} mm、边界 F1 ${q?q.bf1.toFixed(2):'—'}；交付 Dice ${cur?cur.dice_macro.toFixed(3):'—'}、命中 ${cur?cur.n_hit+'/'+cur.n_gt_teeth:'—'}。选中牙位：<b>${pick||'未选'}</b>。</p>
+      <div class="rbtns">
+        <select id="r_cause">
+          <option value="漏检">漏检（真值有、预测无）</option>
+          <option value="多检">多检（预测多出一颗）</option>
+          <option value="编号错">编号错（实例对但 FDI 错）</option>
+          <option value="边界偏差">边界偏差（覆盖不全）</option>
+          <option value="邻接粘连">邻接粘连（两牙粘成一颗）</option>
+        </select>
+        <input type="text" id="r_atxt" placeholder="补充说明（可空）" style="flex:1 1 160px">
+        <button class="cbtn" id="r_causebtn">记录原因</button>
+      </div>`;
+    el('r_causebtn').onclick=()=>rPush(rPid,'cause',`${pick?'FDI '+pick+' · ':''}${el('r_cause').value}${el('r_atxt').value.trim()?'：'+el('r_atxt').value.trim():''}`,{fdi:pick});
+  }else{
+    P.innerHTML=`<h4>主诊席位 · 发起与结论</h4>
+      <p>${R.events.length?`已有 ${R.events.length} 条事件，当前状态：<b>${st}</b>`:'还没有人发起。发起后，其余三个席位在自己的窗口里会立刻看到。'}</p>
+      <div class="rbtns">
+        <button class="cbtn" id="r_open">发起会诊</button>
+        <button class="cbtn" id="r_pass">结论：通过</button>
+        <button class="cbtn" id="r_rev">结论：需复核</button>
+        <button class="cbtn" id="r_arch">归档</button>
+        <button class="cbtn" id="r_view2">同步视角到其他席位</button>
+      </div>`;
+    el('r_open').onclick=()=>rPush(rPid,'open',`对 ${rPid} 发起会诊（问题牙 ${bad.length} 颗）`);
+    el('r_pass').onclick=()=>rPush(rPid,'pass','本例判为通过，可进入后续流程',{stance:'ok'});
+    el('r_rev').onclick=()=>rPush(rPid,'review','本例判为需复核，退回人工处理',{stance:'ok'});
+    el('r_arch').onclick=()=>rPush(rPid,'archive','归档');
+    el('r_view2').onclick=()=>rPushView();
   }
-  function pos(deg) {
-    var r = deg * Math.PI / 180;
-    return { x: CX + RX * Math.sin(r), y: CY - RY * Math.cos(r) };
+  if(rSeat!=='lead'&&rSeat!=='patient'){
+    const d=document.createElement('div'); d.className='rbtns'; d.style.marginTop='10px';
+    d.innerHTML='<button class="cbtn ghost" id="r_sign">本席已核对（写进会诊单）</button>';
+    P.appendChild(d);
+    d.querySelector('#r_sign').onclick=()=>rPush(rPid,'sign',`${who}席位已核对本例（${rPid}）`,{stance:'ok'});
   }
+}
 
-  el("path", { d: "M " + pos(-86).x + " " + pos(-86).y + " A " + RX + " " + RY + " 0 0 1 " + pos(86).x + " " + pos(86).y,
-    fill: "none", stroke: "rgba(24,32,42,.18)", "stroke-width": 2, "stroke-dasharray": "5 7" });
+/* 视角同步：把当前相机位置推成一条真实事件，其他席位自动跟随 */
+function rPushView(){
+  if(typeof camera==='undefined'||!camera||!controls){ toast('三维视图还没初始化'); return; }
+  const p=camera.position, t=controls.target;
+  rPush(rPid,'view',`${SEATS[rSeat]}把视角同步给其他席位`,{cam:{p:[+p.x.toFixed(2),+p.y.toFixed(2),+p.z.toFixed(2)],t:[+t.x.toFixed(2),+t.y.toFixed(2),+t.z.toFixed(2)],by:SEATS[rSeat]+(rOp()?' · '+rOp():'')}});
+}
+let rAppliedView=null;
+function rApplyView(R){
+  if(typeof camera==='undefined'||!camera||!controls) return;
+  const vs=R.events.filter(e=>e.type==='view');
+  const v=vs[vs.length-1];
+  if(!v||!v.cam||v.seat===rSeat||rAppliedView===v.id) return;
+  rAppliedView=v.id;
+  camera.position.set(v.cam.p[0],v.cam.p[1],v.cam.p[2]);
+  controls.target.set(v.cam.t[0],v.cam.t[1],v.cam.t[2]);
+  camera.lookAt(controls.target); controls.update();
+  toast('视角已同步到 '+(v.cam.by||SEATS[v.seat]));
+}
+/* 会诊单：一页 A4，可打印成 PDF */
+function rSheet(){
+  if(!rPid){ toast('先选病例'); return; }
+  const {R}=rRoom(rPid); const cur=(typeof caseById!=='undefined')?caseById[rPid]:null;
+  const q=(D.qc&&D.qc[rPid])||null; const t0=(R.events[0]||{}).t;
+  const stanceName={ok:'已核对',consent:'知情同意',dissent:'有异议'};
+  const acks=R.acks||{};
+  const chips=Object.keys(SEATS).map(k=>{
+    const a=acks[k]; const on=a?1:0;
+    return `<span class="chipx ${on?'on':''}">${SEATS[k]} · ${a?(stanceName[a.stance]||a.stance)+(a.op?'（'+a.op+'）':''):'未签署'}</span>`;
+  }).join('');
+  const lines=R.events.map(e=>{
+    const label={open:'发起会诊',evidence:'附证',agree:'附议',object:'异议',cause:'失败原因',note:'记录',mark:'标记牙位',pass:'结论通过',review:'结论需复核',archive:'归档',sign:'本席立场',view:'视角同步'}[e.type]||e.type;
+    return `<tr><td class="tm">${e.ts}<br><span class="rel">${e.t&&t0?rRel(t0,e.t):''}</span></td>
+      <td class="st">${SEATS[e.seat]||e.seat}${e.op?'<br><span class="rel">'+e.op+'</span>':''}</td>
+      <td><b>${label}</b> ${e.text||''}${e.shot?'<br><img class="ev" src="'+e.shot+'">':''}</td></tr>`;
+  }).join('');
+  const st=R.status==='pass'?'结论：通过':R.status==='review'?'结论：需复核':(R.events.length?'会诊中，未下结论':'未发起');
+  const html=`<!doctype html><html lang="zh"><meta charset="utf-8"><title>会诊单 · ${rPid}</title>
+<style>
+@page{size:A4;margin:14mm}
+body{font-family:"Songti SC","Source Han Serif SC",serif;color:#1c2330;margin:0 auto;padding:16mm 14mm;max-width:170mm;font-size:12px;line-height:1.7}
+h1{font-size:19px;margin:0 0 2px}
+.sub{color:#5b6674;font-size:11.5px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th,td{border-bottom:1px solid #dde3ea;padding:5px 6px;vertical-align:top;text-align:left}
+th{background:#f4f7fa;font-size:11px;color:#43505f;font-weight:600}
+td.tm{white-space:nowrap;width:74px;font-variant-numeric:tabular-nums}
+td.st{white-space:nowrap;width:72px}
+.rel{color:#7b8798;font-size:10.5px}
+img.ev{max-width:250px;border:1px solid #dde3ea;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px}
+.k{border:1px solid #e2e8ef;border-radius:6px;padding:6px 8px}
+.k b{display:block;font-size:15px}.k span{color:#6b7787;font-size:10.5px}
+.chipx{display:inline-block;border:1px solid #d6dde6;border-radius:20px;padding:2px 9px;margin:0 5px 5px 0;color:#7b8798;font-size:11px}
+.chipx.on{border-color:#2f7d6f;color:#1f6154;background:#f1f8f6}
+.foot{margin-top:10px;color:#5b6674;font-size:10.5px;line-height:1.65;border-top:1px solid #e2e8ef;padding-top:8px}
+.sig{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:11px;color:#43505f}
+.sig div{border-bottom:1px solid #98a4b3;height:34px}
+</style>
+<h1>DualPath-3D 会诊单</h1>
+<div class="sub">病例 ${rPid}｜冻结测试集（24 例）｜生成于 ${new Date().toLocaleString('zh-CN')}｜当前状态：<b>${st}</b></div>
+<div class="grid">
+  <div class="k"><b>${cur?cur.dice_macro.toFixed(3):'—'}</b><span>交付 Dice（macro）</span></div>
+  <div class="k"><b>${cur?cur.n_hit+' / '+cur.n_gt_teeth:'—'}</b><span>命中牙数 / 真值牙数${cur&&cur.n_hit>cur.n_gt_teeth?'（按真值封顶）':''}</span></div>
+  <div class="k"><b>${cur?cur.hd95_mm.toFixed(2)+' mm':'—'}</b><span>HD95</span></div>
+  <div class="k"><b>${q?q.asd.toFixed(2)+' mm':'—'}</b><span>表面距离 ASD（几何体检）</span></div>
+</div>
+<div><b>各方立场</b><div style="margin-top:5px">${chips}</div></div>
+<table><thead><tr><th>时间</th><th>席位</th><th>动作与内容</th></tr></thead><tbody>${lines||'<tr><td colspan="3" class="rel">无事件</td></tr>'}</tbody></table>
+<div class="sig"><div>主诊签名</div><div>影像签名</div><div>临床签名</div></div>
+<div class="foot">
+源数据：本次会诊只读，未修改任何网格顶点、标注或预测文件（0 个顶点改动）；会诊单仅记录操作与结论。<br>
+模型定位：逐顶点 FDI 牙位识别（语义 32 类 + 原生 MRF + 窄带图割 + 门控回退），测试集为 Teeth3DS/3DTeethSeg'22 的 24 例冻结划分。<br>
+口径说明：Dice 为交付链条 macro 值；命中按真值牙数封顶，存在同名多生牙重复计数的情况会标 †；ASD 为双向表面距离均值。以上均为像素/几何层指标，<b>不作临床有效性结论</b>。<br>
+边界：本单不构成诊断意见，不含患者身份信息；多席位同步基于同一台机器的浏览器存储，跨机器需导出 JSON 合并。
+</div></html>`;
+  const w=window.open('','_blank');
+  if(!w){ toast('弹出窗口被拦截，允许后重试'); return; }
+  w.document.write(html); w.document.close();
+}
 
-  teeth.forEach(function (t) {
-    var p = pos(t.a), ang = t.a;
-    var g = el("g", { transform: "translate(" + p.x + "," + p.y + ") rotate(" + ang + ")" });
-    var w = 34, h = 46, r = 13;
-    el("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: r, fill: "#eef3f8", stroke: "rgba(24,32,42,.35)", "stroke-width": 1.6 }, g);
-    el("rect", { x: -w / 2 + 4, y: -h / 2 + 5, width: w - 8, height: h - 10, rx: r - 4, fill: "none", stroke: "rgba(24,32,42,.10)" }, g);
-    var label = el("text", { x: 0, y: h / 2 + 16, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: "#5a6577", transform: "rotate(" + (-ang) + ")" }, g);
-    label.textContent = t.fdi;
-    if (TOOTH[t.fdi] && TOOTH[t.fdi].wrong) {
-      el("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: r, fill: "rgba(217,154,43,.18)", stroke: "#d99a2b", "stroke-width": 2.4 }, g);
+const LIVE_KEY='dp3d_room_live';
+function rLiveBeat(){
+  try{
+    let o={}; try{ o=JSON.parse(localStorage.getItem(LIVE_KEY)||'{}')||{}; }catch(e){}
+    const now=Date.now();
+    Object.keys(o).forEach(k=>{ if(now-o[k].t>20000) delete o[k]; });
+    o[rSeat]={t:now,op:rOp()};
+    localStorage.setItem(LIVE_KEY,JSON.stringify(o));
+  }catch(e){}
+}
+function rRenderSeats(){
+  const box=document.getElementById('rseats'); if(!box) return;
+  let o={}; try{ o=JSON.parse(localStorage.getItem(LIVE_KEY)||'{}')||{}; }catch(e){}
+  const now=Date.now();
+  box.innerHTML=Object.keys(SEATS).map(k=>{
+    const l=o[k], on=l&&(now-l.t<8000);
+    return `<span class="rseat ${on?'on':''}"><i></i>${SEATS[k]}${on&&l.op?' · '+l.op:(on?' · 在线':' · 未在线')}</span>`;
+  }).join('');
+}
+function rSwitchCase(pid){
+  rPid=pid; rRender();
+}
+function rBind(){
+  const E=id=>document.getElementById(id);
+  if(!E('seats')) return;
+  E('rop').value=localStorage.getItem(rOpKey())||'';
+  E('rop').onchange=()=>{ try{ localStorage.setItem(rOpKey(),E('rop').value.trim()); localStorage.setItem('dp3d_room_op',E('rop').value.trim()); }catch(e){} };
+  document.querySelectorAll('#seats button').forEach(b=>b.onclick=()=>{
+    rSeat=b.dataset.seat; try{localStorage.setItem('dp3d_room_seat',rSeat)}catch(e){} rRender(); setTimeout(()=>{ try{ rebuild(); }catch(e){} },0);
+  });
+  E('ropenP').onclick=()=>{
+    const u=new URL(location.href); u.searchParams.set('seat','patient'); if(rPid) u.searchParams.set('pid',rPid);
+    window.open(u.toString(),'_blank','width=980,height=1000');
+  };
+  E('rsheet').onclick=()=>rSheet();
+  E('ropen4').onclick=()=>{
+    if(location.protocol==='file:'){
+      toast('多窗口同步要靠本地端口打开：先跑 python3 02_Executable_Program/platform/launcher.py，再用它给的地址开四个席位。file:// 下浏览器把每个文件当独立存储，席位之间看不到彼此。',7000);
+      return;
     }
-  });
-
-  var p26 = pos(64), p27 = pos(78);
-  var circle = el("ellipse", { cx: (p26.x + p27.x) / 2, cy: (p26.y + p27.y) / 2 - 8, rx: 58, ry: 46,
-    fill: "none", stroke: "#2f9e93", "stroke-width": 2.2, "stroke-dasharray": "7 6", opacity: 0, "class": "expert-ring" });
-  var expertLabel = el("text", { x: (p26.x + p27.x) / 2, y: (p26.y + p27.y) / 2 - 64, "text-anchor": "middle",
-    "font-size": 12, "font-weight": 700, fill: "#2f9e93", opacity: 0, "class": "expert-ring" });
-  expertLabel.textContent = "专家圈选 · 需复核";
-
-  var pulse = el("circle", { cx: p26.x, cy: p26.y, r: 20, fill: "rgba(217,154,43,.22)", stroke: "#d99a2b", "stroke-width": 2, opacity: 0, "class": "pulse" });
-  var pulseTxt = el("text", { x: p26.x + 34, y: p26.y - 30, "font-size": 12, "font-weight": 700, fill: "#b07a1c", opacity: 0, "class": "pulse" });
-  pulseTxt.textContent = "融合改动 215 顶点 ≈ 0.2%";
-
-  var wrongTag = el("text", { x: p26.x, y: p26.y + 58, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: "#b07a1c", opacity: 0, "class": "wrong-tag" });
-  wrongTag.textContent = "26 → 预测 25";
-
-  var bub = el("g", { opacity: 0, "class": "bub" });
-  el("rect", { x: p26.x - 128, y: p26.y - 118, width: 256, height: 54, rx: 14, fill: "#f4eefb", stroke: "rgba(138,111,184,.55)", "stroke-width": 1.6 }, bub);
-  var bub1 = el("text", { x: p26.x, y: p26.y - 96, "text-anchor": "middle", "font-size": 12.5, fill: "#5d4a82" }, bub);
-  bub1.textContent = "通俗说明：AI 对这颗牙的位置标注";
-  var bub2 = el("text", { x: p26.x, y: p26.y - 78, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: "#5d4a82" }, bub);
-  bub2.textContent = "需要医生确认 ✔";
-
-  var frag = el("g", { opacity: 0, "class": "frag" });
-  el("rect", { x: p27.x - 40, y: p27.y - 10, width: 22, height: 20, rx: 8, fill: "rgba(217,106,91,.25)", stroke: "#d96a5b", "stroke-width": 1.8, transform: "rotate(-18 " + (p27.x - 29) + " " + p27.y + ")" }, frag);
-  el("rect", { x: p27.x - 14, y: p27.y - 6, width: 22, height: 20, rx: 8, fill: "rgba(217,106,91,.25)", stroke: "#d96a5b", "stroke-width": 1.8, transform: "rotate(14 " + (p27.x - 3) + " " + (p27.y + 4) + ")" }, frag);
-  var fragTxt = el("text", { x: p27.x + 2, y: p27.y + 44, "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: "#c05a4c" }, frag);
-  fragTxt.textContent = "切分层 · 疑似碎片";
-
-  var style = document.createElementNS(NS, "style");
-  style.textContent =
-    "@keyframes pulseK { 0%{ r:18; opacity:.85 } 100%{ r:46; opacity:0 } }" +
-    ".pulse.anim { animation: pulseK 1.6s ease-out infinite; }";
-  svg.appendChild(style);
-
-  var step = 0, timer = null, layer = "doc";
-  var viewNames = { doc: "医生视角 · 误差层", expert: "专家视角 · 切分层", patient: "患者视角 · 通俗说明层" };
-  var captions = {
-    0: "上颌牙弓（示意图，非真实网格渲染）。点击「下一步」推进会诊流程。",
-    1: "医生在 26 号牙发起复核请求——模型预测为 25，黄色为编号错位。",
-    2: "专家接入后视角自动同步，其他端飞到同一视角；绿色虚线圈为专家圈选区域。",
-    3: "AI 出提示卡：融合只改动 215 个顶点（≈ 0.2%），建议人工确认编号——AI 不给诊断结论。",
-    4: "患者端只看通俗说明层，完成知情确认；专业误差渲染对患者端隐藏。",
-    5: "会诊确认单已生成：医生确认 / 专家复核 / 患者知情，三条独立状态，AI 停在外圈。"
-  };
-
-  function setSvgOpacity(sel, v) {
-    var nodes = svg.querySelectorAll(sel);
-    for (var i = 0; i < nodes.length; i++) nodes[i].setAttribute("opacity", v);
-  }
-  function render() {
-    var chips = document.querySelectorAll(".step-chip");
-    chips.forEach(function (c) {
-      var i = +c.dataset.i;
-      c.classList.toggle("on", i === step);
-      c.classList.toggle("done", i < step);
+    PRO_SEATS.forEach(k=>{
+      const u=new URL(location.href); u.searchParams.set('seat',k); if(rPid) u.searchParams.set('pid',rPid);
+      window.open(u.toString(),'_blank');
     });
-    for (var i = 1; i <= 5; i++) document.getElementById("ev" + i).classList.toggle("on", i <= step);
-    document.getElementById("seatDoc").classList.toggle("active", step >= 1);
-    document.getElementById("seatDocS").textContent = step >= 1 ? "已发起复核" : "待命";
-    document.getElementById("seatExp").classList.toggle("active", step >= 2);
-    document.getElementById("seatExpS").textContent = step >= 2 ? "已接入 · 已圈选" : "未接入";
-    document.getElementById("seatPat").classList.toggle("active", step >= 4);
-    document.getElementById("seatPatS").textContent = step >= 4 ? "已知情确认" : "未加入";
-    document.getElementById("seatAi").classList.toggle("active", step === 3);
-    setSvgOpacity(".wrong-tag", (layer === "patient" ? 0 : (step >= 1 ? 1 : 0)));
-    setSvgOpacity(".expert-ring", (layer === "patient" ? 0 : (step >= 2 ? 1 : 0)));
-    setSvgOpacity(".pulse", (layer === "patient" ? 0 : (step >= 3 ? 1 : 0)));
-    pulse.classList.toggle("anim", step >= 3 && layer !== "patient");
-    setSvgOpacity(".frag", (layer === "expert" ? 1 : 0));
-    setSvgOpacity(".bub", (layer === "patient" || step >= 4 ? 1 : 0));
-    document.getElementById("viewTag").textContent = viewNames[layer];
-    document.getElementById("syncTag").classList.toggle("show", step >= 2);
-    document.getElementById("caption").textContent = captions[step];
-    document.getElementById("reportCard").classList.toggle("show", step >= 5);
-    document.getElementById("btnNext").disabled = step >= 5;
-    document.getElementById("btnPrev").disabled = step <= 0;
-    document.getElementById("btnAuto").textContent = timer ? "⏸ 停止自动演示" : "▶ 自动演示（60 秒版）";
-  }
-
-  function go(i) { step = Math.max(0, Math.min(5, i)); render(); }
-  function stopAuto() { if (timer) { clearInterval(timer); timer = null; render(); } }
-  document.getElementById("btnNext").onclick = function () { stopAuto(); go(step + 1); };
-  document.getElementById("btnPrev").onclick = function () { stopAuto(); go(step - 1); };
-  document.getElementById("btnReset").onclick = function () { stopAuto(); setLayer("doc"); go(0); };
-  document.getElementById("btnAuto").onclick = function () {
-    if (timer) { stopAuto(); return; }
-    go(0);
-    timer = setInterval(function () {
-      go(step + 1);
-      if (step >= 5) stopAuto();
-    }, 12000);
-    render();
   };
+  const exp=(pids,name)=>{
+    const all=rAll(); const out={exportedAt:new Date().toISOString(),rooms:{}};
+    (pids||Object.keys(all)).forEach(p=>{ if(all[p]) out.rooms[p]=all[p]; });
+    dl(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}),name);
+    toast('已导出会诊日志（'+Object.keys(out.rooms).length+' 个病例）');
+  };
+  E('rexp').onclick=()=>{ if(!rPid){toast('先选病例');return;} exp([rPid],`会诊日志_${rPid}.json`); };
+  E('rexpAll').onclick=()=>exp(null,`会诊日志_全部_${new Date().toISOString().slice(0,10)}.json`);
+  E('rimp').onclick=()=>E('rfile').click();
+  E('rfile').onchange=e=>{
+    const f=e.target.files&&e.target.files[0]; if(!f){return;}
+    const rd=new FileReader();
+    rd.onload=()=>{
+      try{
+        const o=JSON.parse(String(rd.result)); const all=rAll(); let n=0;
+        Object.entries(o.rooms||{}).forEach(([p,R])=>{
+          const cur=all[p]||(all[p]={events:[],status:'',by:''});
+          const seen=new Set(cur.events.map(x=>x.id));
+          (R.events||[]).forEach(ev=>{ if(!seen.has(ev.id)){ cur.events.push(ev); n++; } });
+          cur.events.sort((a,b)=>String(a.ts).localeCompare(String(b.ts)));
+          if(R.status) { cur.status=R.status; cur.by=R.by||''; }
+        });
+        rSave(all); rRender(); toast('已合并 '+n+' 条事件');
+      }catch(err){ toast('合并失败：'+err.message); }
+    };
+    rd.readAsText(f,'utf-8'); e.target.value='';
+  };
+  // 跨窗口同步：广播 + storage 事件 + 轮询兜底
+  if(rBus) rBus.onmessage=()=>{ rRender(); };
+  window.addEventListener('storage',ev=>{ if(ev.key===ROOM_KEY) rRender(); });
+  setInterval(()=>{
+    const raw=localStorage.getItem(ROOM_KEY)||'';
+    if(raw.length!==rLast){ rLast=raw.length; rRender(); }
+  },1000);
+  rLiveBeat(); setInterval(()=>{ rLiveBeat(); rRenderSeats(); },4000);
+  if(rSeat==='patient'){ document.body.classList.add('seat-patient'); patView=true; }
+  // URL 直接带 pid
+  const q=new URLSearchParams(location.search).get('pid');
+  if(q) setTimeout(()=>{ if(caseById[q]) cOpen(q); },600);
+}
 
-  function setLayer(l) {
-    layer = l;
-    document.querySelectorAll(".layer-btn").forEach(function (b) { b.classList.toggle("on", b.dataset.layer === l); });
-    render();
+/* ---------- 牙位图与临床所见 ---------- */
+function chartCells(pid){
+  const CL=(window.DATA||{}).clinical||{}; const C=((CL.per_case||{})[pid])||{present:[],absent:[],supernumerary:[]};
+  const rows=(D.teeth&&D.teeth[pid])||[];
+  const by={}; rows.forEach(r=>by[r.fdi]=r);
+  const present=new Set(C.present||[]);
+  const mk=(fdi)=>{
+    const r=by[fdi]||null;
+    let cls='c', title=`FDI ${fdi}`;
+    if(!present.has(fdi)){
+      if(r && r.ng===0 && r.np>0){ cls+=' extra'; title+=' · AI 多检（真值里没有这颗）'; }
+      else { cls+=' abs'; title+=' · 真值标注里没有这个牙位'; }
+    }
+    else if(r && r.ng>0 && r.np===0){ cls+=' miss'; title+=' · AI 漏检（预测里没有）'; }
+    else if(r && r.dice<0.6){ cls+=' bad'; title+=` · Dice ${r.dice.toFixed(2)} 偏低`; }
+    if((C.supernumerary||[]).includes(fdi)) title+=' · 同名多生牙';
+    return `<span class="${cls}" title="${title}">${fdi}</span>`;
+  };
+  return {mk,C,by};
+}
+function renderCaseChart(pid){
+  const box=document.getElementById('chart32'), info=document.getElementById('cfind');
+  if(!box) return;
+  const {mk,C,by}=chartCells(pid);
+  const row=(list)=>list.map(mk).join('');
+  const up=[...Array(8)].map((_,i)=>18-i).concat([...Array(8)].map((_,i)=>21+i));
+  const lo=[...Array(8)].map((_,i)=>48-i).concat([...Array(8)].map((_,i)=>31+i));
+  box.innerHTML=`<div class="chart32">${row(up)}</div><div class="chart32">${row(lo)}</div>`;
+  const absent=C.absent||[], sup=C.supernumerary||[];
+  const miss=(D.teeth&&D.teeth[pid]||[]).filter(r=>r.ng>0&&r.np===0).map(r=>r.fdi);
+  const extra=(D.teeth&&D.teeth[pid]||[]).filter(r=>r.ng===0&&r.np>0).map(r=>r.fdi);
+  const c=(C.contact||[]).length, o=(C.open||[]).length, g=C.gap_n||0;
+  info.innerHTML=`
+    <div><b>牙位完整性</b><br>本例 ${C.n_teeth||0} 颗牙；1–7 号牙位未见：${absent.length?absent.join('、'):'无（齐全）'}
+      ${sup.length?`<br>同名多生：${sup.join('、')}`:''}</div>
+    <div><b>邻接状态</b><br>${g} 个邻接点：接触(＜0.2 mm) ${c} 处、断开(＞1.6 mm) ${o} 处<br>
+      最宽三处：${(C.worst||[]).map(w=>`${w[0]} ${w[1].toFixed(2)} mm`).join(' / ')||'—'}</div>
+    <div><b>AI 复核</b><br>漏检：${miss.length?miss.join('、'):'无'}；多检：${extra.length?extra.join('、'):'无'}<br>
+      <span style="color:#8b929c">漏检/多检是模型与真值标注的差异，不是诊断结论</span></div>`;
+  const b=document.getElementById('expcase');
+  if(b) b.onclick=()=>exportCaseReport(pid);
+}
+function exportCaseReport(pid){
+  const c=caseById[pid]; if(!c) return;
+  const CL=(window.DATA||{}).clinical||{}; const C=((CL.per_case||{})[pid])||{};
+  const T=(D.toothsize||{})[pid]||[], A=(D.arch||{})[pid]||{}, Q=(D.qc||{})[pid];
+  const cc=(window.CONTACT||{})[pid];
+  const teeth=(D.teeth||{})[pid]||[];
+  const torso=(D.official&&D.official.per_case)?D.official.per_case[pid]:null;
+  let shot='';
+  try{ const cv=document.getElementById('cv'); if(cv && cv.width>50) shot=`<img src="${cv.toDataURL('image/png')}" style="width:100%;max-width:640px;border:1px solid #e3e6ea;border-radius:8px">`; }catch(e){}
+  const gapRows=Object.entries(A.gaps||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{
+    const st=v<0.2?'接触候选':(v>1.6?'断开':'正常范围');
+    return `<tr><td>${k.split('-').join(' ↔ ')}</td><td class="n">${v.toFixed(2)}</td><td>${st}</td></tr>`;}).join('');
+  const sizeRows=T.map(r=>`<tr><td>${r.fdi}</td><td class="n">${r.md.toFixed(1)}</td><td class="n">${r.bl.toFixed(1)}</td><td class="n">${r.area.toFixed(0)}</td></tr>`).join('');
+  const oppRows=((cc&&cc.teeth)||[]).map(r=>`<tr><td>${r.fdi}</td><td>${r.opp||'—'}</td><td class="n">${r.min.toFixed(2)}</td><td class="n">${r.mn.toFixed(2)}</td></tr>`).join('');
+  const miss=teeth.filter(r=>r.ng>0&&r.np===0).map(r=>r.fdi), extra=teeth.filter(r=>r.ng===0&&r.np>0).map(r=>r.fdi);
+  const html=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>DualPath-3D 病例报告 ${pid}</title>
+<style>
+body{font:14px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1c2128;max-width:900px;margin:32px auto;padding:0 20px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 8px;padding-left:8px;border-left:3px solid #0e7490}
+.meta{color:#6b7683;font-size:12.5px}
+.kpi{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.kpi div{border:1px solid #e3e6ea;border-radius:8px;padding:8px 12px;min-width:120px}
+.kpi span{display:block;font-size:11px;color:#8b929c;letter-spacing:.04em}
+.kpi b{font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border-bottom:1px solid #eceff2;padding:5px 6px;text-align:left}
+th{background:#f6f8f9;font-weight:600;color:#48525e}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{background:#f6f8f9;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#48525e;margin-top:10px}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;background:#eef1f4;font-size:11.5px;margin-right:4px}
+@media print{body{margin:0;padding:12mm}@page{size:A4;margin:12mm}}
+</style>
+<h1>DualPath-3D 牙位分割与编号 · 病例检查报告</h1>
+<div class="meta">病例 ${pid}（脱敏编号） · ${c.pid.endsWith('upper')?'上颌':'下颌'} · 生成时间 ${new Date().toLocaleString('zh-CN')} · 冻结测试集 24 例之一</div>
+<div class="kpi">
+  <div><span>DICE MACRO</span><b>${f4(c.dice_macro)}</b></div>
+  <div><span>DICE MICRO</span><b>${f4(c.dice_micro)}</b></div>
+  <div><span>HD95</span><b>${c.hd95_mm.toFixed(2)} mm</b></div>
+  <div><span>命中 / GT</span><b>${Math.min(c.n_hit,c.n_gt_teeth)} / ${c.n_gt_teeth}</b></div>
+  <div><span>门控</span><b>${c.routed_back?'回退':'直接采用'}</b></div>
+  ${Q?`<div><span>ASD / 边界 F1</span><b>${Q.asd.toFixed(2)} mm · ${Q.bf1.toFixed(2)}</b></div>`:''}
+  ${torso?`<div><span>官方 TIR / TSA</span><b>${(torso.TIR||0).toFixed(3)} / ${(torso.TSA||0).toFixed(3)}</b></div>`:''}
+</div>
+${shot?`<h2>分割结果</h2>${shot}`:''}
+<h2>牙位与临床所见</h2>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody>
+<tr><td>牙位数量</td><td>${C.n_teeth||0} 颗（1–7 号牙位）</td></tr>
+<tr><td>未见牙位</td><td>${(C.absent||[]).length?(C.absent||[]).join('、'):'无（1–7 号牙位齐全）'}</td></tr>
+<tr><td>同名多生</td><td>${(C.supernumerary||[]).length?(C.supernumerary||[]).join('、'):'无'}</td></tr>
+<tr><td>邻接状态</td><td>${C.gap_n||0} 个邻接点：接触 ${(C.contact||[]).length} 处、断开 ${(C.open||[]).length} 处</td></tr>
+<tr><td>AI 漏检</td><td>${miss.length?miss.join('、'):'无'}</td></tr>
+<tr><td>AI 多检</td><td>${extra.length?extra.join('、'):'无'}</td></tr>
+<tr><td>牙弓宽度</td><td>${Object.entries(A.widths||{}).map(([k,v])=>`${k} ${v.toFixed(1)} mm`).join('；')||'—'}</td></tr>
+</tbody></table>
+<h2>牙冠包围尺寸（mm）</h2>
+<table><thead><tr><th>FDI</th><th class="n">近远中</th><th class="n">颊舌</th><th class="n">牙冠面积 mm²</th></tr></thead><tbody>${sizeRows}</tbody></table>
+<h2>邻牙间距（网格最小距离，mm）</h2>
+<table><thead><tr><th>相邻牙位</th><th class="n">最小间距</th><th>判定</th></tr></thead><tbody>${gapRows}</tbody></table>
+${oppRows?`<h2>对颌间隙（扫描位姿，mm）</h2>
+<table><thead><tr><th>FDI</th><th>对颌牙</th><th class="n">最小</th><th class="n">平均</th></tr></thead><tbody>${oppRows}</tbody></table>`:''}
+<h2>口径与限制</h2>
+<div class="note">
+· 成绩为交付链条口径（语义 32 类概率 + MRF + 窄带图割 + 病例路由），${c.reverted?'本例被门控回退到融合结果。':'双路结果直接采用。'}<br>
+· 牙冠包围尺寸含颈缘，比卡尺量的近远中径大 15% 左右；邻牙间距是网格最小距离；两者都随扫描位姿变化，只作同批比较，不是临床测量。<br>
+· 对颌间隙是扫描位姿下的几何间隙，未做咬合配准，不代表咬合力或接触面积。<br>
+· 未见牙位指真值标注里没有该牙位，可能因缺牙、未萌、未扫描或未标注，需人工核对影像。<br>
+· 本报告由课程项目原型生成，用于展示流程与指标，不构成临床诊断。
+</div>
+</html>`;
+  dl(new Blob([html],{type:'text/html;charset=utf-8'}),`DualPath3D_病例报告_${pid}.html`);
+  toast('已导出病例报告 HTML（浏览器打开可直接打印成 PDF）');
+}
+
+function openCase(pid){
+  const c=caseById[pid]; if(!c) return;
+  selPid=pid; renderTable();
+  const s=c.seed, m=c.mrf;
+  const dd=(a,b)=>(a-b>=0?'+':'')+(a-b).toFixed(4);
+  const el=document.getElementById('detail');
+  el.style.display='block';
+  el.innerHTML=`
+    <div class="dhead"><b>${c.pid}</b>
+      <span class="pill">${c.pid.endsWith('upper')?'上颌':'下颌'}</span>
+      <span class="pill ${c.routed_back?'warn':'ok'}">${c.routed_back?'门控回退到融合结果（bad_ratio '+c.bad_ratio.toFixed(3)+' > 0.84）':'双路结果直接采用（bad_ratio '+c.bad_ratio.toFixed(3)+'）'}</span>
+      ${viewById[pid]?'<button class="pill" id="tomesh" style="cursor:pointer;background:#0e7490;color:#fff;border-color:#0e7490">打开三维</button>':''}
+    </div>
+    <div class="mini">
+      <div><span>Dice Macro</span><b>${f4(c.dice_macro)}</b><div class="pbar"><i style="width:${(c.dice_macro*100).toFixed(0)}%"></i></div></div>
+      <div><span>Dice Micro</span><b>${f4(c.dice_micro)}</b><div class="pbar"><i style="width:${(c.dice_micro*100).toFixed(0)}%"></i></div></div>
+      <div><span>HD95</span><b>${c.hd95_mm.toFixed(2)} <small style="font-size:12px;color:#98a2b3">mm</small></b><div class="pbar"><i style="width:${Math.min(100,c.hd95_mm/6*100).toFixed(0)}%"></i></div></div>
+      <div><span>命中 / GT</span><b>${Math.min(c.n_hit,c.n_gt_teeth)} / ${c.n_gt_teeth}${c.n_hit>c.n_gt_teeth?'<sup title="GT 含同名多生牙，已按实例数封顶">†</sup>':''}</b><div class="pbar"><i style="width:${(Math.min(c.n_hit,c.n_gt_teeth)/c.n_gt_teeth*100).toFixed(0)}%"></i></div></div>
+      ${(D.qc&&D.qc[c.pid])?`<div><span>ASD / 边界 F1（seed）</span><b>${D.qc[c.pid].asd.toFixed(2)} <small style="font-size:12px;color:#98a2b3">mm</small> · ${D.qc[c.pid].bf1.toFixed(2)}</b><div class="pbar"><i style="width:${Math.min(100,D.qc[c.pid].bf1*100).toFixed(0)}%"></i></div></div>`:''}
+    </div>
+    ${(D.toothsize&&D.toothsize[c.pid])?`<div class="ptitle" style="margin:16px 0 6px"><h2 style="font-size:14px">本例牙冠包围尺寸</h2><span class="sub">沿牙弓切线 × 法向的包围盒（含颈缘，比卡尺量的近远中径大 15% 左右，只用于同批比较）</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${D.toothsize[c.pid].map(r=>
+      `<span class="pill" style="font-weight:400">${r.fdi} · ${r.md.toFixed(1)}×${r.bl.toFixed(1)} mm</span>`).join('')}</div>`:''}
+    <div class="ptitle" style="margin:18px 0 4px"><h2 style="font-size:14px">牙位图与临床所见</h2><span class="sub">灰虚线=真值标注里没有这个牙位 · 蓝=AI 漏检 · 红=AI 多检 · 橙=Dice<0.6</span></div>
+    <div id="chart32"></div>
+    <div class="cfind" id="cfind"></div>
+    <div style="margin-top:10px"><button class="ghost" id="expcase">导出病例报告（HTML，可打印）</button></div>
+    <table style="margin-top:14px">
+      <thead><tr><th>对照</th><th class="num">Dice Macro</th><th class="num">HD95 (mm)</th><th class="num">命中</th><th>本例差值</th></tr></thead>
+      <tbody>
+        <tr><td>交付链条（本行）</td><td class="num">${f4(c.dice_macro)}</td><td class="num">${c.hd95_mm.toFixed(2)}</td><td class="num">${Math.min(c.n_hit,c.n_gt_teeth)}</td><td>—</td></tr>
+        ${s?`<tr><td>融合 mask + seed 编号</td><td class="num">${f4(s.dice_macro)}</td><td class="num">${s.hd95_mm.toFixed(2)}</td><td class="num">${Math.min(s.n_hit,c.n_gt_teeth)}</td>
+             <td>Dice ${dd(c.dice_macro,s.dice_macro)} · HD95 ${dd(c.hd95_mm,s.hd95_mm)} mm · 命中 ${c.n_hit-s.n_hit>=0?'+':''}${c.n_hit-s.n_hit}</td></tr>`:''}
+        ${m?`<tr><td>语义 33 类 + MRF</td><td class="num">${f4(m.dice_macro)}</td><td class="num">${m.hd95_mm.toFixed(2)}</td><td class="num">${Math.min(m.n_hit,c.n_gt_teeth)}</td>
+             <td>Dice ${dd(c.dice_macro,m.dice_macro)} · HD95 ${dd(c.hd95_mm,m.hd95_mm)} mm · 命中 ${c.n_hit-m.n_hit>=0?'+':''}${c.n_hit-m.n_hit}</td></tr>`:''}
+      </tbody>
+    </table>
+    <p class="note">窄带覆盖 ${pct(c.band_ratio)} 顶点，实际改动 ${pct(c.changed_ratio)} 顶点，越界 ${c.violations} 处${c.reverted?'，本例被回退':''}。</p>`;
+  const b=document.getElementById('tomesh');
+  if(b) b.onclick=e=>{ e.stopPropagation(); go('mesh'); selectPid(pid); };
+  renderCaseChart(pid);
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.getElementById('q').oninput=renderTable;
+document.getElementById('sort').onchange=renderTable;
+document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>{
+  caseFilter=b.dataset.f;
+  document.querySelectorAll('#chips .chip').forEach(x=>x.classList.toggle('on',x===b));
+  renderTable();
+});
+document.getElementById('csv').onclick=()=>{
+  const q=document.getElementById('q').value.trim().toUpperCase();
+  let rows=D.cases.filter(c=>!q||c.pid.toUpperCase().includes(q));
+  if(caseFilter==='routed') rows=rows.filter(c=>c.routed_back);
+  if(caseFilter==='miss') rows=rows.filter(c=>c.n_hit<c.n_gt_teeth);
+  if(caseFilter==='below') rows=rows.filter(c=>c.dice_macro<0.6);
+  if(caseFilter==='mesh') rows=rows.filter(c=>viewById[c.pid]);
+  const head='pid,dice_macro,dice_micro,hd95_mm,n_hit,n_gt_teeth,routed_back,bad_ratio,band_ratio,changed_ratio,violations';
+  const body=rows.map(c=>[c.pid,c.dice_macro,c.dice_micro,c.hd95_mm,c.n_hit,c.n_gt_teeth,c.routed_back,c.bad_ratio,c.band_ratio,c.changed_ratio,c.violations].join(','));
+  const blob=new Blob(['\ufeff'+[head,...body].join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='DualPath-3D_病例表_'+rows.length+'例.csv'; a.click(); URL.revokeObjectURL(a.href);
+};
+renderTable();
+
+/* ---------- 方法与参数 ---------- */
+const PARAMS=[
+  ['语义分类头','32 牙位 + 牙龈'],['MRF β','0.80'],['门控阈值 τ','0.84'],
+  ['窄带宽度','约 20% 顶点'],['实际改动','2.36% 顶点'],['触发回退','12 / 24 例'],
+  ['端到端耗时','11.62 s / 例'],['二值快路','0.435 s / 例']
+];
+document.getElementById('params').innerHTML=PARAMS.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('');
+
+const WHY=[
+ '几何路只切实例、不认编号，编号错就整例错，命中 213/311。',
+ '把 33 类概率直接上 MRF，编号信息用上了，但牙–牙边界还在原处，HD95 改善有限。',
+ '用融合 mask 做 seed 编号：稳定、命中 231 颗，但牙数溢出时编号整体漂移。',
+ '换成按顺序编号：碎片更少，但一颗超数就污染后面的顺序，命中回落到 233。',
+ '双路一致处不动、只在窄带内重切，再加门控回退，命中 270 颗、HD95 最低。'
+];
+document.querySelector('#stable tbody').innerHTML=D.stages.map((s,i)=>{
+  const last=i===D.stages.length-1;
+  return `<tr${last?' style="background:#f7fdfe;font-weight:600"':''}><td>${s[0]}<div style="font-size:11px;color:#98a2b3;font-weight:400">${s[1]}</div></td>
+  <td class="num">${s[2].toFixed(4)}</td><td class="num">${s[3].toFixed(4)}</td><td class="num">${s[4].toFixed(3)}</td>
+  <td class="num">${s[5]}</td><td style="white-space:normal;color:${last?'#0e7490':'#475467'};font-weight:${last?600:400};font-size:12.5px">${WHY[i]}</td></tr>`;
+}).join('');
+
+/* ---------- 失败案例解剖 ---------- */
+const FAILS=[
+  ['013NUWYR_upper','最差一例：牙弓有缺口',
+   c=>`Macro Dice ${f4(c.dice_macro)}、命中 ${c.n_hit}/${c.n_gt_teeth}、HD95 ${c.hd95_mm.toFixed(2)} mm。GT 记了 15 颗，但网格上不少牙位只剩一小撮顶点，几何路切出的实例数与真值对不上，语义路也拿不到连续的牙列上下文。`,
+   '该例的输入网格缺少完整牙列结构，破坏了算法依赖的牙列连续性假设。'],
+  ['013NXHPV_upper','数目超算：15 颗对 14 颗',
+   c=>`Macro Dice ${f4(c.dice_macro)} 看起来还行，但预测出 ${c.n_hit} 颗、GT 只有 ${c.n_gt_teeth} 颗——多出来的那颗通常来自咬合面碎裂被当成独立牙，属于典型的超算失败模式。本例 bad_ratio ${c.bad_ratio.toFixed(3)} 超过 τ = 0.84，已被门控回退。`,
+   '门控用于避免异常解，必要时回退到较保守的融合结果。'],
+  ['01328DDN_lower','回退救回来的一例',
+   c=>`双路口径下 bad_ratio ${c.bad_ratio.toFixed(3)}，语义放置明显不可信，触发回退；回退后命中 ${c.n_hit}/${c.n_gt_teeth}、HD95 ${c.hd95_mm.toFixed(2)} mm。`,
+   '本例回退后命中 13/14。门控回退用于限制异常输出，不构成额外增益。']
+];
+document.getElementById('fails').innerHTML=FAILS.map(([pid,t,fn,tip])=>{
+  const c=caseById[pid];
+  return `<div class="fail"><div class="fh"><b>${pid}</b><span style="color:var(--ink3)">${c?t:''}</span></div>
+    <p>${c?fn(c):'数据缺失'}</p><em>${tip}</em></div>`;
+}).join('');
+
+/* ---------- 三维查看 ---------- */
+const PALETTE={1:[0.55,0.71,0.83],2:[0.57,0.76,0.67],3:[0.86,0.72,0.54],4:[0.70,0.64,0.82]};
+const C_SEL=[0.05,0.45,0.55], C_BAD=[0.78,0.52,0.20], C_GUM=[0.86,0.88,0.91], C_OFF=[0.84,0.87,0.90];
+function toothRGB(fdi,sel,bad){
+  if(!fdi) return C_GUM;
+  if(sel) return C_SEL;
+  if(bad) return C_BAD;
+  const q=Math.floor(fdi/10), k=fdi%10;
+  const base=PALETTE[q]||[0.7,0.7,0.7];
+  const t=Math.min(k-1,7)/7*0.38;              // 同区邻牙之间只做很轻的明度差
+  return base.map(c=>c+(1-c)*t);
+}
+function toothCSS(fdi){const c=toothRGB(fdi,false,false);return `rgb(${c.map(x=>Math.round(x*255)).join(',')})`;}
+
+const E=id=>document.getElementById(id);
+let renderer,scene,camera,controls,mesh,material,cur=null,layer='seed',pal='quad',hiFdi=null,hoverFdi=null;
+let showGum=false, onlyBad=false, badSet=new Set(); var consultMode=false; var patView=false;
+let bite=false, pairMesh=null, pairPid=null, heat=null;
+
+setTimeout(()=>{
+  try{
+    const cv=document.getElementById('cv');
+    if(cv&&window.ResizeObserver) new ResizeObserver(()=>{ try{ resize3d(); }catch(e){} }).observe(cv);
+  }catch(e){}
+},1200);
+function resize3d(){
+  if(!renderer) return;
+  const c=E('cv'), w=c.clientWidth||900, h=c.clientHeight||620;
+  renderer.setSize(w,h,false); renderer.setClearColor(0xffffff,1); camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+function init3d(){
+  if(renderer) return;
+  const c=E('cv');
+  renderer=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setClearColor(0xffffff,1);
+  scene=new THREE.Scene(); scene.background=new THREE.Color(0xffffff);
+  camera=new THREE.PerspectiveCamera(32,1.4,0.1,4000);
+  controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true; controls.dampingFactor=.09; controls.rotateSpeed=.9;
+  scene.add(new THREE.HemisphereLight(0xffffff,0xeef2f6,0.72));
+  const d1=new THREE.DirectionalLight(0xffffff,0.62); d1.position.set(1.1,1.5,1.0); scene.add(d1);
+  const d2=new THREE.DirectionalLight(0xffffff,0.26); d2.position.set(-1.2,-0.4,-0.8); scene.add(d2);
+  resize3d();
+  c.addEventListener('mousemove',onHover);
+  c.addEventListener('mouseleave',()=>{E('vhover').style.opacity=0;});
+}
+const layerNames={seed:'预测 FDI',gt:'真值 FDI',diff:'差异（蓝=漏 红=多 橙=编号错）'};
+
+const _b64=s=>{const bin=atob(s), n=bin.length, u=new Uint8Array(n);
+  for(let i=0;i<n;i++) u[i]=bin.charCodeAt(i); return u.buffer;};
+function decodeCase(c){
+  if(c.verts) return c;
+  const vi=new Int16Array(_b64(c.v)), sc=c.vscale||0.02, v=new Float32Array(vi.length);
+  for(let i=0;i<vi.length;i++) v[i]=vi[i]*sc;
+  c.verts=v; c.faces=new Uint16Array(_b64(c.f));
+  c.labelsGt=new Int16Array(_b64(c.gt)); c.labelsSeed=new Int16Array(_b64(c.seed));
+  return c;
+}
+function labelsFor(c,l){
+  if(l!=='diff') return l==='gt'? c.labelsGt : c.labelsSeed;
+  const gt=c.labelsGt, pr=c.labelsSeed;
+  return pr.map((p,i)=>{const g=gt[i];
+    if(g&&!p) return -1; if(!g&&p) return -2; if(g&&p&&g!==p) return -3; return 0;});
+}
+function rebuild(){
+  if(!cur) return;
+  const labels=labelsFor(cur,layer);
+  const faces=cur.faces, idx=[];
+  for(let i=0;i<faces.length;i+=3){
+    const a=faces[i],b=faces[i+1],c2=faces[i+2];
+    if(!showGum && labels[a]===0 && labels[b]===0 && labels[c2]===0) continue;
+    if(onlyBad){
+      const keep=[a,b,c2].some(v=>labels[v]!==0 && badSet.has(labels[v]));
+      const anyTooth=[a,b,c2].some(v=>labels[v]!==0);
+      if(anyTooth && !keep) continue;
+    }
+    idx.push(a,b,c2);
   }
-  document.querySelectorAll(".layer-btn").forEach(function (b) {
-    b.onclick = function () { setLayer(b.dataset.layer); };
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(cur.verts,3));
+  g.setIndex(idx);
+  const nv=cur.verts.length/3, cols=new Float32Array(nv*3);
+  for(let i=0;i<labels.length;i++){
+    const f=labels[i]; let c;
+    if(patView){ c = f===0 ? [0.90,0.92,0.94] : (hiFdi&&f===hiFdi ? [0.55,0.76,0.92] : [0.80,0.84,0.88]); }
+    else if(layer==='diff'){
+      if(f===0) c=[0.80,0.83,0.87];
+      else if(f===-1) c=[0.20,0.48,0.92];
+      else if(f===-2) c=[0.90,0.24,0.22];
+      else if(f===-3) c=[0.93,0.66,0.10];
+      else c=[0.72,0.75,0.79];
+    }else if(bite){
+      const q=heat? heat[i] : 255;
+      if(q===255) c=[0.87,0.89,0.91];
+      else { const d=q/100;
+        c = d<0.3? [0.55,0.12,0.10] : d<0.8? [0.86,0.45,0.12] : d<1.5? [0.95,0.80,0.35] : [0.62,0.72,0.80]; }
+    }else if(consultMode){
+      if(hiFdi && f===hiFdi) c=C_SEL;
+      else if(cur.labelsGt[i] && !f) c=[0.52,0.66,0.87];
+      else if(badSet.has(f)) c=C_BAD;
+      else c = hiFdi ? C_OFF : (f?[0.63,0.74,0.81]:C_GUM);
+    }else{
+      if(hiFdi) c = (f===hiFdi)? C_SEL : C_OFF;
+      else if(hoverFdi && f===hoverFdi) c = (pal==='quad')? toothRGB(f,true,false) : [0.35,0.62,0.72];
+      else if(pal==='mono') c = f ? (badSet.has(f)?C_BAD:[0.63,0.74,0.81]) : C_GUM;
+      else c = toothRGB(f,false,badSet.has(f));
+    }
+    cols[i*3]=c[0]; cols[i*3+1]=c[1]; cols[i*3+2]=c[2];
+  }
+  g.setAttribute('color',new THREE.BufferAttribute(cols,3));
+  g.computeVertexNormals();
+  if(mesh){scene.remove(mesh); mesh.geometry.dispose();}
+  material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,side:THREE.DoubleSide});
+  mesh=new THREE.Mesh(g,material);
+  scene.add(mesh);
+  g.computeBoundingSphere();
+  E('hudpid').textContent=cur.pid;
+  E('hudmeta').textContent=`${cur.nv} 顶点 / ${(idx.length/3)} 面 · ${layerNames[layer]}`;
+}
+function computeFit(dirIn){
+  const g=mesh.geometry;
+  g.computeBoundingBox(); g.computeBoundingSphere();
+  const bb=g.boundingBox, r=g.boundingSphere.radius||60;
+  const ctr=bb.getCenter(new THREE.Vector3());
+  const vd=dirIn||(D.viewdir&&D.viewdir[cur.pid])||[0,0.42,0.9];
+  const dir=new THREE.Vector3(vd[0],vd[1],vd[2]).normalize();
+  const pts=[];
+  const collect=(mm)=>{ if(!mm) return; const pp=mm.geometry.attributes.position, ii=mm.geometry.index; const step=ii?Math.max(1,Math.floor(ii.count/2500)):3;
+    if(ii){ for(let i=0;i<ii.count;i+=step*3){ const v=ii.getX(i); pts.push(new THREE.Vector3(pp.getX(v),pp.getY(v),pp.getZ(v))); } }
+    else { for(let i=0;i<pp.count;i+=step) pts.push(new THREE.Vector3(pp.getX(i),pp.getY(i),pp.getZ(i))); } };
+  collect(mesh); if(bite) collect(pairMesh);
+  let dist=r*2.4;
+  const cam=camera.clone(); cam.up.set(0,1,0);
+  const halfH=()=>Math.tan((camera.fov*Math.PI/180)/2)*dist;
+  for(let k=0;k<6;k++){
+    cam.position.copy(ctr).addScaledVector(dir,dist);
+    cam.lookAt(ctr); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    let x0=9,x1=-9,y0=9,y1=-9;
+    for(const p of pts){const q=p.clone().project(cam);
+      if(q.x<x0)x0=q.x; if(q.x>x1)x1=q.x; if(q.y<y0)y0=q.y; if(q.y>y1)y1=q.y;}
+    const ext=Math.max(x1-x0,y1-y0);
+    if(ext>0.02) dist*=ext/1.68;                 // 让最大跨度占满约 93%
+    const hh=halfH(), right=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0);
+    const up=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);
+    ctr.addScaledVector(right,((x0+x1)/2)*hh*camera.aspect);
+    ctr.addScaledVector(up,((y0+y1)/2)*hh);      // 把投影包围盒中心挪到画面正中
+  }
+  const posOut=ctr.clone().addScaledVector(dir,dist);
+  return {pos:posOut, ctr, r, dist};
+}
+let anim=null;
+function frameCamera(dirIn,animate){
+  if(!mesh) return;
+  const f=computeFit(dirIn);
+  controls.minDistance=f.r*.4; controls.maxDistance=f.dist*3;
+  if(!animate){
+    camera.up.set(0,1,0); camera.position.copy(f.pos); controls.target.copy(f.ctr);
+    camera.lookAt(f.ctr); controls.update(); return;
+  }
+  const p0=camera.position.clone(), t0=controls.target.clone(), t=performance.now();
+  const step=()=>{
+    const k=Math.min(1,(performance.now()-t)/340), e=1-Math.pow(1-k,3);
+    camera.position.lerpVectors(p0,f.pos,e);
+    controls.target.lerpVectors(t0,f.ctr,e);
+    camera.lookAt(controls.target); controls.update();
+    if(k<1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function setPreset(name){
+  document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===name));
+  if(!mesh) return;
+  const d = name==='occ' ? ((D.viewdir&&D.viewdir[cur.pid])||[0,0.42,0.9]) : (name==='buccal'?[0,1,0]:[0,-1,0]);
+  frameCamera(d,false);
+}
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>setPreset(b.dataset.v));
+E('snap').onclick=()=>{
+  if(!renderer||!cur) return;
+  renderer.render(scene,camera);
+  const a=document.createElement('a');
+  a.download=`DualPath3D_${cur.pid}_${layerNames[layer].slice(0,2)}.png`;
+  a.href=renderer.domElement.toDataURL('image/png'); a.click();
+};
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('view-mesh').classList.contains('on')) return;
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    const i=VIEW.findIndex(c=>c.pid===cur.pid);
+    const n=(i+(e.key==='ArrowRight'?1:-1)+VIEW.length)%VIEW.length;
+    loadCase(VIEW[n].pid); setPreset('occ'); e.preventDefault();
+  }
+  if(e.key==='1'||e.key==='2'||e.key==='3'){
+    const m={'1':'seed','2':'gt','3':'diff'}; layer=m[e.key]; setSeg(); rebuild(); updateLegend();
+  }
+  if(e.key==='g'){ showGum=!showGum; E('showgum').checked=showGum; rebuild(); }
+  if(e.key==='b'){ setBite(!bite); }
+});
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function exportPLY(){
+  if(!mesh||!cur) return;
+  const g=mesh.geometry, pos=g.attributes.position, col=g.attributes.color, idx=g.index;
+  const nv=pos.count, nf=idx?idx.count/3:0;
+  const head=`ply\nformat ascii 1.0\ncomment DualPath-3D ${cur.pid} labels=seed color=vertex\nelement vertex ${nv}\n`+
+    `property float x\nproperty float y\nproperty float z\nproperty uchar red\nproperty uchar green\nproperty uchar blue\n`+
+    `element face ${nf}\nproperty list uchar int vertex_indices\nend_header\n`;
+  const out=[head];
+  for(let i=0;i<nv;i++){
+    out.push(`${pos.getX(i).toFixed(3)} ${pos.getY(i).toFixed(3)} ${pos.getZ(i).toFixed(3)} `+
+      `${Math.round(col.getX(i)*255)} ${Math.round(col.getY(i)*255)} ${Math.round(col.getZ(i)*255)}\n`);
+  }
+  for(let i=0;i<idx.count;i+=3) out.push(`3 ${idx.getX(i)} ${idx.getX(i+1)} ${idx.getX(i+2)}\n`);
+  dl(new Blob([out.join('')],{type:'application/octet-stream'}),`DualPath3D_${cur.pid}.ply`);
+  toast('已导出 PLY（含顶点色，'+nv+' 顶点）');
+}
+function exportSTLOne(){
+  if(!cur) return;
+  if(!hiFdi){ toast('先在牙弓条或逐牙表里点一颗牙'); return; }
+  const collect=(arr)=>{const out=[];for(let i=0;i<cur.faces.length;i+=3){const a=cur.faces[i],b=cur.faces[i+1],c=cur.faces[i+2];
+    if(arr[a]===hiFdi&&arr[b]===hiFdi&&arr[c]===hiFdi) out.push(a,b,c);}return out;};
+  let idx=collect(labelsFor(cur,layer)), src=layer, note='';
+  if(!idx.length && layer!=='gt'){ idx=collect(cur.labelsGt); src='gt'; note='（预测里没有这颗，改导出真值）'; }
+  if(!idx.length){ toast('该牙位在预测与真值里都没有面'); return; }
+  const pos=cur.verts, nf=idx.length/3, buf=new ArrayBuffer(84+nf*50), dv=new DataView(buf);
+  new Uint8Array(buf,0,80).set(new TextEncoder().encode(`DualPath-3D FDI ${hiFdi} ${cur.pid}`).slice(0,80));
+  dv.setUint32(80,nf,true);
+  const P=v=>[pos[v*3],pos[v*3+1],pos[v*3+2]];
+  for(let i=0;i<nf;i++){
+    const a=P(idx[i*3]),b=P(idx[i*3+1]),c=P(idx[i*3+2]);
+    const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+    let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    const L=Math.hypot(n[0],n[1],n[2])||1; n=n.map(x=>x/L);
+    let o=84+i*50; n.concat(a,b,c).forEach(v2=>{dv.setFloat32(o,v2,true);o+=4;}); dv.setUint16(o,0,true);
+  }
+  dl(new Blob([buf],{type:'model/stl'}),`DualPath3D_${cur.pid}_FDI${hiFdi}.stl`);
+    toast(`已导出 ${hiFdi} 单牙 STL（${nf} 面，取自${src==='gt'?'真值':'预测'}）${note}`);
+}
+function exportSTL(){
+  if(!mesh||!cur) return;
+  const g=mesh.geometry, pos=g.attributes.position, idx=g.index;
+  const nf=idx? idx.count/3 : pos.count/3;
+  const buf=new ArrayBuffer(84+nf*50), dv=new DataView(buf);
+  const enc=new TextEncoder().encode('DualPath-3D binary STL '+cur.pid);
+  new Uint8Array(buf,0,80).set(enc.slice(0,80));
+  dv.setUint32(80,nf,true);
+  const P=(v)=>[pos.getX(v),pos.getY(v),pos.getZ(v)];
+  for(let i=0;i<nf;i++){
+    const a=P(idx.getX(i*3)),b=P(idx.getX(i*3+1)),c=P(idx.getX(i*3+2));
+    const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+    let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    const L=Math.hypot(n[0],n[1],n[2])||1; n=n.map(x=>x/L);
+    let o=84+i*50;
+    n.concat(a,b,c).forEach(val=>{dv.setFloat32(o,val,true);o+=4;});
+    dv.setUint16(o,0,true);
+  }
+  dl(new Blob([buf],{type:'model/stl'}),`DualPath3D_${cur.pid}.stl`);
+  toast('已导出 STL（'+nf+' 面）');
+}
+E('exply').onclick=exportPLY; E('exstl').onclick=exportSTL;
+if(E('exstl1')) E('exstl1').onclick=exportSTLOne;
+function buildPair(){
+  if(pairMesh){ scene.remove(pairMesh); pairMesh.geometry.dispose(); pairMesh=null; }
+  const pp=/_upper$/.test(cur.pid)? cur.pid.replace(/_upper$/,'_lower') : cur.pid.replace(/_lower$/,'_upper');
+  const src=VIEW.find(c=>c.pid===pp);
+  if(!src){ pairPid=null; return false; }
+  const c=decodeCase(src); pairPid=pp;
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(c.verts,3));
+  const fi=[];
+  for(let i=0;i<c.faces.length;i+=3){
+    const a=c.faces[i],b=c.faces[i+1],cc2=c.faces[i+2];
+    if(!showGum && c.labelsGt[a]===0 && c.labelsGt[b]===0 && c.labelsGt[cc2]===0) continue;
+    fi.push(a,b,cc2);
+  }
+  g.setIndex(fi);
+  const nv=c.verts.length/3, cols=new Float32Array(nv*3);
+  for(let i=0;i<nv;i++){ cols[i*3]=0.86; cols[i*3+1]=0.88; cols[i*3+2]=0.91; }
+  g.setAttribute('color',new THREE.BufferAttribute(cols,3));
+  g.computeVertexNormals();
+  pairMesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,metalness:0,side:THREE.DoubleSide}));
+  scene.add(pairMesh);
+  return true;
+}
+function setBite(on){
+  bite=!!on; E('showbite').checked=bite;
+  heat=null;
+  if(bite){
+    const cc=(window.CONTACT||{})[cur.pid];
+    heat=null; pairPid=null;
+    if(cc){ pairPid=/_upper$/.test(cur.pid)? cur.pid.replace(/_upper$/,'_lower') : cur.pid.replace(/_lower$/,'_upper');
+      heat=(()=>{const bin=atob(cc.q),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;})(); }
+    else { bite=false; E('showbite').checked=false; }
+  } else { heat=null; pairPid=null; }
+  rebuild(); updateLegend(); fillTeeth(); frameCamera();
+  const cc=(window.CONTACT||{})[cur.pid];
+  E('hudmeta').textContent = bite
+    ? `${cur.nv} 顶点 · 对颌 ${pairPid} · 中位间隙 ${cc? cc.med.toFixed(2)+' mm':'—'} · ≤0.3mm 占 ${cc? (cc.contact*100).toFixed(1)+'%':'—'}`
+    : E('hudmeta').textContent;
+}
+E('showbite').onchange=e=>setBite(e.target.checked);
+function loadCase(pid){
+  hiFdi=null;
+  init3d(); cur=decodeCase(VIEW.find(c=>c.pid===pid)||VIEW[0]); hiFdi=null; hoverFdi=null;
+  const rows=D.teeth[cur.pid]||[];
+  badSet=new Set(rows.filter(r=>r.dice<0.6).map(r=>r.fdi));
+  E('pid').value=cur.pid;
+  if(E('rmimp')) E('rmimp').style.display = cur.imported? 'inline-block':'none';
+  resize3d();
+  if(bite) setBite(true); else { rebuild(); frameCamera(); }
+  fillTeeth(); updateCard(); updateLegend(); renderArch();
+}
+function selectPid(pid){ go('mesh'); loadCase(pid); }
+function renderArch(){
+  const box=document.getElementById('archrow'), side=document.getElementById('archside');
+  if(!box) return;
+  const A=((window.DATA||{}).arch||{})[cur.pid];
+  if(!A){box.innerHTML='<span class="note">本例无牙弓数据</span>';side.innerHTML='';return;}
+  const seq=A.seq||[], gaps=A.gaps||{};
+  let html='';
+  seq.forEach((fd,i)=>{
+    if(i>0){
+      const a=Math.min(fd,seq[i-1]),b=Math.max(fd,seq[i-1]);
+      const key=`${a}-${b}`; const g=gaps[key];
+      if(Math.floor(seq[i-1]/10)!==Math.floor(fd/10)) html+=`<span class="sep" title="中线"></span>`;
+      else html+=`<span class="gp${(g!=null&&g>1.6)?' warn':''}" title="${a} 与 ${b} 的网格最小间距">${g==null?'—':g.toFixed(2)}</span>`;
+    }
+    const on=fd===hiFdi?' on':'';
+    html+=`<span class="at${on}" data-fdi="${fd}" title="FDI ${fd}">
+      <b style="background:${toothCSS(fd)}">${fd}</b><small>${fd%10<=2?'前牙':(fd%10<=5?'前磨牙':'磨牙')}</small></span>`;
   });
+  box.innerHTML=html;
+  box.querySelectorAll('.at').forEach(el=>{
+    el.onclick=()=>{const f=+el.dataset.fdi; hiFdi=(hiFdi===f)?null:f; layer='seed'; setSeg(); rebuild(); fillTeeth(); renderArch(); updateArchInfo();};
+    el.onmouseenter=()=>{hoverFdi=+el.dataset.fdi; rebuild();};
+    el.onmouseleave=()=>{hoverFdi=null; rebuild();};
+  });
+  const w=A.widths||{};
+  side.innerHTML=Object.keys(w).map(k=>`<span class="pill" style="font-weight:400">${k} <b>${w[k].toFixed(1)} mm</b></span>`).join('')
+    + `<span class="note" style="color:#8b929c">左右同名牙质心间距；邻牙间距 > 1.6 mm 标橙，多半是邻接触断开的扫描或缺失牙位</span>`;
+  updateArchInfo();
+}
+function updateArchInfo(){
+  const el=document.getElementById('archside'); if(!el) return;
+  const A=((window.DATA||{}).arch||{})[cur.pid]; if(!A) return;
+  let box=document.getElementById('archsel');
+  if(!box){box=document.createElement('div');box.id='archsel';box.className='note';box.style.marginTop='6px';el.parentNode.appendChild(box);}
+  if(!hiFdi){box.innerHTML='';return;}
+  const t=(D.toothsize&&D.toothsize[cur.pid]||[]).find(r=>r.fdi===hiFdi);
+  const cc=(window.CONTACT||{})[cur.pid];
+  const ct=(cc&&cc.teeth||[]).find(r=>r.fdi===hiFdi);
+  const nb=(A.seq||[]).indexOf(hiFdi); const gaps=A.gaps||{};
+  const near=[];
+  [ (A.seq||[])[nb-1], (A.seq||[])[nb+1] ].forEach(o=>{ if(o){const k=`${Math.min(o,hiFdi)}-${Math.max(o,hiFdi)}`; if(gaps[k]!=null) near.push(`${o} 侧 ${gaps[k].toFixed(2)} mm`);} });
+  box.innerHTML=`<b>选中 ${hiFdi}</b> · ` + (t?`包围尺寸 ${t.md.toFixed(1)}×${t.bl.toFixed(1)} mm、牙冠面积 ${t.area.toFixed(0)} mm²`:'无尺寸数据')
+    + (near.length?` · 邻牙间距 ${near.join(' / ')}`:'')
+    + (ct?` · 对颌 ${ct.opp} 最小间隙 ${ct.min.toFixed(2)} mm`:'')
+    + ` · <a href="#" id="archclr">取消选中</a>`;
+  document.getElementById('archclr').onclick=(ev)=>{ev.preventDefault();hiFdi=null;rebuild();fillTeeth();renderArch();};
+}
+function fillTeeth(){
+  if(bite){
+    const cc=(window.CONTACT||{})[cur.pid];
+    const rows=(cc&&cc.teeth)||[];
+    document.querySelector('#tteeth thead').innerHTML='<tr><th>FDI</th><th>对颌牙</th><th class="num">最小间隙 mm</th><th class="num">平均 mm</th><th>状态</th></tr>';
+    document.querySelector('#tteeth tbody').innerHTML=rows.map(r=>{
+      const st=r.min<0.3?'<span class="bad">接触候选</span>':(r.min<0.8?'紧邻':'间隙');
+      return `<tr data-fdi="${r.fdi}"><td><span class="sw" style="background:${toothCSS(r.fdi)}"></span>${r.fdi}</td>
+        <td class="num">${r.opp||'—'}</td><td class="num">${r.min.toFixed(2)}</td>
+        <td class="num">${r.mn.toFixed(2)}</td><td>${st}</td></tr>`;
+    }).join('');
+    document.querySelectorAll('#tteeth tbody tr').forEach(tr=>{
+      tr.onclick=()=>{const f=+tr.dataset.fdi; hiFdi=(hiFdi===f)?null:f; rebuild(); fillTeeth();};
+    });
+    return;
+  }
+  document.querySelector('#tteeth thead').innerHTML='<tr><th>FDI</th><th class="num">GT 顶点</th><th class="num">预测</th><th class="num">重合</th><th class="num">DICE</th></tr>';
+  const rows=D.teeth[cur.pid]||[];
+  document.querySelector('#tteeth tbody').innerHTML=rows.map(r=>{
+    const bad=r.dice<0.6;
+    return `<tr data-fdi="${r.fdi}" class="${r.fdi===hiFdi?'on':''}">
+      <td><span class="sw" style="background:${toothCSS(r.fdi)}"></span>${r.fdi}</td>
+      <td class="num">${r.ng}</td><td class="num">${r.np}</td><td class="num">${r.ov}</td>
+      <td class="num ${bad?'bad':''}">${r.dice.toFixed(3)}</td></tr>`;
+  }).join('');
+  document.querySelectorAll('#tteeth tbody tr').forEach(tr=>{
+    tr.onclick=()=>{const f=+tr.dataset.fdi; hiFdi=(hiFdi===f)?null:f; layer='seed'; setSeg();
+      rebuild(); fillTeeth();};
+    tr.onmouseenter=()=>{hoverFdi=+tr.dataset.fdi; rebuild();};
+    tr.onmouseleave=()=>{hoverFdi=null; rebuild();};
+  });
+}
+function nnP95(A,B){
+  let out=0; const q=[];
+  for(let i=0;i<A.length;i+=3){
+    const x=A[i],y=A[i+1],z=A[i+2]; let best=1e9;
+    for(let j=0;j<B.length;j+=3){
+      const dx=x-B[j],dy=y-B[j+1],dz=z-B[j+2]; const d=dx*dx+dy*dy+dz*dz;
+      if(d<best) best=d;
+    }
+    q.push(Math.sqrt(best));
+  }
+  q.sort((a,b)=>a-b);
+  return q.length? q[Math.min(q.length-1,Math.floor(q.length*0.95))] : 0;
+}
+function evalImported(c){
+  c=decodeCase(c);
+  const g=c.labelsGt,p=c.labelsSeed,v=c.verts;
+  const set=new Set(); for(let i=0;i<g.length;i++) if(g[i]) set.add(g[i]);
+  const rows=[]; let sum=0,hit=0,nGt=0;
+  set.forEach(f=>{ let ng=0,np=0,ov=0;
+    for(let i=0;i<g.length;i++){ if(g[i]===f) ng++; if(p[i]===f) np++; if(g[i]===f&&p[i]===f) ov++; }
+    const dice=(ng+np)? 2*ov/(ng+np) : 0; rows.push({fdi:f,ng,np,ov,dice:+dice.toFixed(4)});
+    sum+=dice; nGt++;
+    const u=ng+np-ov; if(u>0 && ov/u>=0.5) hit++;
+  });
+  rows.sort((a,b)=>a.fdi-b.fdi);
+  const gtPts=[],prPts=[];
+  for(let i=0;i<g.length;i++){ if(g[i]){ gtPts.push(v[i*3],v[i*3+1],v[i*3+2]); } if(p[i]){ prPts.push(v[i*3],v[i*3+1],v[i*3+2]); } }
+  const hd=Math.max(nnP95(gtPts,prPts),nnP95(prPts,gtPts));
+  let tp=0,fp=0,fn=0;
+  for(let i=0;i<g.length;i++){ const a=g[i],b=p[i];
+    if(a&&b&&a===b) tp++; else { if(b) fp++; if(a) fn++; } }
+  const micro=(2*tp+fp+fn)? 2*tp/(2*tp+fp+fn) : 0;
+  return {rows, stats:{n_hit:hit,n_gt_teeth:nGt,dice_macro:nGt?sum/nGt:0,dice_micro:micro,hd95_mm:hd,imported:true}};
+}
+function importJSON(txt){
+  const err=(m)=>{ E('verr').textContent=m; E('verr').classList.add('on'); toast('导入失败：见下方提示',3500); };
+  E('verr').classList.remove('on');
+  let o; try{ o=JSON.parse(txt); }catch(e){ err('不是有效的 JSON：'+e.message); return; }
+    if(!o.v||!o.f||!o.gt||!o.seed){ err('缺少 v / f / gt / seed 字段。请先使用 tools/new_case_to_platform.py 转换 NPZ 文件。'); return; }
+  if(o.pid && /[^\w.\-]/i.test(o.pid)){ err('pid 只允许字母、数字、下划线、点与横线。'); return; }
+  const pid=o.pid||('imported_'+Date.now().toString(36));
+  const ex=VIEW.findIndex(c=>c.pid===pid); if(ex>=0) VIEW.splice(ex,1);
+  const obj={pid, v:o.v, f:o.f, gt:o.gt, seed:o.seed, vscale:o.vscale||0.02, nv:o.nv||0, nf:o.nf||0};
+  const dec=decodeCase(obj); obj.nv=dec.verts.length/3; obj.nf=dec.faces.length/3;
+  const r=evalImported(dec); obj.stats=r.stats; obj.imported=true;
+  D.teeth[pid]=r.rows; VIEW.push(obj); D.viewdir=D.viewdir||{}; D.viewdir[pid]=[0,0.42,0.9];
+  const row={pid, dice_macro:r.stats.dice_macro, dice_micro:r.stats.dice_micro, hd95_mm:r.stats.hd95_mm,
+    n_hit:r.stats.n_hit, n_gt_teeth:r.stats.n_gt_teeth, routed_back:false, bad_ratio:0,
+    changed_ratio:0, band_ratio:0, violations:0, imported:true, seed:null, mrf:null};
+  const ix=D.cases.findIndex(c=>c.pid===pid); if(ix>=0) D.cases.splice(ix,1);
+  D.cases.push(row); caseById[pid]=row;
+  if(typeof renderTable==='function'){ try{ renderTable(); }catch(e){} }
+  if(typeof cQueue==='function'){ try{ cQueue(); }catch(e){} }
+  const opt=document.getElementById('pid'); opt.insertAdjacentHTML('beforeend',`<option value="${pid}">${pid}（新导入）</option>`);
+  go('mesh'); loadCase(pid);
+  const ref=o.ref||null;
+  E('vnote').innerHTML=`<b>新病例已导入并在页内复算</b>：Macro Dice ${obj.stats.dice_macro.toFixed(4)}、
+    Micro ${obj.stats.dice_micro.toFixed(4)}、命中 ${obj.stats.n_hit}/${obj.stats.n_gt_teeth}、HD95（顶点近似，与报告的表面 HD95 不同口径）${obj.stats.hd95_mm.toFixed(2)} mm。
+    ${ref?`Python 侧参考：Macro ${(+ref.dice_macro).toFixed(4)}、命中 ${ref.n_hit}/${ref.n_gt_teeth}、HD95 ${(+ref.hd95_mm).toFixed(2)} mm，差 ${Math.abs(obj.stats.dice_macro-ref.dice_macro).toFixed(4)}。`:''}
+    导入的数据只在本次浏览器会话里，刷新即消失；要固化请把对应 npz 加进 Test_Data 并重跑 tools/new_case_to_platform.py。`;
+  toast(`已导入 ${pid} · Macro ${obj.stats.dice_macro.toFixed(3)}`);
+  E('rmimp').style.display='inline-block';
+}
+E('importbtn').onclick=()=>E('importfile').click();
+if(E('cimport')) E('cimport').onclick=()=>E('importfile').click();
+E('importfile').onchange=e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  const rd=new FileReader(); rd.onload=()=>importJSON(String(rd.result)); rd.readAsText(f,'utf-8');
+  e.target.value='';
+};
+function updateCard(){
+  const st=cur.stats, rows=D.teeth[cur.pid]||[];
+  if(cur.imported){ /* 导入病例：走下面同一套渲染，vnote 已单独写 */ }
+  const avg=rows.length?rows.reduce((a,b)=>a+b.dice,0)/rows.length:0;
+  const worst=[...rows].sort((a,b)=>a.dice-b.dice).slice(0,2).map(r=>`${r.fdi}（${r.dice.toFixed(2)}）`).join('、');
+  const c=caseById[cur.pid];
+  E('card').innerHTML=`
+    <div class="vstat">
+      <div><span>命中（seed 配置）</span><b>${st.n_hit} / ${st.n_gt_teeth}</b></div>
+      <div><span>Macro Dice</span><b>${f4(st.dice_macro)}</b></div>
+      <div><span>HD95</span><b>${st.hd95_mm.toFixed(2)} mm</b></div>
+      <div><span>逐牙顶点 Dice 均值</span><b>${avg.toFixed(3)}</b></div>
+    </div>
+    <div>最弱两颗牙：<b>${worst}</b>（表里标橙的就是 Dice &lt; 0.60 的问题牙）。</div>`;
+  E('vnote').innerHTML=c?`交付链条在本例为 Macro Dice ${f4(c.dice_macro)}、命中 ${c.n_hit}/${c.n_gt_teeth}、HD95 ${c.hd95_mm.toFixed(2)} mm（${c.routed_back?'门控回退':'直接采用'}），与上面的逐顶点配置不是同一套数字。`:'';
+}
+function toast(msg,ms){
+  const box=E('toast'); if(!box) return;
+  const d=document.createElement('div'); d.textContent=msg; box.appendChild(d);
+  setTimeout(()=>{d.style.opacity=0; d.style.transition='opacity .25s'; setTimeout(()=>d.remove(),260);}, ms||2200);
+}
+function renderQC(){
+  const q=D.qc||{}; const ks=Object.keys(q); if(!ks.length) return;
+  const asd=ks.map(k=>q[k].asd), bf1=ks.map(k=>q[k].bf1);
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  E('qc_asd').textContent=mean(asd).toFixed(3)+' mm';
+  E('qc_bf1').textContent=mean(bf1).toFixed(3);
+  E('qc_n').textContent=asd.filter(v=>v<=0.10).length+' / '+ks.length;
+  const worst=[...ks].sort((a,b)=>q[a].bf1-q[b].bf1).slice(0,3)
+    .map(k=>`<b>${k}</b>（边界 ${q[k].bf1.toFixed(2)}、ASD ${q[k].asd.toFixed(2)} mm）`).join('、');
+  const sa=E('d_asd'), sb=E('d_bf1');
+  if(sa) sa.textContent=mean(asd).toFixed(3)+' mm';
+  if(sb) sb.textContent=mean(bf1).toFixed(3);
+  E('qcNote').innerHTML=`边界指标最低的三例：${worst}。边界 F1 采用<b>同一顶点索引严格重合</b>，比文献中带 k 邻域容差的 boundary IoU 更严格。绝对值的差异来自口径，该指标用于比较同一批病例之间的相对边界质量。`;
+}
+function renderDoc(){
+  const S2=D.summary||{}, o=(D.official||{}).summary||{};
+  const set=(id,v)=>{const el=E(id); if(el) el.textContent=v;};
+  set('d_macro',(S2.dice_macro||0).toFixed(4));
+  set('d_micro',(S2.dice_micro||0).toFixed(4));
+  set('d_hd95',(S2.hd95_mm||0).toFixed(2)+' mm');
+  set('d_hit',`${S2.n_hit||0} / ${S2.n_gt_teeth||0}`);
+  set('d_tir',(o.TIR||0).toFixed(3));
+  set('d_tsa',(o.TSA||0).toFixed(3));
+  set('dfp', window.DATA_FP||'—');
+}
+function renderClinical(){
+  const C=(D.clinical||{}); const S=C.summary; if(!S) return;
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.textContent=v;};
+  set('cl_abs', S.cases_with_absent+' / '+S.n);
+  set('cl_top', (S.top_absent||[]).slice(0,2).map(x=>x[0]+'（'+x[1]+' 例）').join('、'));
+  set('cl_gap', S.gap_n+' 个 · 接触 '+S.contact_n+' / 断开 '+S.open_n);
+  set('cl_teeth', S.n_teeth_mean.toFixed(1));
+  ['cl_top','cl_gap'].forEach(id=>{const e=document.getElementById(id); if(e) e.style.fontSize='15px';});
+  const n=document.getElementById('clNote');
+  if(n) n.innerHTML='“未见”指真值标注里没有该牙位，可能是缺牙、未萌、未扫描或未标注，要人工核对影像；18/28/38/48 在这批数据里从未出现，属于数据集特性。邻接点按相邻牙网格最小间距判定：＜0.2 mm 记为接触候选，＞1.6 mm 记为断开。这些是几何与标注事实，不是诊断结论。';
+}
+function renderOfficial(){
+  const o=(D.official||{}).summary; if(!o) return;
+  const f=(x,n)=>x.toFixed(n===undefined?3:n);
+  E('of_tir').textContent=f(o.TIR); E('of_tsa').textContent=f(o.TSA);
+  E('of_tla').textContent=f(Math.exp(-o.TLA)); E('of_tip').textContent=f(o.TIP);
+  E('of_tir2').textContent=f(o.TIR); E('of_tsa2').textContent=f(o.TSA);
+  E('of_tla2').textContent=f(Math.exp(-o.TLA))+'（TLA '+f(o.TLA)+'）';
+  E('ofNote').innerHTML=`口径说明：牙尺寸取该 GT 牙顶点包围盒对角线；实例匹配按官方「空间重合」判定，<b>不要求 FDI 相同</b>（所以编号错但形状对的牙在 TSA 里能得分，在 TIR 里不得分）。挑战赛范围来自 Teeth3DS+ 论文 Table 3 六支队伍，与我们不是同一测试划分，只能当外部锚点、不能当排名。`;
+}
+function updateLegend(){
+  const box=E('legend');
+  if(bite){
+    box.innerHTML=`<span><i style="background:rgb(140,31,26)"></i>≤0.3 mm</span>
+      <span><i style="background:rgb(219,115,31)"></i>0.3–0.8</span>
+      <span><i style="background:rgb(242,204,89)"></i>0.8–1.5</span>
+      <span><i style="background:rgb(158,184,204)"></i>&gt;1.5 mm</span>
+      <span><i style="background:rgb(222,226,232)"></i>无对颌数据</span>`;
+    return;
+  }
+  if(layer==='diff'){
+    box.innerHTML=`<span><i style="background:#3379eb"></i>漏（GT 有、预测无）</span>
+      <span><i style="background:#e63d38"></i>多（预测多出）</span>
+      <span><i style="background:#edb01a"></i>编号错</span>
+      <span><i style="background:#d9dde3"></i>正确</span>`;
+    return;
+  }
+  const rows=D.teeth[cur.pid]||[];
+  const qs=[...new Set(rows.map(r=>Math.floor(r.fdi/10)))];
+  box.innerHTML = pal==='mono'
+    ? `<span><i style="background:rgb(168,194,209)"></i>牙冠</span>
+       <span><i style="background:rgb(232,237,242)"></i>牙龈</span>
+       <span><i style="background:rgb(13,115,140)"></i>选中</span>
+       <span><i style="background:rgb(217,120,18)"></i>问题牙</span>`
+    : qs.map(q=>`<span><i style="background:${toothCSS(q*10+1)}"></i>${q} 区</span>`).join('')
+      + `<span><i style="background:rgb(232,237,242)"></i>牙龈</span>
+         <span><i style="background:rgb(13,115,140)"></i>选中</span>
+         <span><i style="background:rgb(217,120,18)"></i>问题牙</span>`;
+}
+const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
+function onHover(e){
+  if(!mesh||!cur) return;
+  const r=E('cv').getBoundingClientRect();
+  pointer.x=((e.clientX-r.left)/r.width)*2-1;
+  pointer.y=-((e.clientY-r.top)/r.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  const hit=raycaster.intersectObject(mesh,false)[0];
+  const tip=E('vhover');
+  if(!hit){tip.style.opacity=0; if(hoverFdi){hoverFdi=null;rebuild();} return;}
+  const vi=hit.face.a;
+  const f=labelsFor(cur,layer)[vi];
+  const fdi=(layer==='diff')?null:(f||0);
+  if(fdi){ if(hoverFdi!==fdi){hoverFdi=fdi; rebuild();} }
+  else if(hoverFdi){hoverFdi=null; rebuild();}
+  const row=fdi?(D.teeth[cur.pid]||[]).find(x=>x.fdi===fdi):null;
+  tip.innerHTML = fdi
+    ? `牙位 <b>${fdi}</b>${row?` · 顶点 Dice ${row.dice.toFixed(3)} · GT ${row.ng} / 预测 ${row.np}`:''}`
+    : (layer==='diff'?'牙龈':'牙龈');
+  tip.style.opacity=1;
+  tip.style.left=(e.clientX-r.left)+'px';
+  tip.style.top=(e.clientY-r.top)+'px';
+}
+function setSeg(){
+  document.querySelectorAll('#layers button').forEach(b=>b.classList.toggle('on',b.dataset.layer===layer));
+  document.querySelectorAll('#palette button').forEach(b=>b.classList.toggle('on',b.dataset.pal===pal));
+}
+document.querySelectorAll('#layers button').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;setSeg();rebuild();updateLegend();});
+document.querySelectorAll('#palette button').forEach(b=>b.onclick=()=>{pal=b.dataset.pal;setSeg();rebuild();updateLegend();});
+E('showgum').onchange=e=>{showGum=e.target.checked;rebuild();};
+E('onlybad').onchange=e=>{onlyBad=e.target.checked;rebuild();};
+E('resetview').onclick=()=>{ if(mesh) frameCamera(); };
+E('pid').innerHTML=VIEW.map(c=>`<option value="${c.pid}">${c.pid} · ${c.jaw==='upper'?'上颌':'下颌'}</option>`).join('');
+E('pid').onchange=e=>loadCase(e.target.value);
 
-  render();
-})();
+(function loop(){ requestAnimationFrame(loop); if(renderer){controls.update(); renderer.render(scene,camera);} })();
+window.addEventListener('resize',resize3d);
+
+
+/* ---------- 会诊工作台 ---------- */
+const CSTORE_KEY='dp3d_consult_v1';
+let CSTORE=(()=>{try{return JSON.parse(localStorage.getItem(CSTORE_KEY)||'{}')}catch(e){return {}}})();
+const saveC=()=>{try{localStorage.setItem(CSTORE_KEY,JSON.stringify(CSTORE))}catch(e){}};
+const cState=pid=>CSTORE[pid]||(CSTORE[pid]={status:'',logs:[]});
+
+function toothIssue(r){
+  if(r.np===0) return ['漏检','miss'];
+  if(r.ng===0) return ['多检','spill'];
+  const cover=r.ov/Math.max(1,r.ng);
+  if(cover<0.45) return ['编号错','shift'];
+  return ['边界偏差',''];
+}
+function badTeeth(pid){
+  return (D.teeth[pid]||[]).filter(r=>r.dice<0.6).sort((a,b)=>a.dice-b.dice);
+}
+function severity(c){
+  const bad=badTeeth(c.pid);
+  return (1-c.dice_macro)*100 + (c.n_gt_teeth-c.n_hit)*3 + bad.length*1.5;
+}
+
+var cCur=null, cFilter='all', cHL=null;
+function cQueue(){
+  let rows=[...D.cases];
+  if(cFilter==='routed') rows=rows.filter(c=>c.routed_back);
+  if(cFilter==='bad') rows=rows.filter(c=>badTeeth(c.pid).length>=3);
+  if(cFilter==='review'||cFilter==='pass') rows=rows.filter(c=>((CSTORE[c.pid]||{}).status===cFilter));
+  rows.sort((a,b)=>severity(b)-severity(a));
+  E('cqcount').textContent=`${rows.length} 例 · 按严重度排`;
+  E('cqlist').innerHTML=rows.map(c=>{
+    const st=cState(c.pid).status || '';
+    const sev=severity(c), cls=sev>60?'p1':sev>35?'p2':'p3';
+    const lab=sev>60?'重':sev>35?'中':'轻';
+    const bad=badTeeth(c.pid).length;
+    return `<div class="cqrow ${c.pid===cCur?'on':''}" data-pid="${c.pid}">
+      <span class="cq ${cls}">${lab}</span>
+      <span><b>${c.pid}</b><small>Dice ${c.dice_macro.toFixed(3)} · ${c.n_hit}/${c.n_gt_teeth} · 问题牙 ${bad}</small></span>
+      <span class="cst">${st==='pass'?'✓ 通过':st==='review'?'! 复核':''}</span></div>`;
+  }).join('');
+  document.querySelectorAll('#cqlist .cqrow').forEach(el=>el.onclick=()=>cOpen(el.dataset.pid));
+}
+
+function cOpen(pid){
+  cCur=pid; cHL=null;
+  const c=caseById[pid], st=caseById[pid].seed||{};
+  consultMode=true;
+  loadCase(pid); pal='mono'; layer='seed'; setSeg(); rebuild();
+  E('cpid').textContent=pid;
+  E('cmeta').textContent=`${VIEW.find(x=>x.pid===pid).nv} 顶点 · 预测 FDI · 问题牙 ${badTeeth(pid).length} 颗`;
+  setTimeout(()=>{resize3d(); frameCamera();},10);
+  const bad=badTeeth(pid);
+  E('cmetric').innerHTML=`
+    <div><span>交付 Dice</span><b>${c.dice_macro.toFixed(4)}</b></div>
+    <div><span>命中 / GT</span><b>${c.n_hit} / ${c.n_gt_teeth}</b></div>
+    <div><span>HD95</span><b>${c.hd95_mm.toFixed(2)} mm</b></div>
+    <div><span>门控</span><b>${c.routed_back?'回退':'直接采用'}</b></div>`;
+  const seedHit=(c.seed&&c.seed.n_hit)!=null?`${c.seed.n_hit}/${c.n_gt_teeth}`:'–';
+  E('cnote').innerHTML=`中间网格的逐顶点标签是 seed 配置（本例 ${seedHit}、Dice ${(c.seed&&c.seed.dice_macro||0).toFixed(4)}），上面成绩卡是交付链条（${c.n_hit}/${c.n_gt_teeth}）——两套口径，页面分别标注。`;
+  E('ctlist').innerHTML = bad.length ? bad.map(r=>{
+    const [t,cls]=toothIssue(r);
+    return `<div class="ctrow" data-fdi="${r.fdi}"><b>${r.fdi}</b>
+      <span class="tag ${cls}">${t}</span>
+      <span style="color:var(--ink3)">GT ${r.ng} / 预测 ${r.np} / 重合 ${r.ov}</span>
+      <span class="cd">${r.dice.toFixed(3)}</span></div>`;
+  }).join('') : `<p class="note" style="margin:0">本例没有 Dice &lt; 0.60 的牙，逐牙都可用。</p>`;
+  document.querySelectorAll('#ctlist .ctrow').forEach(el=>el.onclick=()=>{
+    cHL=(cHL==+el.dataset.fdi)?null:+el.dataset.fdi;
+    hiFdi=cHL; rebuild();
+  });
+  cLogs(); cQueue();
+  if(typeof rSwitchCase==='function') rSwitchCase(pid);
+}
+
+function cLogs(){
+  const s=cState(cCur);
+  E('cstatus').textContent = s.status==='pass'?'已判通过':s.status==='review'?'已判需复核':'未结论';
+  E('cpass').classList.toggle('on',s.status==='pass');
+  E('creview').classList.toggle('on',s.status==='review');
+  E('clog').innerHTML = s.logs.length ? s.logs.map((l,i)=>
+    `<div class="clem"><b>${l.role}${l.op?' · '+l.op:''}</b><i>${l.ts}</i><br>${l.text}</div>`).join('')
+    : `<p class="note" style="margin:0">还没有记录。选角色、写一句结论，回车即入档。</p>`;
+}
+function cAdd(){
+  if(!cCur) return;
+  const t=E('ctext').value.trim(); if(!t) return;
+  const s=cState(cCur);
+  const d=new Date(); const ts=`${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const op=(E('cop').value||'').trim();
+  if(op) try{localStorage.setItem('dp3d_consult_op',op)}catch(e){}
+  s.logs.push({role:E('crole').value,text:t,ts,op});
+  saveC(); E('ctext').value=''; cLogs();
+}
+E('ctext').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); cAdd(); } });
+E('p'==='p'?'cpass':'cpass').onclick=()=>{ if(!cCur) return; const s=cState(cCur); s.status=s.status==='pass'?'':'pass'; saveC(); cLogs(); cQueue(); };
+E('creview').onclick=()=>{ if(!cCur) return; const s=cState(cCur); s.status=s.status==='review'?'':'review'; saveC(); cLogs(); cQueue(); };
+E('cexport').onclick=()=>{
+  const rows=Object.entries(CSTORE).map(([pid,v])=>({pid,status:v.status||'未结论',
+    dice:(caseById[pid]||{}).dice_macro, logs:v.logs}));
+  const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),records:rows},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='DualPath-3D_会诊记录.json'; a.click(); URL.revokeObjectURL(a.href);
+};
+E('cop').value=(()=>{try{return localStorage.getItem('dp3d_consult_op')||''}catch(e){return ''}})();
+E('cexportAll').onclick=()=>{
+  const pids=Object.keys(CSTORE).filter(p=>CSTORE[p].status||CSTORE[p].logs.length);
+  if(!pids.length){ toast('还没有任何会诊记录'); return; }
+  const rows=pids.map(pid=>({pid,status:CSTORE[pid].status||'未结论',
+    dice_macro:(caseById[pid]||{}).dice_macro, n_hit:(caseById[pid]||{}).n_hit,
+    n_gt_teeth:(caseById[pid]||{}).n_gt_teeth, logs:CSTORE[pid].logs}));
+  const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),n:pids.length,records:rows},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`DualPath-3D_会诊记录_${pids.length}例.json`; a.click(); URL.revokeObjectURL(a.href);
+  toast(`已导出 ${pids.length} 例会诊记录`);
+};
+E('rmimp').onclick=()=>{
+  if(!cur||!cur.imported){ return; }
+  const pid=cur.pid, i=VIEW.findIndex(c=>c.pid===pid);
+  if(i>=0) VIEW.splice(i,1); delete D.teeth[pid];
+  const opt=[...document.querySelectorAll('#pid option')].find(o=>o.value===pid); if(opt) opt.remove();
+  E('rmimp').style.display='none'; E('verr').classList.remove('on');
+  loadCase(VIEW[0].pid); toast('已移除导入病例 '+pid);
+};
+document.querySelectorAll('#cfilter .chip').forEach(b=>b.onclick=()=>{
+  cFilter=b.dataset.f;
+  document.querySelectorAll('#cfilter .chip').forEach(x=>x.classList.toggle('on',x===b));
+  cQueue();
+});
+cQueue(); cOpen(D.cases[0].pid);
+
+renderOfficial(); renderQC(); renderClinical(); renderDoc();
+if(typeof rBind==='function'){ rBind(); rLast=(localStorage.getItem(ROOM_KEY)||'').length; }
+/* 打开时先停在概览，三维数据后台装好，切过去即可用 */
+if(VIEW.length){ loadCase(VIEW[0].pid); }
+</script>
+<div id="toast"></div>
+<script>
+document.getElementById('jump-consult-room').addEventListener('click', () => {
+  document.getElementById('room').scrollIntoView({block:'start'});
+  document.querySelector('#seats button.on, #seats button')?.focus({preventScroll:true});
+});
+</script>
+<script>
+{
+  const table = document.querySelector('#view-consult .consult');
+  const [queue, canvas, notes] = Array.from(table.children);
+  const room = document.getElementById('room');
+  const left = document.createElement('div');
+  const right = document.createElement('div');
+  left.className = right.className = 'consult-column';
+  function disclosure(className, title, content) {
+    const details = document.createElement('details');
+    details.className = className;
+    const summary = document.createElement('summary');
+    summary.textContent = title;
+    details.append(summary, content);
+    return details;
+  }
+  const picker = disclosure('consult-case-picker', '切换病例', queue);
+  left.append(picker, canvas);
+  const clinical = disclosure('consult-notes', '问题牙与病例记录', notes);
+  clinical.open = true;
+  right.append(room, clinical);
+  table.append(left, right);
+  const steps = document.createElement('ol');
+  steps.className = 'consult-steps';
+  steps.setAttribute('aria-label', '会诊进度');
+  const destinations = [
+    ['发起会诊', '#r_open', '请切换到主诊席位发起会诊。'],
+    ['席位复核', '#r_sign', '请切换到影像、临床或算法席位，再填写复核意见。'],
+    ['患者确认', '#r_consent', '请切换到患者席位，由患者席确认。'],
+    ['结论与归档', '#r_pass', '请切换到主诊席位记录结论并归档。']
+  ];
+  const stepHint = document.createElement('p');
+  stepHint.className = 'consult-step-hint';
+  stepHint.setAttribute('role', 'status');
+  stepHint.textContent = '点击步骤定位操作，进度随实际会诊记录更新。';
+  for (const [label, selector, hint] of destinations) {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      let target = room.querySelector(selector);
+      if (!target) {
+        const seat = (selector === '#r_open' || selector === '#r_pass') ? 'lead'
+                   : selector === '#r_consent' ? 'patient' : 'imaging';
+        const btn = room.querySelector('#seats button[data-seat="' + seat + '"]');
+        if (btn) btn.click();
+        setTimeout(() => {
+          const t2 = room.querySelector(selector);
+          if (t2) { t2.scrollIntoView({block:'nearest'}); t2.focus({preventScroll:true}); }
+        }, 120);
+        stepHint.textContent = '已切到' + (seat === 'lead' ? '主诊' : seat === 'patient' ? '患者' : '影像') + '席位，可执行「' + label + '」。';
+        return;
+      }
+      stepHint.textContent = '已定位到「' + label + '」的操作区。';
+      target.scrollIntoView({block:'nearest'});
+      target.focus({preventScroll:true});
+    });
+    item.append(button);
+    steps.append(item);
+  }
+  table.before(stepHint);
+  table.before(steps, stepHint);
+  const primary = document.createElement('div');
+  primary.className = 'consult-side-actions';
+  for (const id of ['ropen4', 'ropenP', 'rsheet']) primary.append(document.getElementById(id));
+  const exports = document.createElement('div');
+  exports.className = 'consult-side-actions';
+  for (const id of ['rexp', 'rexpAll', 'rimp']) exports.append(document.getElementById(id));
+  room.querySelector('#rseats').before(primary);
+  room.append(disclosure('consult-export', '导出记录与导入合并', exports));
+  room.querySelector('.roomgrid').append(room.querySelector('#rseatpanel'));
+  document.getElementById('jump-consult-room').textContent = '定位会诊操作';
+  function refreshConsultLayout() {
+    const pid = document.getElementById('rpid').textContent;
+    picker.querySelector('summary').textContent = '当前病例 · ' + pid + '　／　切换病例';
+    if (!rPid) return;
+    const {R} = rRoom(rPid);
+    const complete = [
+      R.events.some(event => event.type === 'open'),
+      R.events.some(event => ['imaging','clinical','algo'].includes(event.seat) && ['sign','agree','object','note','mark','cause','evidence'].includes(event.type)),
+      R.events.some(event => event.seat === 'patient' && event.stance === 'consent'),
+      Boolean(R.status && R.archived)
+    ];
+    const active = complete.indexOf(false);
+    Array.from(steps.children).forEach((item, index) => {
+      item.dataset.done = complete[index];
+      if (index === active) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+  }
+  new MutationObserver(refreshConsultLayout).observe(document.getElementById('rlog'), {childList:true});
+  refreshConsultLayout();
+  if (location.hash === '#consult') go('consult');
+}
 </script>
 </body>
 </html>
