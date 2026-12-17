@@ -2,11 +2,13 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+*.egg-info/
 
-# Provider-licensed case data and prediction products must not be committed.
-data/processed/
+# 中间数据（interim）不提交；processed 病例与模型权重随仓库交付（私有仓库）。
 data/interim/
-**/data/processed/
+**/data/interim/
+
+# 大型推理中间产物不提交（演示所需的 3D viewer 数据已打包进 platform/viewer_data.js）。
 results/fastpath/masks/
 results/fastpath/roi/
 results/fastpath/research_masks/
@@ -14,14 +16,9 @@ results/fastpath/research_roi/
 results/geometry/mask_inst/
 results/geometry/fdi/
 results/geometry/figures/
-checkpoints/*
-!checkpoints/README.md
-**/viewer_data.js
 
-# Local caches and generated outputs.
+# 本地缓存与生成产物。
 *.log
 *.tmp
-*.npz
 *.npy
-*.pt
-*.pth
+*.onnx

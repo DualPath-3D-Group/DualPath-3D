@@ -89,15 +89,22 @@ python scripts/run_chain_cut.py --tau 0.84 --json results/reproduced/chain_cut_t
 
 ## 快速开始
 
-### 立即体验演示
+### 立即体验演示（一体化平台）
 
-Windows 下双击仓库根目录的 `打开演示.cmd`，或直接打开：
+Windows 下双击仓库根目录的 `打开演示.cmd`（或打包好的 `DualPath3D演示.exe`），即可用默认浏览器打开平台；也可直接打开：
 
 ```text
-demo/index.html
+platform/index.html
 ```
 
-页面是零依赖、离线可用的三方共诊产品原型，不需要安装 Python。
+一体化平台把「看板 → 查看器 → 会诊」三个页面合并为一个离线页面，另加「迭代记录」页签，零依赖、双击即开、不需要安装 Python 或联网：
+
+- **看板**：交付成绩、最新探索结果、阶段对照、产品范围、文档索引。
+- **查看器**：冻结集 8 例真实网格，seed 编号 / 基线对照 / 真值 / 差异图 四视图，拖动旋转、滚轮缩放、右键平移、隐藏牙龈、复位视角、点击牙面看 FDI。
+- **会诊**：四席（椅旁医生 / 远程专家 / 患者家属 / AI 助手）五步流程 + 带时间戳协作事件流 + 60 秒自动演示。
+- **迭代记录**：按时间记录每次更新的操作与结果（含 12-11 E6 探索）。
+
+> 支持 `#viewer` / `#consult` / `#timeline` 深链，便于逐页演示与验收截图。
 
 ### 核验当前交付
 
@@ -159,8 +166,9 @@ python scripts\evaluate_geometry.py --split frozen_test -v
 ├── data/                    split 与数据来源台账
 ├── results/                 final / fastpath / geometry / evidence
 ├── docs/                    架构、结果、复现、限制、证据
-├── demo/                    ConsultLink 交互原型
-├── index.html               静态产品展示页
+├── demo/                    ConsultLink 交互原型（已并入 platform）
+├── platform/                一体化演示平台（看板 / 查看器 / 会诊 / 迭代记录）
+├── index.html               静态产品展示页（落地页）
 └── pyproject.toml           可安装的 Python 包
 ```
 
@@ -186,7 +194,7 @@ python scripts\evaluate_geometry.py --split frozen_test -v
 
 ## 数据与引用
 
-数据来自 **Teeth3DS / 3DTeethSeg'22**。使用和引用请遵守官方许可；项目不再分发原始或处理后的患者病例文件。
+数据来自 **Teeth3DS / 3DTeethSeg'22**（CC BY-NC-ND 4.0）。为便于线下演示，本仓库已改为**私有仓库**并随仓库交付处理后病例、模型权重与 viewer 数据；**对外不得再分发**这些衍生数据/权重，公开边界见 [docs/data-and-models.md](docs/data-and-models.md)。引用数据集须使用带版本号文献 *Teeth3Ds+: An Extended Benchmark for Intra-oral 3D Scans Analysis*（arXiv:2305.18277）。
 
 ## 版权与来源
 

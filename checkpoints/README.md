@@ -1,15 +1,19 @@
 # 模型权重
 
-权重由 Teeth3DS 病例训练得到，不进入公开仓库。
-
-本地完整运行所需路径：
+本仓库已改为私有仓库，随仓库一起交付模型权重（由 Teeth3DS 病例训练得到，**仅限团队内部使用**，不得对外再分发）。
 
 ```text
-checkpoints/fastpath_binary/best.pt
+checkpoints/
+├── fastpath_binary/
+│   └── best.pt        语义快路（二分类：牙/龈）交付权重，复现「融合 mask」入口
+├── fastpath/
+│   └── best.pt        语义快路研究态权重（33 类逐点 FDI），用于研究口径 / E6 恢复
+└── README.md          本文件
 ```
 
-如果需要复现研究态 33 类模型，可另行恢复：
+## 恢复路径
 
-```text
-checkpoints/fastpath_research/best.pt
-```
+- 语义快路（交付态）：`checkpoints/fastpath_binary/best.pt`
+- 语义快路（研究态 33 类）：`checkpoints/fastpath/best.pt`（对应 `configs/fastpath_research.yaml`）
+
+> 注意：二分类权重不能替代研究态权重；`prob33` 宽度不代表模型有 33 个输出类别。详见 [docs/data-and-models.md](../docs/data-and-models.md)。
